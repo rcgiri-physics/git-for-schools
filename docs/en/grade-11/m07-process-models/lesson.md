@@ -129,7 +129,4 @@ Match term to Git artefact: backlog → issues; increment → tag; review → PR
 Add a `Co-authored-by: Name <email>` trailer to a commit made in pair programming. How does the host display it?
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 25, two timelines 10. P2: lab 35, Parsons + exit 5.
-- CDC's Grade 12 syllabus has Unit 7 *Software Development Process* (Waterfall, Agile with Scrum and XP, requirements, Gantt charts, testing). This lesson is a Git-flavoured preview and may be moved to Grade 12. Keep it conceptual; no syllabus text is quoted here.
-- Exam link: students can use the mapping table as concrete examples in written answers.
-- **Answer key:** Exit 1: iterative/agile. 2: a release tag (with its merged PRs). 3: False — planning happens every sprint.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

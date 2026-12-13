@@ -87,13 +87,21 @@ parts:
     chapters:
       - grade-11/index.md
       - grade-11/m01-licences/lesson.md
+      - {path: grade-11/m01-licences/teacher-guide.md, level: 2}
       - grade-11/m02-reading-a-project/lesson.md
+      - {path: grade-11/m02-reading-a-project/teacher-guide.md, level: 2}
       - grade-11/m03-triage/lesson.md
+      - {path: grade-11/m03-triage/teacher-guide.md, level: 2}
       - grade-11/m04-first-pr/lesson.md
+      - {path: grade-11/m04-first-pr/teacher-guide.md, level: 2}
       - grade-11/m05-rebase-stash-revert/lesson.md
+      - {path: grade-11/m05-rebase-stash-revert/teacher-guide.md, level: 2}
       - grade-11/m06-conventions/lesson.md
+      - {path: grade-11/m06-conventions/teacher-guide.md, level: 2}
       - grade-11/m07-process-models/lesson.md
+      - {path: grade-11/m07-process-models/teacher-guide.md, level: 2}
       - grade-11/m08-data-project/lesson.md
+      - {path: grade-11/m08-data-project/teacher-guide.md, level: 2}
 
   - title: "Part VI. Grade 12 — Engineering with Git"
     chapters:

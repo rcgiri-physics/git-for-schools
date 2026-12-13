@@ -138,8 +138,4 @@ Match each licence to what it requires (credit / share alike / no commercial use
 Look up your government's open-data portal (or, as an example, OKN's `localboundaries` repository in Nepal). What licence does it use? What would you need to write to use it in a school project?
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 20, card sort 15. P2: lab 30, Parsons 5, exit 5.
-- This is general information, not legal advice; avoid giving legal opinions. Link to the official summaries at creativecommons.org and opensource.org.
-- **Card-sort answers:** CC0 — copy, change, sell; MIT — copy, change, sell, keep notice; CC BY — copy, change, sell, credit; CC BY-SA — plus share alike; CC BY-NC-SA — copy, change, credit, share alike, **not** sell; GPL-3.0 — copy, change, sell, keep notice, share source alike; all rights reserved — nothing without asking.
-- **Scenarios:** (1) yes, with TASL credit; (2) no — selling is commercial; (3) yes, keep the MIT notice.
-- **Answer key:** Exit 1: credit (TASL), link the licence, say if changed. 2: derivatives must use the same (or compatible) licence. 3: False. Lab 4: MIT/Apache permissive (Apache adds patents); GPL requires sharing changed source under GPL.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

@@ -145,7 +145,4 @@ Order the parts of a commit message: *summary · blank line · body (why) · iss
 Find a tool that builds a changelog from Conventional Commits messages. What would it produce from the *See it* history?
 
 ## Teacher notes
-- **Timing:** hook 5 · understand 10 · makeover 15 · lab 10 · Parsons + exit 5 (lab steps 3–5 as homework if short).
-- **Avoid over-formalising for a school:** the aim is readability, not a rigid standard.
-- **Bad messages list:** `update`, `fix bug`, `changes`, `asdf`, `final version`, `did stuff for gallery and fixed menu and readme`, `Fixed the thing Sita said`, `WIP`.
-- **Answer key:** Exit 1: about 50, at most 72 characters. 2: why the change was made (and trade-offs). 3: False — they are for every future reader, including tools. Exercise 1: split it into several commits where possible.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).
