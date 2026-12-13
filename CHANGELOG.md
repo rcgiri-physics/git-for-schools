@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- The PDF book is no longer committed to git. CI builds it (`.github/workflows/book.yml`) and attaches it to every GitHub release; the README and site link to the latest release's PDF.
+- `tools/build_book.py` adds `--no-sandbox` when run as root (Docker/CI containers).
+- ROADMAP rewritten for where the project is now (edition 0.3, pilot next); `book/STATUS.md` removed (the book plan is complete).
+- `mkdocs.yml` now sets `strict: true`, so local builds match CI.
+
 ## 0.3.0 — 2026-10-12
 - **Renamed to "Git for Schools"** and rewritten for a global audience; Nepal remains the origin story, an optional translation and an example curriculum mapping. Repo/site URLs now use `git-for-schools`.
 - Country-specific examples in lessons generalized ("your country's open-data portal", "the students' home language"), with Nepal kept as a worked example.

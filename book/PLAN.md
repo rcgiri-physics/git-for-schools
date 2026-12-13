@@ -1,7 +1,7 @@
 # The Git for Nepal Book — Plan
 
 > Plan date: 2026-10-11 · Owner: Ram Chandra Giri · Executor: Claude (Opus 5.5) + humans
-> Progress is tracked in [`STATUS.md`](STATUS.md). If a work session ends, the next one starts by reading STATUS.md and continuing from the first unchecked item.
+> **Done.** Every work package below was finished in editions 0.2–0.3 (October 2026); see [`CHANGELOG.md`](../CHANGELOG.md). What is still open is in [`ROADMAP.md`](../ROADMAP.md). This file is kept as a record of how the book was planned.
 
 ## 1. What we are making
 
@@ -78,7 +78,7 @@ Existing pages reused as appendices: glossary, teacher setup, training outline, 
   3. renders Markdown with the same extensions as `mkdocs.yml`, rewrites cross-links to in-book anchors;
   4. writes one `book/dist/book.html` with print CSS (`book/print.css`): A4, margins, running header with part/chapter, page numbers, part dividers, avoid page breaks inside tables/code, B&W-safe callouts, Devanagari font fallback;
   5. prints to PDF with headless Chrome/Edge (`--print-to-pdf`), then **second pass**: finds each chapter's page with `pypdf` and fills page numbers into the table of contents.
-- Output: `book/dist/git-for-nepal-book.pdf` (committed for download) and linked from the site home page and README.
+- Output: `book/dist/git-for-nepal-book.pdf` (attached to each GitHub release by CI; not committed) and linked from the site home page and README.
 - Optional later: a CI job that rebuilds the PDF on release.
 
 ### WP5 — Integrate and check

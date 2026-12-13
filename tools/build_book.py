@@ -12,6 +12,9 @@ add PDF bookmarks and metadata with pypdf.
 
 Needs: markdown, pymdown-extensions, pyyaml, pypdf, and Chrome, Chromium or Edge
 (set CHROME=/path/to/browser if it is not found automatically).
+
+The PDF is not committed to git: CI builds it and attaches it to each GitHub release
+(.github/workflows/book.yml).
 """
 import html
 import os
@@ -199,6 +202,8 @@ def print_pdf(browser, html_path, pdf_path):
     with tempfile.TemporaryDirectory() as profile:
         cmd = [browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                f"--user-data-dir={profile}", f"--print-to-pdf={pdf_path}", html_path.resolve().as_uri()]
+        if hasattr(os, "geteuid") and os.geteuid() == 0:
+            cmd.insert(1, "--no-sandbox")  # Chrome refuses to run as root (e.g. in Docker) without it
         subprocess.run(cmd, check=True, capture_output=True, timeout=600)
     if not pathlib.Path(pdf_path).exists():
         sys.exit("The browser did not write the PDF.")
