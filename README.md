@@ -1,7 +1,7 @@
 # Git for Schools
 
 **A free, open, offline-first curriculum for teaching Git and version control, Grades 8–12 (ages ~13–18).**
-Five chapters, 41 modules, teacher guides, assessments, practice repos and a ~260-page printable book — built to work in classrooms with **no computers, offline computers, a school network, or full internet**.
+Five chapters, 41 modules, teacher guides, assessments, practice repos and a ~330-page printable book — built to work in classrooms with **no computers, offline computers, a school network, or full internet**.
 
 [**Read online**](https://rcgiri-physics.github.io/git-for-schools/) · [**Download the PDF book**](https://github.com/rcgiri-physics/git-for-schools/releases/latest/download/git-for-schools-book.pdf) · [**Teachers start here**](docs/en/teachers/index.md) · [**Contribute**](CONTRIBUTING.md)
 
