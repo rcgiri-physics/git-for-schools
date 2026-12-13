@@ -166,10 +166,4 @@ Order: *pull · edit · add · commit · push*. Second set: *push · rejected ·
 Run `git fetch` then `git log --oneline main..origin/main`. What does this list? (Commits on the remote that you have not merged yet.)
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 15, acting out 10, lab steps 1–3 (10). P2: lab steps 4–7 (35), Parsons 5, exit 5.
-- **Privacy:** students under 13 must not create accounts on GitHub; use the LAN server or teacher-managed accounts. Never use real emails.
-- **Before class:** create one repo per pair on the server and test a clone + push yourself. Set `git config --global pull.rebase false` on every lab PC to avoid the "divergent branches" message.
-- **Auth:** use the server's HTTP with a pseudonymous account; delay SSH keys until Grade 10. GitHub requires a personal access token (not a password) for HTTPS pushes — prepare this or use the LAN server.
-- **Typical error:** "rejected, non-fast-forward / fetch first" → pull first.
-- **Fallback:** Tier 1 bundles for the whole lab; Tier 0: the acting-out activity with card rows.
-- **Answer key:** Exit 1: No. 2: the whole repository with all history (and sets up `origin`). 3: False — GitHub is a website that hosts Git repositories. Extension: commits on the remote not yet in your branch.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

@@ -139,8 +139,4 @@ Order to change a table safely: *edit schema.sql · rebuild the database · run 
 Split `schema.sql` into numbered migrations (`001_create_wards.sql`, `002_add_area.sql`) and write a one-line script that runs them in order.
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 15, sort 10, lab 1–3 (10). P2: lab 4–7 (35), Parsons 5, exit 5.
-- Data is synthetic (invented wards). Do not commit the `.db` file (`*.db` is already in the starter's `.gitignore`). If MySQL is not installed, SQLite (or Python's `sqlite3`) is acceptable for the Git skill; say so to students.
-- `git switch --detach` (exercise 2) gives a "detached HEAD" message — reassure students and make sure they return with `git switch main`.
-- **Sort answers:** recipe — column instructions, monthly questions; dish — filled-in October register (rebuilt each month); private — phone numbers (and the photo of the register if it shows names).
-- **Answer key:** Lab 1–2: 6210; Test Ward Four, 2310. Lab 4: Test Ward One (820), Test Ward Three (990), Test Ward Five (640). Exit 1: text scripts diff and merge; the database file is binary, large and changes constantly. 2: SQL statements that recreate the tables and data. 3: False.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

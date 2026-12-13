@@ -80,6 +80,7 @@ This is why **small commits** matter for code: if each commit changes one thing,
 ```console
 $ python facts.py
 Largest ward: Test Ward Four (2310 people)
+$ python -c "import facts"              <- importing (not running) makes Python write __pycache__/
 $ git status --short --ignored
 !! __pycache__/                     <- !! = ignored, thanks to .gitignore
 $ git log -p -1 facts.py
@@ -103,7 +104,7 @@ Print 12 file names on slips (`facts.py`, `__pycache__/facts.cpython-312.pyc`, `
 Repo: `practice-repos/g09-ward-facts` — copy the folder, then `git init` it and commit everything (`git add . && git commit -m "Start from ward-facts starter"`), or clone the bundle your teacher gives you.
 
 1. **Predict:** read `facts.py`. What will it print? Run `python facts.py`.
-2. **Investigate:** open `.gitignore`. Run `git status --short --ignored`. Which file is ignored, and why did it appear only *after* running Python?
+2. **Investigate:** open `.gitignore`. Run `python -c "import facts"` (when Python *imports* a file it saves a compiled copy in `__pycache__/`; running `python facts.py` alone does not). Then run `git status --short --ignored`. Which folder is ignored, and why did it appear only *after* Python imported the file?
 3. **Investigate:** temporarily rename `.gitignore` to `gitignore.txt`. What does `git status` show now? Rename it back.
 4. **Modify:** change the question the script answers (for example, the ward with the *smallest* population: use `min`). Run, then `git diff`. Commit with a message that says *why*.
 5. **Break it on purpose:** rename a variable on one line only (as in *See it*), commit with an innocent message. Run the script — error! Use `git log -p` to find which commit broke it. Fix it with a **new** commit whose message names the bad commit.
@@ -148,8 +149,4 @@ Order: *edit facts.py · run python · git diff · git add · git commit*. Secon
 Write a `requirements.txt` (even if empty) and a "How to run" section that a Grade 8 student could follow. Ask one to try it.
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 15, concept sort 10, lab 1–3 (10). P2: lab 4–6 (35), Parsons 5, exit 5.
-- Hours depend on CDC placement of Python (unverified). If students have not met Python, use only the provided scripts (read/run/modify) — the Git skill is the goal.
-- **Debug race setup (exercise 5):** make 10 small commits to `facts.py`; in commit 6 introduce a typo (`ward_nmae`). Bundle it (`git bundle create debug.bundle --all`).
-- **Concept sort answers:** commit — `facts.py`, `README.md`, `data/wards.csv`, `schema.sql`, `DATA.md`; ignore — `__pycache__/…`, `ward.db`, `chart.png` (if regenerated), `.vscode/…`, `notes-for-me.txt` (personal); never — `.env`, `passwords.txt`.
-- **Answer key:** Exit 1: Python regenerates them; they are not source. 2: it shows each commit's changes, so you can spot when a bug appeared. 3: False — history lets you understand, debug and undo. Lab 2: `__pycache__/` appears after Python runs because Python creates it then.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).
