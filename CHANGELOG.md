@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- `tools/gfs`: an offline lab checker. `gfs check <exercise>` gives students ✓/✗ feedback with hints on their own repository for 13 labs across Grades 8–12; tested in CI by `tools/test_gfs.sh`.
+- Printable classroom posters (`teachers/posters.md`): the commit cycle, the three places, merge conflicts in five steps, and the team routine.
 - Markdown lint now blocks CI, with rules in `.markdownlint-cli2.yaml`. Existing pages were fixed (mostly blank lines around headings, lists and code blocks); a few lists that rendered as plain text now render as lists.
 - Teacher guides for every Grade 9–12 module (34 new `teacher-guide.md` files, Grade 8 format); the book grows to ~330 pages.
 - Grade 9 Module 6, lab step 2: import `facts.py` so `__pycache__/` actually appears.
