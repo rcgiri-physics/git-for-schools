@@ -1,0 +1,147 @@
+#!/usr/bin/env bash
+# gfs: instant feedback on Git for Schools lab exercises.
+#
+#   gfs list                 show the exercises that can be checked
+#   gfs check <exercise>     check the repository in the current folder
+#   gfs check <exercise> -C path/to/repo
+#
+# Works offline in Git Bash (Windows), Linux and macOS. It only reads the
+# repository (it never commits, pushes or changes files), except g11-m08,
+# which re-runs clean.py to test reproducibility and then restores clean/.
+set -uo pipefail
+
+repo="."
+pass=0
+fail=0
+
+ok()   { printf '  \342\234\223 %s\n' "$1"; pass=$((pass + 1)); }
+bad()  { printf '  \342\234\227 %s\n      hint: %s\n' "$1" "$2"; fail=$((fail + 1)); }
+g()    { git -C "$repo" "$@"; }
+check() { # check "description" "hint" command...
+  local what="$1" hint="$2"; shift 2
+  if "$@" >/dev/null 2>&1; then ok "$what"; else bad "$what" "$hint"; fi
+}
+
+# --- small tests -----------------------------------------------------------
+commits_at_least() { [ "$(g rev-list --count HEAD 2>/dev/null || echo 0)" -ge "$1" ]; }
+clean_tree()       { [ -z "$(g status --porcelain)" ]; }
+tracked()          { [ -n "$(g ls-files -- "$1")" ]; }
+not_tracked()      { [ -z "$(g ls-files -- "$@")" ]; }
+has_merge_commit() { [ -n "$(g rev-list --merges -n 1 HEAD)" ]; }
+no_markers()       { ! g grep -q -E '^(<<<<<<<|>>>>>>>)( |$)' -- . ; }
+no_merge_running() { [ ! -f "$(g rev-parse --git-path MERGE_HEAD)" ]; }
+branches_at_least(){ [ "$(g for-each-ref --format=x refs/heads | wc -l)" -ge "$1" ]; }
+tag_exists()       { g rev-parse -q --verify "refs/tags/$1" ; }
+annotated_tag()    { [ "$(g cat-file -t "refs/tags/$1" 2>/dev/null)" = tag ]; }
+authors_at_least() { [ "$(g log --format=%ae | sort -u | wc -l)" -ge "$1" ]; }
+file_has()         { grep -q -- "$2" "$repo/$1" 2>/dev/null; }
+subject_matches()  { g log --format=%s | grep -q -E "$1"; }
+ignored()          { g check-ignore -q --no-index -- "$1"; }
+pushed()           { g rev-parse -q --verify refs/remotes/origin/main && [ -z "$(g rev-list origin/main..main)" ]; }
+raw_untouched()    { [ "$(g log --format=%h -- raw | wc -l)" -eq 1 ]; }
+workflow_runs_check() { grep -l -s 'check.sh' "$repo"/.github/workflows/*.y*ml "$repo"/.forgejo/workflows/*.y*ml | grep -q . ; }
+check_sh_passes()  { (cd "$repo" && bash check.sh); }
+clean_reproducible() {
+  local py; py="$(command -v python3 || command -v python)" || return 1
+  (cd "$repo" && "$py" clean.py) || return 1
+  local diff; diff="$(g status --porcelain -- clean)"
+  g checkout -q -- clean 2>/dev/null
+  [ -z "$diff" ]
+}
+
+# --- exercises -------------------------------------------------------------
+list() {
+  cat <<'EOF'
+g08-m03  My first repo: 3 new commits and my-notes.md (Grade 8, Module 3)
+g08-m05  Undo and restore: a revert commit (Grade 8, Module 5)
+g09-m02  The CLI cycle: README.md, notes.md, 4+ commits (Grade 9, Module 2)
+g09-m03  Branches: main plus two branches (Grade 9, Module 3)
+g09-m04  Merge: a merge commit and no leftover conflict markers (Grade 9, Module 4)
+g09-m05  Remotes: origin set and main pushed (Grade 9, Module 5)
+g09-m06  Python in Git: .gitignore and the add-average branch merged (Grade 9, Module 6)
+g09-m07  SQL in Git: no database file, area_km2 column, QUESTIONS.md (Grade 9, Module 7)
+g09-m08  Pair project: agreement, changelog, v1.0 tag, two authors (Grade 9, Module 8)
+g10-m06  Releases: annotated tag v1.0.0 and a changelog (Grade 10, Module 6)
+g11-m08  Data project: raw untouched, DATA.md, reproducible clean data (Grade 11, Module 8)
+g12-m03  CI: a workflow that runs check.sh, and check.sh passes (Grade 12, Module 3)
+g12-m05  Secrets: .env ignored, .env.example committed (Grade 12, Module 5)
+EOF
+}
+
+run() {
+  case "$1" in
+    g08-m03)
+      check "at least 9 commits (the 6 starter commits + your 3 or more)" "make one commit per idea: stage, write a message, commit" commits_at_least 9
+      check "my-notes.md is committed" "create my-notes.md, stage it (+) and commit it" tracked my-notes.md
+      check "nothing left uncommitted" "the Source Control panel should be empty; commit or discard what is left" clean_tree ;;
+    g08-m05)
+      check "a revert commit is in the history" "revert a bad commit: right-click it and choose Revert, or git revert HEAD" subject_matches '^Revert '
+      check "nothing left uncommitted" "commit your restored file, or run git restore on it" clean_tree ;;
+    g09-m02)
+      check "README.md is committed" "git add README.md, then git commit -m \"Add README\"" tracked README.md
+      check "notes.md is committed" "create notes.md and commit it in one of your commits" tracked notes.md
+      check "at least 4 commits" "make 3 more commits whose messages say what and why" commits_at_least 4
+      check "nothing left uncommitted" "run git status; add and commit, or restore" clean_tree ;;
+    g09-m03)
+      check "at least 3 branches (main + 2)" "git switch -c add-verse, then from main: git switch -c fix-spelling" branches_at_least 3
+      check "nothing left uncommitted" "commit before you switch branches" clean_tree ;;
+    g09-m04)
+      check "a merge commit is in the history" "make both branches change the file, then git switch main && git merge <branch>" has_merge_commit
+      check "no merge is half-finished" "finish with git add + git commit, or git merge --abort" no_merge_running
+      check "no conflict markers (<<<<<<< >>>>>>>) left in files" "search with git grep \"<<<<<<<\", edit the file, commit again" no_markers ;;
+    g09-m05)
+      check "a remote called origin is set" "git clone <url> creates it; or git remote add origin <url>" g remote get-url origin
+      check "main is pushed (origin/main has all your commits)" "git push origin main; if rejected, git pull first. With a USB bundle, make a new bundle instead" pushed ;;
+    g09-m06)
+      check ".gitignore ignores __pycache__/" "add the line __pycache__/ to .gitignore and commit it" ignored __pycache__/x.pyc
+      check "no compiled Python files are committed" "git rm -r --cached __pycache__, then commit" not_tracked '*.pyc' '__pycache__'
+      check "average_population is on main" "on branch add-average, write the function, commit, then git switch main && git merge add-average" file_has facts.py 'def average_population'
+      check "nothing left uncommitted" "run git status" clean_tree ;;
+    g09-m07)
+      check "no database file is committed" "git rm --cached ward.db, check that *.db is in .gitignore, commit" not_tracked '*.db'
+      check "schema.sql has the area_km2 column" "add area_km2 REAL to the table and a value to every INSERT" file_has schema.sql area_km2
+      check "QUESTIONS.md is committed" "write 3 questions with their SQL answers in QUESTIONS.md and commit it" tracked QUESTIONS.md ;;
+    g09-m08)
+      check "AGREEMENT.md is committed" "write your working agreement first and commit it" tracked AGREEMENT.md
+      check "CHANGELOG.md is committed" "add a CHANGELOG.md entry for v1.0" tracked CHANGELOG.md
+      check "tag v1.0 exists" "git tag v1.0, then git push origin v1.0" tag_exists v1.0
+      check "both partners made commits" "each partner commits under their own name" authors_at_least 2
+      check "at least one merge" "merge your branches through the shared remote" has_merge_commit
+      check "at least 8 commits" "commit small steps" commits_at_least 8 ;;
+    g10-m06)
+      check "tag v1.0.0 is an annotated tag" "git tag -a v1.0.0 -m \"First public version\" (plain git tag makes a lightweight tag)" annotated_tag v1.0.0
+      check "CHANGELOG.md is committed" "write three bullet points for v1.0.0 and commit via a PR" tracked CHANGELOG.md
+      check "the changelog has an Unreleased section" "put an empty ## [Unreleased] heading on top" file_has CHANGELOG.md Unreleased ;;
+    g11-m08)
+      check "raw/ was committed once and never edited" "raw data is evidence: undo edits to raw/ and do the cleaning in clean.py" raw_untouched
+      check "DATA.md is committed" "fill in source, date, licence and changes in DATA.md" tracked DATA.md
+      check "tag data-v1.0 exists" "git tag -a data-v1.0 -m \"First data release\"" tag_exists data-v1.0
+      check "clean.py rebuilds clean/ exactly (reproducible)" "commit the output of clean.py, and make sure it does not change between runs" clean_reproducible ;;
+    g12-m03)
+      check "a workflow runs check.sh" "add .github/workflows/check.yml (or .forgejo/workflows/) with a step: run: bash check.sh" workflow_runs_check
+      check "check.sh passes here" "run bash check.sh and read the first error line" check_sh_passes ;;
+    g12-m05)
+      check ".env is not committed" "git rm --cached .env, commit, and change the secret (it is in history now)" not_tracked .env
+      check ".env is ignored" "add .env to .gitignore and commit it" ignored .env
+      check ".env.example is committed" "commit a .env.example with the variable names and no values" tracked .env.example ;;
+    *) echo "Unknown exercise '$1'. Run: gfs list"; exit 2 ;;
+  esac
+}
+
+case "${1:-}" in
+  list) list ;;
+  check)
+    [ $# -ge 2 ] || { echo "usage: gfs check <exercise> [-C path]"; exit 2; }
+    ex="$2"; shift 2
+    if [ "${1:-}" = "-C" ] && [ -n "${2:-}" ]; then repo="$2"; fi
+    git -C "$repo" rev-parse --git-dir >/dev/null 2>&1 || { echo "Not a Git repository: $repo  (cd into your repo first)"; exit 2; }
+    echo "Checking $ex in $(cd "$repo" && pwd)"
+    run "$ex"
+    if [ "$fail" -eq 0 ]; then
+      echo "You did it! All $pass checks passed."
+    else
+      echo "Try again: $fail of $((pass + fail)) checks need work. Read the hints above."
+      exit 1
+    fi ;;
+  *) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+esac

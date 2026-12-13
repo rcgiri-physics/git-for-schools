@@ -8,6 +8,7 @@ Binaries are **not** stored in this repo. Download them once on a connected PC a
 | VS Code (portable/zip) | code.visualstudio.com | optional; GitHub Desktop is an alternative |
 | learnGitBranching build | `bash build-learngitbranching.sh out-dir` (this folder) | **Tested 2026-10-07** (Node 24, commit 287153f, 8.7 MB, loads with no console errors). The script removes the Google Analytics snippet and keeps the MIT licence file as `LICENSE-learnGitBranching.md`. Serve with `python -m http.server -d out-dir 8080` or open `index.html` |
 | Practice-repo bundles | `bash make-bundles.sh bundles` (this folder) | **Tested 2026-10-07:** produces one `.bundle` per practice repo (Grade 8 with its 6-commit history); `git clone x.bundle` works |
+| Lab checker `gfs` | copy `tools/gfs` from this repo | offline ✓/✗ feedback on a student's repo: `bash gfs check g09-m04` (see the teacher setup guide) |
 | Printable cards and handouts | build from `docs/` | `mkdocs build` and print |
 
 ## Folder layout on the stick
@@ -17,6 +18,7 @@ USB/
   vscode-portable/        (optional)
   learnGitBranching/build/
   bundles/g08-class-magazine.bundle
+  gfs
   print/
 ```
 ## Checklist before class

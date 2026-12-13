@@ -25,3 +25,5 @@ jobs:
         run: mkdocs build --strict
       - name: Practice-repo smoke test
         run: bash tools/smoke_practice_repos.sh
+      - name: Lab checker (gfs) tests
+        run: bash tools/test_gfs.sh
