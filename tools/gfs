@@ -35,11 +35,11 @@ tag_exists()       { g rev-parse -q --verify "refs/tags/$1" ; }
 annotated_tag()    { [ "$(g cat-file -t "refs/tags/$1" 2>/dev/null)" = tag ]; }
 authors_at_least() { [ "$(g log --format=%ae | sort -u | wc -l)" -ge "$1" ]; }
 file_has()         { grep -q -- "$2" "$repo/$1" 2>/dev/null; }
-subject_matches()  { g log --format=%s | grep -q -E "$1"; }
+subject_matches()  { g log --format=%s | grep -E "$1" >/dev/null; }
 ignored()          { g check-ignore -q --no-index -- "$1"; }
 pushed()           { g rev-parse -q --verify refs/remotes/origin/main && [ -z "$(g rev-list origin/main..main)" ]; }
 raw_untouched()    { [ "$(g log --format=%h -- raw | wc -l)" -eq 1 ]; }
-workflow_runs_check() { grep -l -s 'check.sh' "$repo"/.github/workflows/*.y*ml "$repo"/.forgejo/workflows/*.y*ml | grep -q . ; }
+workflow_runs_check() { grep -l -s 'check.sh' "$repo"/.github/workflows/*.y*ml "$repo"/.forgejo/workflows/*.y*ml | grep . >/dev/null; }
 check_sh_passes()  { (cd "$repo" && bash check.sh); }
 clean_reproducible() {
   local py; py="$(command -v python3 || command -v python)" || return 1
