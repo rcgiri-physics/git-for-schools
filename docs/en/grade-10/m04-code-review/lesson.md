@@ -144,9 +144,4 @@ Match unhelpful comments to kind rewrites: "ugly" → "Could we use the school c
 Use the host's **suggestion** feature (on GitHub: the ± icon in a line comment) to propose an exact fix the author can apply with one click.
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 15, rewrite cards 15, see it 5. P2: lab 35, Parsons 5, exit 5.
-- **Reviewing teaches more than writing; grade the *quality of review comments*.** Suggested mini-rubric (6 points): specific (2), kind (2), actionable (2).
-- Remind students that AI-generated code gets the same review as any other.
-- **Unhelpful comment cards:** "ugly", "wrong", "no", "why??", "this is stupid", "fix", "LGTM" (on a huge PR), "you did it again", "I would never do it like this", "?".
-- **Printed review planted problems:** `href="galery.html"`, a 10-digit phone number of a "student", "Libary", `<img src="gate.jpg">` with no alt, commit message "stuff".
-- **Answer key:** Exit 1: specific, kind, actionable (about the work). 2: the checklist — does what the issue asks, small, clear, runs/checks pass, nothing private. 3: False — anyone can spot unclear text, broken links and missing checks.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).
