@@ -4,7 +4,7 @@ repo_url: https://github.com/rcgiri-physics/git-for-schools
 copyright: Content CC BY 4.0 — Ram Chandra Giri and contributors
 site_description: Free, open, offline-first Git and version-control curriculum for schools, Grades 8-12
 docs_dir: docs
-strict: false
+strict: true
 theme:
   name: material
   language: en
