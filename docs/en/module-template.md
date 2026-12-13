@@ -1,6 +1,6 @@
 # Module template
 
-Every module lives in `docs/en/grade-NN/mNN-slug/` and has a `lesson.md` (front-matter below). Grade 8 also has a separate `teacher-guide.md`; Grades 9–12 keep their teacher notes at the end of the lesson.
+Every module lives in `docs/en/grade-NN/mNN-slug/` and has a `lesson.md` (front-matter below). Every module also has a separate `teacher-guide.md`; the lesson's *Teacher notes* section links to it.
 
 ```yaml
 ---
@@ -31,10 +31,10 @@ license: CC-BY-4.0
 | 10 | **Key points** | 4–6 revision bullets | — |
 | 11 | **New words** | terms used, all in the [glossary](glossary.md) | — |
 | 12 | **Extension quest** | for fast finishers | — |
-| 13 | **Teacher notes** (Grades 9–12) | timing, misconceptions, fallbacks, answer key | — |
+| 13 | **Teacher notes** | one line linking to `teacher-guide.md` | — |
 
-## Teacher guide sections (Grade 8)
-Timing · materials · common errors · fallback if no internet / no computer · differentiation · evidence to collect · answer key (including the free-resource exercises) · extension quest.
+## Teacher guide sections (all grades)
+Goal · timing · materials · before class (Grades 9–12) · board drawing · common errors · fallback if no internet / no computer · differentiation · evidence to collect · answer key (including the free-resource exercises) · extension quest.
 
 ## Rules
 - Concept before commands. Commands and code stay in English.

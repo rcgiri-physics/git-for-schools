@@ -133,7 +133,4 @@ Order the weekly cycle: *plan issues · branch · PR · review · CI · merge ·
 - Every member authors, reviews and can explain their work.
 
 ## Teacher notes
-- **Rubric:** repo quality (25) · CI and tests (15) · review quality (15) · release practice (10) · security (10) · documentation (10) · viva (15). Fits CDC Grade 12 Unit 8 Software Project (10 practical hours); this capstone is a longer extension. CSTA 3B-AP-20 wording unverified.
-- **Clients:** written consent; no personal data; the school owns the decision to publish. A teacher-invented "client" is fine.
-- **Periods:** use the 8 periods for kick-off, two review clinics, security review, two demos, vivas and retrospective; teams work between periods.
-- **Viva prompts:** "Show me the PR you are proudest of." "What did a reviewer change in your work?" "Walk me through how you would find the commit that broke X."
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

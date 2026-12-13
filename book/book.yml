@@ -107,14 +107,23 @@ parts:
     chapters:
       - grade-12/index.md
       - grade-12/m01-internals/lesson.md
+      - {path: grade-12/m01-internals/teacher-guide.md, level: 2}
       - grade-12/m02-branching-strategies/lesson.md
+      - {path: grade-12/m02-branching-strategies/teacher-guide.md, level: 2}
       - grade-12/m03-ci/lesson.md
+      - {path: grade-12/m03-ci/teacher-guide.md, level: 2}
       - grade-12/m04-releases/lesson.md
+      - {path: grade-12/m04-releases/teacher-guide.md, level: 2}
       - grade-12/m05-security/lesson.md
+      - {path: grade-12/m05-security/teacher-guide.md, level: 2}
       - grade-12/m06-ai-diffs/lesson.md
+      - {path: grade-12/m06-ai-diffs/teacher-guide.md, level: 2}
       - grade-12/m07-blame-bisect/lesson.md
+      - {path: grade-12/m07-blame-bisect/teacher-guide.md, level: 2}
       - grade-12/m08-capstone/lesson.md
+      - {path: grade-12/m08-capstone/teacher-guide.md, level: 2}
       - grade-12/m09-where-next/lesson.md
+      - {path: grade-12/m09-where-next/teacher-guide.md, level: 2}
 
   - title: "Part VII. After Grade 12"
     chapters:

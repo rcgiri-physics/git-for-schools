@@ -152,7 +152,4 @@ Match strategy to its signature: daily merges → trunk-based; release/hotfix br
 Design a strategy for a national open-data portal where data files are updated by 10 district offices. Which strategy, and what protection rules?
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 20, posters 15. P2: lab 35, Parsons + exit 5.
-- **No single correct answer; grade the reasoning.** Suggested answers: (a) feature branches/GitHub flow; (b) feature branches with release tags, or Gitflow; (c) release branches with cherry-picked fixes.
-- Branch protection needs maintainer/admin rights on the class server — set it up yourself if students cannot.
-- **Answer key:** Exit 1: feature branches (GitHub flow) or trunk-based — with reasons. 2: a switch in the code that turns a feature on/off, so unfinished work can be merged safely. 3: False — it suits planned versioned releases; it adds overhead elsewhere.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

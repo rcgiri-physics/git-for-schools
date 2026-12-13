@@ -129,7 +129,4 @@ Order: *ask for a small change · read the whole diff · run checks · explain i
 Use `git log -S "functionName"` to find when a function was introduced, and check whether its first version came with a test.
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 20, spot the defect 15. P2: see it 5, lab 30, Parsons + exit 5.
-- Policy is set by school and CDC guidance; this lesson does not require any specific AI tool. Offline classes can use pre-made diffs.
-- **The three prepared diffs** (make them on the capstone starter): (1) correct — adds a row-count check with a clear message; (2) invented function — a Python change calling `csv.read_clean()` (no such function in the standard library); (3) deleted check — the *See it* diff.
-- **Answer key:** Exit 1: never commit what you cannot explain. 2: any two from the table. 3: False — tests may have been weakened or may not cover the change.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

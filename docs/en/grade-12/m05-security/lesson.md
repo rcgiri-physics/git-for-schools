@@ -148,8 +148,4 @@ Order the response to a leak: *revoke the key · create a new one · remove from
 Find out what `git filter-repo --replace-text` does, and why a maintainer must coordinate with everyone who has a clone before using it.
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 25, unplugged 10. P2: see it 5, lab 30, Parsons + exit 5.
-- **Use only fake secrets in class. Never ask students to use real credentials.** History rewriting tools (filter-repo) are teacher-demo only.
-- `gitleaks` command names changed between versions — check `gitleaks --help` on the lab build before class.
-- Connect to the school's own data-protection rules for student records.
-- **Answer key:** Exit 1: No — it stays in earlier commits and in every clone. 2: `.env`, keys, local databases, generated files — anything secret or regenerable. 3: False.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).
