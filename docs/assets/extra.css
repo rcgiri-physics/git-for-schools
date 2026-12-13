@@ -3,3 +3,16 @@
   --md-text-font: "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", "Mangal", "Segoe UI", system-ui, sans-serif;
   --md-code-font: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
 }
+
+/* Classroom posters (teachers/posters.md): large on screen, one poster per printed page. */
+.gfs-poster { border: 2px solid currentColor; border-radius: 6px; padding: 1rem 1.5rem; margin: 1.5rem 0; font-size: 1.15rem; }
+.gfs-poster h2 { margin-top: 0; }
+.gfs-poster-art { font-family: var(--md-code-font); font-size: 0.95rem; line-height: 1.35; white-space: pre; overflow-x: auto; background: none; }
+@media print {
+  body:has(.gfs-poster) .md-header, body:has(.gfs-poster) .md-tabs, body:has(.gfs-poster) .md-sidebar,
+  body:has(.gfs-poster) .md-footer, body:has(.gfs-poster) .md-content > .md-content__inner > h1,
+  body:has(.gfs-poster) .md-content > .md-content__inner > p { display: none; }
+  .gfs-poster { break-after: page; border: 3px solid #000; font-size: 20pt; color: #000; }
+  .gfs-poster h2 { font-size: 34pt; }
+  .gfs-poster-art { font-size: 15pt; color: #000; }
+}
