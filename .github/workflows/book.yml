@@ -29,6 +29,9 @@ jobs:
       - name: Fonts (Noto, incl. Devanagari for the Nepali title)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-dejavu-core
       - name: Build PDF
+        # The runner also has Edge, which build_book.py would pick first; it crashes headless here.
+        env:
+          CHROME: /usr/bin/google-chrome
         run: python tools/build_book.py
       - uses: actions/upload-artifact@v4
         with:
