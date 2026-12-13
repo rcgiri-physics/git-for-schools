@@ -145,7 +145,4 @@ Order: *main is ready · tag · push tag · release notes · announce*.
 Run `git describe` on a commit after the tag. What do the parts of its output mean? (Learn Git Branching level `mixed5` "Git Describe".)
 
 ## Teacher notes
-- **Timing:** hook 5 · understand 10 · unplugged 5 · lab 20 · Parsons + exit 5.
-- Keep semantic versioning very light here; the full rules come in Grade 12 Module 4.
-- If time is short, skip the server *Release* page and do tags + changelog only (works in Tier 1).
-- **Answer key:** Exit 1: one exact commit (a version) — permanently. 2: what changed for users: added, changed, fixed (with issue numbers). 3: False. Extension: `v1.0.0-2-g9d1e4a7` = tag, commits since the tag, `g` + short id.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

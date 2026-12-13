@@ -177,8 +177,4 @@ Order to make a branch with one commit and return: *switch -c · edit · add · 
 Run `cat .git/HEAD` and `cat .git/refs/heads/main`. What do the files contain? (You have just seen that a branch really is a tiny file with a commit id. Grade 12 goes deeper.)
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand with board diagrams 15, sticky notes 15, LGB `intro2` 5. P2: lab 30, Parsons 5, exit 5.
-- **The key idea is the pointer.** If students ask "is it a copy?" — no, it is a label, which is why branches are cheap. Always commit before switching; if Git refuses to switch, that protects uncommitted work.
-- **Common misconception:** "the branch is the commits after the split." Branch = label on one commit; the commits belong to the graph.
-- **Fallback Tier 0:** sticky notes for the whole lab; exercise 5 as the practical.
-- **Answer key:** Exit 1: a movable label pointing at a commit. 2: the file exists only in the commits of the other branch; the folder shows the current branch's snapshot. 3: False. Lab 4: Git refuses (or carries the change if there is no conflict — both are possible; discuss why). Extension: `ref: refs/heads/main` and a 40-character commit id.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

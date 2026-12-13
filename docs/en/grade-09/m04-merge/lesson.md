@@ -186,9 +186,4 @@ Order for resolving a conflict: *merge · open the file · edit and remove marke
 After a merge commit, run `git log --first-parent --oneline`. What does it hide? Why might a team like this view?
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 15, paper game 20. P2: see it (live on projector) 5, lab 25, Parsons 5, exit 5.
-- **Students panic at conflicts.** Normalise: conflicts are Git asking for a human decision. `git merge --abort` returns to before the merge. Make a conflict *on purpose* in front of the class and resolve it slowly, thinking aloud.
-- In VS Code, a conflicted file shows buttons *Accept Current / Accept Incoming / Accept Both* — fine to use, but students must still understand the markers.
-- **Conflict cards (exercise 5) answers:** same line both sides → conflict; different lines → merge commit, no conflict; only one side changed → fast-forward; one side adds a line at the end, other edits line 1 → no conflict; both add *different* lines at the end → conflict (same place); one renames the file, other edits it → usually no conflict (Git detects renames).
-- **Fallback Tier 0:** the paper game plus exercise 5.
-- **Answer key:** Exit 1: when both branches changed the same lines (or one deleted a file the other changed). 2: start of current side / divider / end of incoming side. 3: False — both versions are kept until you decide.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

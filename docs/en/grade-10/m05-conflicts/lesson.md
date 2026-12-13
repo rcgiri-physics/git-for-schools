@@ -146,8 +146,4 @@ Order: *fetch · merge origin/main into your branch · resolve · add · commit 
 Try `git merge --no-commit origin/main` to see the merge result *before* committing it. When could that help?
 
 ## Teacher notes
-- **Timing:** hook 5 · understand 10 · lab 25 · Parsons + exit 5. Plant the two PRs before class (or have each pair create both in the first 5 minutes of the lab).
-- **Rebase is NOT taught here; it comes in Grade 11.** Use merge to bring `main` into the branch.
-- VS Code's built-in merge editor shows *Incoming*, *Current* and *Result* panes — fine for students who struggle with raw markers.
-- **Fallback Tier 1:** two local branches plus a shared bundle on USB; the "server" is the teacher's laptop.
-- **Answer key:** Exit 1: the later (second) PR's author. 2: small PRs, merging main into your branch often, telling the team what you are editing, sensible file structure. 3: False — conflicts are normal when people work in parallel.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

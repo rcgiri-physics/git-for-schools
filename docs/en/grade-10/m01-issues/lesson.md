@@ -126,8 +126,4 @@ Order the life of an issue: *open · discuss · assign · work on a branch · cl
 Add an **issue template** to your repo (`.github/ISSUE_TEMPLATE/bug.md` on GitHub, `.forgejo/issue_template/…` or `.gitea/issue_template/…` on Forgejo) so every new bug report asks *what happened / what should happen / steps*. This book's own repository has templates in `.github/ISSUE_TEMPLATE/` — look at them.
 
 ## Teacher notes
-- **Timing:** hook 5 · understand 10 · kanban wall 15 (or lab) · lab 20 · exit 5. With a short period, do the wall *or* the online lab.
-- **Tier 0/1** teams use a paper kanban wall for the whole chapter. Keep titles in English or the students' language but code names in English.
-- **Rubric for issues:** clear verb-first title, why, done-check, one task, one assignee.
-- **Paper sort set:** include `help`, `Make site better`, `Add festival dates for 2083 BS to festival.html`, `ERROR!!!`, `Fix the about page and gallery and menu`, `Replace "Libary" with "Library" on index.html`, etc.
-- **Answer key:** Exit 1: title, what/why, done-when. 2: one person who owns the task. 3: False — features, docs, questions and ideas too.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

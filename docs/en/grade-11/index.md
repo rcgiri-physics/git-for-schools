@@ -28,14 +28,14 @@ Grades 8–10 happened inside the classroom. Grade 11 steps **outside**: other p
 ## Modules
 | # | Module | Periods | Tiers | Key ideas |
 |---|---|---|---|---|
-| 1 | [Licences and attribution](m01-licences/lesson.md) | 2 | 0–3 | CC BY, MIT, GPL, TASL credit |
-| 2 | [Reading a project](m02-reading-a-project/lesson.md) | 1 | 1–3 | README, CONTRIBUTING, `git grep` |
-| 3 | [Triage: a good first issue](m03-triage/lesson.md) | 1 | 0, 2–3 | size, clarity, claiming |
-| 4 | [Your first PR](m04-first-pr/lesson.md) | 2 | 2–3 | fork → PR → review |
-| 5 | [rebase, stash, revert, reset](m05-rebase-stash-revert/lesson.md) | 2 | 0–3 | golden rule, reflog |
-| 6 | [Commit and branch conventions](m06-conventions/lesson.md) | 1 | 0–3 | message body, Conventional Commits |
-| 7 | [Process models and Git workflows](m07-process-models/lesson.md) | 2 | 0–3 | waterfall, Scrum, XP |
-| 8 | [Data project](m08-data-project/lesson.md) | 3 | 1–3 | raw/clean, DATA.md |
+| 1 | [Licences and attribution](m01-licences/lesson.md) · [teacher guide](m01-licences/teacher-guide.md) | 2 | 0–3 | CC BY, MIT, GPL, TASL credit |
+| 2 | [Reading a project](m02-reading-a-project/lesson.md) · [teacher guide](m02-reading-a-project/teacher-guide.md) | 1 | 1–3 | README, CONTRIBUTING, `git grep` |
+| 3 | [Triage: a good first issue](m03-triage/lesson.md) · [teacher guide](m03-triage/teacher-guide.md) | 1 | 0, 2–3 | size, clarity, claiming |
+| 4 | [Your first PR](m04-first-pr/lesson.md) · [teacher guide](m04-first-pr/teacher-guide.md) | 2 | 2–3 | fork → PR → review |
+| 5 | [rebase, stash, revert, reset](m05-rebase-stash-revert/lesson.md) · [teacher guide](m05-rebase-stash-revert/teacher-guide.md) | 2 | 0–3 | golden rule, reflog |
+| 6 | [Commit and branch conventions](m06-conventions/lesson.md) · [teacher guide](m06-conventions/teacher-guide.md) | 1 | 0–3 | message body, Conventional Commits |
+| 7 | [Process models and Git workflows](m07-process-models/lesson.md) · [teacher guide](m07-process-models/teacher-guide.md) | 2 | 0–3 | waterfall, Scrum, XP |
+| 8 | [Data project](m08-data-project/lesson.md) · [teacher guide](m08-data-project/teacher-guide.md) | 3 | 1–3 | raw/clean, DATA.md |
 
 ## Chapter outcomes
 1. explain common open licences and credit sources correctly

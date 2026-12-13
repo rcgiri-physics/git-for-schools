@@ -127,8 +127,4 @@ Order: *fork · clone · branch · change · check · commit · push · PR · re
 Make a second contribution that is a little bigger: add an exercise answer to a teacher guide, or improve a translation.
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 15, rehearsal 10, lab 1–2 (10). P2: lab 3–6 (35), Parsons + exit 5. Reviews arrive between lessons — check them at the start of Module 5.
-- **Maintainers must respond kindly within a week;** add a `student-friendly` label. Agree this with the repository maintainers *before* the lesson.
-- CSTA 3B-AP-20 (version control in a group project) is the international precedent for this module — verify wording before citing.
-- **Tier 2:** set up a class copy of this repository on the LAN Forgejo with yourself as maintainer; merge good PRs there and forward the best ones upstream yourself.
-- **Answer key:** Exit 2: easy to review and merge quickly; you learn the process without getting stuck. Exit 3: False.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

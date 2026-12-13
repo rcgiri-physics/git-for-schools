@@ -162,7 +162,4 @@ Order: *start · mark bad · mark good · test · answer · repeat · reset*.
 Use `git bisect` with the terms `old`/`new` instead of `good`/`bad` (`git bisect start --term-old=without --term-new=with`) to find when a *feature* (not a bug) first appeared.
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 20, guess-the-number 15. P2: lab 35, Parsons + exit 5.
-- **Frame `blame` as "who can I ask?", not "who is at fault".** Math link: logarithms.
-- Build the demo repo on each PC before class, or bundle it.
-- **Answer key:** Exit 1: 6 (log₂ 64 = 6). 2: for each line, the last commit, its author and date. 3: False — it finds context and the person to ask. Lab 2: about 4 (⌈log₂ 11⌉). Exercise 4: 3, 6, 7, 10, 20.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

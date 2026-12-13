@@ -126,7 +126,4 @@ Match change → bump: renamed a command (major), new option (minor), typo fix (
 Add a workflow that runs when a tag `v*` is pushed and creates a release automatically.
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 20, cards 15. P2: lab 35, Parsons + exit 5.
-- Link to semver.org for the exact rules.
-- **10 change cards and answers:** rename `--input` to `--file` (MAJOR) · add `--quiet` option (MINOR) · fix wrong average (PATCH) · README typo (none) · remove a CSV column (MAJOR) · add a CSV column at the end (MINOR — unless users read columns by position: discuss!) · speed up the script, same output (PATCH) · change default output folder (MAJOR) · add Nepali translation of messages (MINOR) · update CI only (none).
-- **Answer key:** Exit 1: when a change is incompatible with the public API. 2: `CHANGELOG.md` in the repository (and summarised in release notes). 3: False under SemVer — each part has a meaning (CalVer does use dates).
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

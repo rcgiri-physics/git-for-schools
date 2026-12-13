@@ -145,9 +145,4 @@ Order: *mkdir ward-facts · cd ward-facts · pwd · ls*. Then: write the command
 Find out what `ls -l` shows that `ls` does not. What is the date column?
 
 ## Teacher notes
-- **Timing:** hook 5 · understand + see it 10 · human terminal 15 · lab 10 (steps 1–4; 5–6 as homework) · exit 5. If short of time, run the human terminal for only one pair at the front.
-- Use **Git Bash** on Windows labs so students see the same commands as on Linux. Pin it to the taskbar before class.
-- **Avoid `rm -r`** in this lesson. If a student asks how to delete, show `rmdir` on an empty folder only.
-- **Misconception:** the terminal is scary/dangerous. It only does what you type; most commands (all of today's) only look or create.
-- **Fallback Tier 0:** run the human-terminal game for the whole period, including the shortest-path challenge.
-- **Answer key:** Exit 1: moves to the folder above. 2: `pwd`. 3: False — it only does what you type. Lab 4: `cd` alone → home; `cd -` → back to the previous folder. Lab 5: `cd ~` or `cd`. Parsons answer as given; then `cd ..`.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

@@ -45,51 +45,85 @@ parts:
     chapters:
       - grade-09/index.md
       - grade-09/m01-terminal-bridge/lesson.md
+      - {path: grade-09/m01-terminal-bridge/teacher-guide.md, level: 2}
       - grade-09/m02-cli-basics/lesson.md
+      - {path: grade-09/m02-cli-basics/teacher-guide.md, level: 2}
       - grade-09/m03-branches/lesson.md
+      - {path: grade-09/m03-branches/teacher-guide.md, level: 2}
       - grade-09/m04-merge/lesson.md
+      - {path: grade-09/m04-merge/teacher-guide.md, level: 2}
       - grade-09/m05-remotes/lesson.md
+      - {path: grade-09/m05-remotes/teacher-guide.md, level: 2}
       - grade-09/m06-python-in-git/lesson.md
+      - {path: grade-09/m06-python-in-git/teacher-guide.md, level: 2}
       - grade-09/m07-sql-in-git/lesson.md
+      - {path: grade-09/m07-sql-in-git/teacher-guide.md, level: 2}
       - grade-09/m08-pair-project/lesson.md
+      - {path: grade-09/m08-pair-project/teacher-guide.md, level: 2}
 
   - title: "Part IV. Grade 10 — Team Workflows"
     chapters:
       - grade-10/index.md
       - grade-10/m01-issues/lesson.md
+      - {path: grade-10/m01-issues/teacher-guide.md, level: 2}
       - grade-10/m02-fork-clone-branch/lesson.md
+      - {path: grade-10/m02-fork-clone-branch/teacher-guide.md, level: 2}
       - grade-10/m03-pull-requests/lesson.md
+      - {path: grade-10/m03-pull-requests/teacher-guide.md, level: 2}
       - grade-10/m04-code-review/lesson.md
+      - {path: grade-10/m04-code-review/teacher-guide.md, level: 2}
       - grade-10/m05-conflicts/lesson.md
+      - {path: grade-10/m05-conflicts/teacher-guide.md, level: 2}
       - grade-10/m06-releases/lesson.md
+      - {path: grade-10/m06-releases/teacher-guide.md, level: 2}
       - grade-10/m07-static-site/lesson.md
+      - {path: grade-10/m07-static-site/teacher-guide.md, level: 2}
       - grade-10/m08-ci-intro/lesson.md
+      - {path: grade-10/m08-ci-intro/teacher-guide.md, level: 2}
       - grade-10/m09-team-project/lesson.md
+      - {path: grade-10/m09-team-project/teacher-guide.md, level: 2}
 
   - title: "Part V. Grade 11 — Open-Source Contributor"
     chapters:
       - grade-11/index.md
       - grade-11/m01-licences/lesson.md
+      - {path: grade-11/m01-licences/teacher-guide.md, level: 2}
       - grade-11/m02-reading-a-project/lesson.md
+      - {path: grade-11/m02-reading-a-project/teacher-guide.md, level: 2}
       - grade-11/m03-triage/lesson.md
+      - {path: grade-11/m03-triage/teacher-guide.md, level: 2}
       - grade-11/m04-first-pr/lesson.md
+      - {path: grade-11/m04-first-pr/teacher-guide.md, level: 2}
       - grade-11/m05-rebase-stash-revert/lesson.md
+      - {path: grade-11/m05-rebase-stash-revert/teacher-guide.md, level: 2}
       - grade-11/m06-conventions/lesson.md
+      - {path: grade-11/m06-conventions/teacher-guide.md, level: 2}
       - grade-11/m07-process-models/lesson.md
+      - {path: grade-11/m07-process-models/teacher-guide.md, level: 2}
       - grade-11/m08-data-project/lesson.md
+      - {path: grade-11/m08-data-project/teacher-guide.md, level: 2}
 
   - title: "Part VI. Grade 12 — Engineering with Git"
     chapters:
       - grade-12/index.md
       - grade-12/m01-internals/lesson.md
+      - {path: grade-12/m01-internals/teacher-guide.md, level: 2}
       - grade-12/m02-branching-strategies/lesson.md
+      - {path: grade-12/m02-branching-strategies/teacher-guide.md, level: 2}
       - grade-12/m03-ci/lesson.md
+      - {path: grade-12/m03-ci/teacher-guide.md, level: 2}
       - grade-12/m04-releases/lesson.md
+      - {path: grade-12/m04-releases/teacher-guide.md, level: 2}
       - grade-12/m05-security/lesson.md
+      - {path: grade-12/m05-security/teacher-guide.md, level: 2}
       - grade-12/m06-ai-diffs/lesson.md
+      - {path: grade-12/m06-ai-diffs/teacher-guide.md, level: 2}
       - grade-12/m07-blame-bisect/lesson.md
+      - {path: grade-12/m07-blame-bisect/teacher-guide.md, level: 2}
       - grade-12/m08-capstone/lesson.md
+      - {path: grade-12/m08-capstone/teacher-guide.md, level: 2}
       - grade-12/m09-where-next/lesson.md
+      - {path: grade-12/m09-where-next/teacher-guide.md, level: 2}
 
   - title: "Part VII. After Grade 12"
     chapters:

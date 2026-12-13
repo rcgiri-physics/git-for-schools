@@ -29,15 +29,15 @@ Grade 12 turns habits into **engineering**: first understanding the machine (int
 ## Modules
 | # | Module | Periods | Tiers | Key ideas |
 |---|---|---|---|---|
-| 1 | [Git from the inside](m01-internals/lesson.md) | 3 | 0–3 | blob, tree, commit, refs |
-| 2 | [Branching strategies](m02-branching-strategies/lesson.md) | 2 | 0–3 | trunk-based, GitHub flow, Gitflow, protection |
-| 3 | [CI automation](m03-ci/lesson.md) | 3 | 1–3 | workflows, runners, required checks |
-| 4 | [Releases and SemVer](m04-releases/lesson.md) | 2 | 1–3 | MAJOR.MINOR.PATCH, changelog |
-| 5 | [Security](m05-security/lesson.md) | 2 | 1–3 | secrets, incident checklist, signing, supply chain |
-| 6 | [Reviewing AI-assisted changes](m06-ai-diffs/lesson.md) | 2 | 0–3 | explain every line |
-| 7 | [blame and bisect](m07-blame-bisect/lesson.md) | 2 | 0–3 | binary search, `bisect run` |
-| 8 | [Team capstone](m08-capstone/lesson.md) | 8 | 1–3 | professional process |
-| 9 | [Where Git goes next](m09-where-next/lesson.md) | 3 | 0–3 | pathway map |
+| 1 | [Git from the inside](m01-internals/lesson.md) · [teacher guide](m01-internals/teacher-guide.md) | 3 | 0–3 | blob, tree, commit, refs |
+| 2 | [Branching strategies](m02-branching-strategies/lesson.md) · [teacher guide](m02-branching-strategies/teacher-guide.md) | 2 | 0–3 | trunk-based, GitHub flow, Gitflow, protection |
+| 3 | [CI automation](m03-ci/lesson.md) · [teacher guide](m03-ci/teacher-guide.md) | 3 | 1–3 | workflows, runners, required checks |
+| 4 | [Releases and SemVer](m04-releases/lesson.md) · [teacher guide](m04-releases/teacher-guide.md) | 2 | 1–3 | MAJOR.MINOR.PATCH, changelog |
+| 5 | [Security](m05-security/lesson.md) · [teacher guide](m05-security/teacher-guide.md) | 2 | 1–3 | secrets, incident checklist, signing, supply chain |
+| 6 | [Reviewing AI-assisted changes](m06-ai-diffs/lesson.md) · [teacher guide](m06-ai-diffs/teacher-guide.md) | 2 | 0–3 | explain every line |
+| 7 | [blame and bisect](m07-blame-bisect/lesson.md) · [teacher guide](m07-blame-bisect/teacher-guide.md) | 2 | 0–3 | binary search, `bisect run` |
+| 8 | [Team capstone](m08-capstone/lesson.md) · [teacher guide](m08-capstone/teacher-guide.md) | 8 | 1–3 | professional process |
+| 9 | [Where Git goes next](m09-where-next/lesson.md) · [teacher guide](m09-where-next/teacher-guide.md) | 3 | 0–3 | pathway map |
 
 ## Chapter outcomes
 1. describe Git's object model

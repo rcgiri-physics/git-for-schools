@@ -129,8 +129,4 @@ Order: *edit HTML · open in browser · commit · push · publish*.
 Add a `404.html` page ("page not found") and a simple CSS rule that makes the menu readable on phones (`@media (max-width: 600px) { … }`).
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 15, unplugged 10, lab 1–2 (10). P2: lab 3–6 (35), Parsons 5, exit 5.
-- **Credit images and text (CC BY). Never publish student names or photos.** Use the check script `check.sh` to validate that every internal link exists.
-- Pages settings change over time — check the host's current docs before class.
-- If the school has no internet, the LAN server is the "live" site for the exhibition.
-- **Answer key:** Exit 1: it is only files sent unchanged; no program runs per visitor. 2: on the school LAN (`python -m http.server`, or the Forgejo server). 3: False — static sites need none. Exercise 4: from the first `#` heading in the file (or the `title` in front-matter/nav).
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

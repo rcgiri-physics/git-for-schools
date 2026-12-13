@@ -103,6 +103,4 @@ Match field → Git use: research → reproducibility; industry → CI/CD; writi
 **Book complete — for the grades.** Continue with Part VII (*After Grade 12: the foundation, consolidated*) and Part VIII (*Version control in any project*).
 
 ## Teacher notes
-- **Timing:** P1: hook + understand 30, prepare questions 10. P2: talk/interview 40. P3: lab 30, exit 10.
-- **Re-check programme eligibility and dates the same week you teach this. Do not promise admissions or jobs.** The GitHub Student Developer Pack was not checked.
-- Invite alumni from Grade 12 capstones in earlier years once the curriculum has run.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

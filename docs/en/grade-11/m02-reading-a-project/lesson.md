@@ -137,7 +137,4 @@ Order the first steps on a new project: *read README · read CONTRIBUTING · che
 Draw a map of this repository's folders (like Grade 9 Module 1's tree) with one line describing each folder.
 
 ## Teacher notes
-- **Timing:** hook 5 · understand 10 · lab 30 · Parsons + exit 5. Use the notice-board hunt if computers are limited.
-- **Students under 18 should only contribute to projects the teacher has vetted** (this repo and consented partners).
-- **Worksheet answers (this repo):** 1 open offline-first Git curriculum for schools, Grades 8–12; 2 `pip install -r requirements.txt` then `mkdocs serve`; 3 CC BY 4.0 / MIT; 4 `good-first-issue` (and `student-friendly`); 5 `validate_frontmatter.py` and `mkdocs build --strict`; 6 two approvals including one teacher; 7 `needs-nepali-review`; 8 read from `git log -1`.
-- **Answer key:** Exit 1: `CONTRIBUTING.md`. 2: issues labelled `good-first-issue` / `student-friendly`. 3: False — read the rules first.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).
