@@ -22,3 +22,14 @@ Teacher creates a **private** class organisation. Students under 13 do not creat
 ## Power cuts
 
 Git saves nothing until you commit. Commit often; a commit is safe on disk even if the PC then loses power.
+
+## Instant feedback with `gfs check`
+
+`tools/gfs` is a small offline script that checks a student's repository at the end of a lab and prints ✓ or ✗ for each step, with a hint for anything missing. It only reads the repository. Copy it to the lab PCs (or the USB stick) and run it in Git Bash from inside the student's repo:
+
+```bash
+bash gfs list                # exercises it can check
+bash gfs check g09-m04       # e.g. Grade 9 Module 4: a merge commit, no conflict markers left
+```
+
+It ends with *You did it!* or *Try again* and exits 0 or 1, so it can also run in CI. Exercises cover Grade 8 Modules 3 and 5, Grade 9 Modules 2–8, Grade 10 Module 6, Grade 11 Module 8 and Grade 12 Modules 3 and 5. It checks the repository's state, not the quality of the work: still read the messages and diffs.

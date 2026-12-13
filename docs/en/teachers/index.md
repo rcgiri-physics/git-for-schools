@@ -31,4 +31,5 @@ Read [Part I. Teaching version control as a foundation](../book/teaching-foundat
 
 - [Training outline (3 hours)](training-outline.md)
 - [Setup guide](setup.md)
+- [Classroom posters](posters.md): the commit cycle, the three places, merge-conflict steps and the team routine, ready to print
 - [Nepali text status](ne-status.md)
