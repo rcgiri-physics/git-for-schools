@@ -152,8 +152,4 @@ Maximum 28 points; the first three rows are **individual**, the rest are shared 
 **Chapter complete.** Your team can now ship a real project together. In Grade 11 you will step outside your class: **licences**, reading and contributing to **real open-source projects**, and safer history tools (**rebase, stash, revert**).
 
 ## Teacher notes
-- **Rubric:** individual contribution visible in history (≥ 5 commits each); ≥ 2 PRs reviewed; issues linked; v1.0 tagged; viva (3 min) on one design decision. Ties into the school project work (verify with CDC).
-- **Timing:** P1 (week 1): charter + issues. P2 (week 2): demo + review clinic. P3 (week 3): release, retrospective, vivas. Between periods teams need lab access — book it in advance.
-- **Viva questions:** "Show me a PR you reviewed — what did you ask for and why?", "Why is this branch named like this?", "What would you do if your PR had a conflict now?"
-- **Fairness:** read messages and reviews, not only counts; students with fewer but larger, well-reviewed commits can still score well.
-- **Fallback Tier 1:** one shared USB "server" bundle per team, and a teacher-run integration session each week.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

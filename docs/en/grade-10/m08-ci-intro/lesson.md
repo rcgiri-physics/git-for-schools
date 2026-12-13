@@ -123,16 +123,4 @@ Order: *change · run check · read message · fix · commit*.
 Make `check.sh` also check that every page links back to `index.html`.
 
 ## Teacher notes
-- **Optional unit.** If time is short, skip to the team project.
-- **Timing:** hook 5 · understand 10 · robot game 5 · lab 20 · Parsons + exit 5.
-- If your Forgejo or GitHub organisation has Actions enabled, add this minimal workflow to the team repos before class so students see real ✓/✗ (GitHub: `.github/workflows/check.yml`; Forgejo: `.forgejo/workflows/check.yml`):
-    ```yaml
-    on: [push, pull_request]
-    jobs:
-      check:
-        runs-on: ubuntu-latest      # Forgejo: the label of your runner
-        steps:
-          - uses: actions/checkout@v4
-          - run: bash check.sh
-    ```
-- **Answer key:** Exit 1: pass/fail as an exit code (0 = pass) plus messages. 2: it checks every change automatically and quickly, so humans can focus on meaning. 3: False — it only checks its rules. Lab 4: the `<title>` rule.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

@@ -135,8 +135,4 @@ Order: *fork · clone · branch · commit · push to fork*.
 Find out what `git push -u` (set upstream tracking) changes: after it, what does `git status` say about your branch?
 
 ## Teacher notes
-- **Timing:** hook 5 · understand 10 · role-play 10 · lab 15 · exit 5. Prepare the template repo and an extra commit to push during lab step 5.
-- Students 13+ only create accounts; teacher-managed organisation preferred. On a LAN Forgejo, create pseudonymous accounts in advance.
-- **Typical confusion:** `origin` vs `upstream`; also "tracking branch" vs "remote". Keep the ladder diagram on the board.
-- **Fallback Tier 1:** forks need a server. Without one, teach the role-play and simulate `upstream` with a second local repo: `git remote add upstream ../teacher-copy`.
-- **Answer key:** Exit 1: when you want to contribute to a repo you cannot write to (or keep your own long-term copy on the server). 2: the remote name for the original project you forked from. 3: False — a fork is a whole server-side repository; a branch is a label inside one. Extension: it records the remote branch so `git status` says "ahead/behind 'origin/feature/about-page'" and plain `git push`/`git pull` work.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

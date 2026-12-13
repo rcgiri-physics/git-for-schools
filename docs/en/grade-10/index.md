@@ -29,15 +29,15 @@ Grade 9 was two people. Grade 10 is a **team** with a **server** in the middle: 
 ## Modules
 | # | Module | Periods | Tiers | Key ideas |
 |---|---|---|---|---|
-| 1 | [Issues as a to-do list](m01-issues/lesson.md) | 1 | 0, 2–3 | issue anatomy, labels, `Closes #N` |
-| 2 | [Fork vs clone vs branch](m02-fork-clone-branch/lesson.md) | 1 | 2–3 | `origin`, `upstream` |
-| 3 | [Pull requests](m03-pull-requests/lesson.md) | 2 | 1–3 | PR description, `format-patch` |
-| 4 | [Code review with a checklist](m04-code-review/lesson.md) | 2 | 0–3 | kind, specific, actionable |
-| 5 | [Real merge conflicts](m05-conflicts/lesson.md) | 1 | 1–3 | merge `origin/main` into the branch |
-| 6 | [Tags and releases](m06-releases/lesson.md) | 1 | 1–3 | annotated tags, changelog |
-| 7 | [Publishing a static website](m07-static-site/lesson.md) | 2 | 1–3 | Pages, LAN server |
-| 8 | [Automatic checks (CI) intro — optional](m08-ci-intro/lesson.md) | 1 | 1–3 | exit codes, CI |
-| 9 | [Team project](m09-team-project/lesson.md) | 3 | 1–3 | charter, demo, retrospective |
+| 1 | [Issues as a to-do list](m01-issues/lesson.md) · [teacher guide](m01-issues/teacher-guide.md) | 1 | 0, 2–3 | issue anatomy, labels, `Closes #N` |
+| 2 | [Fork vs clone vs branch](m02-fork-clone-branch/lesson.md) · [teacher guide](m02-fork-clone-branch/teacher-guide.md) | 1 | 2–3 | `origin`, `upstream` |
+| 3 | [Pull requests](m03-pull-requests/lesson.md) · [teacher guide](m03-pull-requests/teacher-guide.md) | 2 | 1–3 | PR description, `format-patch` |
+| 4 | [Code review with a checklist](m04-code-review/lesson.md) · [teacher guide](m04-code-review/teacher-guide.md) | 2 | 0–3 | kind, specific, actionable |
+| 5 | [Real merge conflicts](m05-conflicts/lesson.md) · [teacher guide](m05-conflicts/teacher-guide.md) | 1 | 1–3 | merge `origin/main` into the branch |
+| 6 | [Tags and releases](m06-releases/lesson.md) · [teacher guide](m06-releases/teacher-guide.md) | 1 | 1–3 | annotated tags, changelog |
+| 7 | [Publishing a static website](m07-static-site/lesson.md) · [teacher guide](m07-static-site/teacher-guide.md) | 2 | 1–3 | Pages, LAN server |
+| 8 | [Automatic checks (CI) intro — optional](m08-ci-intro/lesson.md) · [teacher guide](m08-ci-intro/teacher-guide.md) | 1 | 1–3 | exit codes, CI |
+| 9 | [Team project](m09-team-project/lesson.md) · [teacher guide](m09-team-project/teacher-guide.md) | 3 | 1–3 | charter, demo, retrospective |
 
 ## Chapter outcomes
 1. plan team work with issues

@@ -65,14 +65,23 @@ parts:
     chapters:
       - grade-10/index.md
       - grade-10/m01-issues/lesson.md
+      - {path: grade-10/m01-issues/teacher-guide.md, level: 2}
       - grade-10/m02-fork-clone-branch/lesson.md
+      - {path: grade-10/m02-fork-clone-branch/teacher-guide.md, level: 2}
       - grade-10/m03-pull-requests/lesson.md
+      - {path: grade-10/m03-pull-requests/teacher-guide.md, level: 2}
       - grade-10/m04-code-review/lesson.md
+      - {path: grade-10/m04-code-review/teacher-guide.md, level: 2}
       - grade-10/m05-conflicts/lesson.md
+      - {path: grade-10/m05-conflicts/teacher-guide.md, level: 2}
       - grade-10/m06-releases/lesson.md
+      - {path: grade-10/m06-releases/teacher-guide.md, level: 2}
       - grade-10/m07-static-site/lesson.md
+      - {path: grade-10/m07-static-site/teacher-guide.md, level: 2}
       - grade-10/m08-ci-intro/lesson.md
+      - {path: grade-10/m08-ci-intro/teacher-guide.md, level: 2}
       - grade-10/m09-team-project/lesson.md
+      - {path: grade-10/m09-team-project/teacher-guide.md, level: 2}
 
   - title: "Part V. Grade 11 — Open-Source Contributor"
     chapters:

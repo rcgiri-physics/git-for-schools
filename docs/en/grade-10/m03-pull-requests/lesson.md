@@ -151,7 +151,4 @@ Order: *create branch · commit · push · open PR · review · merge · delete 
 Open a **draft** PR early ("work in progress") to get feedback before you finish. When is that useful?
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 15, paper PRs 15, lab 1–2 (5). P2: lab 3–6 (35), Parsons 5, exit 5.
-- Keep PRs small (one issue). On Tier 2 Forgejo the PR flow is the same as on GitHub. Tier 1: simulate with `git format-patch` and a printed diff.
-- **Before class:** make sure each team has issues from Module 1 and that `main` is protected (or at least agreed as "no direct pushes").
-- **Answer key:** Exit 1: links the PR to issue #1 and closes the issue when the PR is merged into the default branch. 2: so someone reviews it first — catches mistakes, shares knowledge, protects `main`. 3: False — it points at a branch; no code is copied.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).
