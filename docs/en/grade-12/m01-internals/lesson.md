@@ -169,7 +169,4 @@ Order what `git commit` creates: *blob for each changed file · tree · commit p
 Explain, using objects, why `git clone` of a repo with 10 years of history can still be fast, and what `git clone --depth 1` changes.
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 25, unplugged 10. P2: see it (live) 10, lab 1–5 (30). P3: lab 6–8 (30), Parsons 5, exit 5.
-- Packfiles compress storage — mention only if asked. Tier 0: draw the object graph on paper from a printed `cat-file` listing.
-- On Windows, if `core.autocrlf` is on, a file created by Git Bash with LF is still stored with LF, so the `hi` blob hash matches; if students create the file in Notepad, the hash differs (CRLF) — a nice demonstration that the hash depends on every byte.
-- **Answer key:** Exit 1: an object holding one file's contents (no name). 2: one commit hash (40 hex characters). 3: False. Lab 6: two new objects (the tree and the commit); the blob is reused. Lab 7: HEAD holds a commit hash instead of `ref: refs/heads/main`.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

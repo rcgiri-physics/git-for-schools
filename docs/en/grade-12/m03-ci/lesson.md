@@ -167,8 +167,4 @@ Order: *push · workflow triggers · steps run · pass/fail shown on PR · merge
 Add a `workflow_dispatch:` trigger so the workflow can be run by hand, and a `schedule:` trigger that checks external links once a week.
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 20, relay 15. P2: see it 5, lab 1–3 (35). P3: lab 4–6 (35), Parsons + exit 5.
-- **Tier 0/1:** run `check.sh` by hand; the idea is the same. **Pin action versions.**
-- Forgejo Actions needs a runner (`forgejo-runner`) registered on the LAN server; test it before class (`offline/forgejo-lan/` is untested on hardware — budget time).
-- GitHub Actions minutes are free for public repositories; private repositories have a monthly quota — check the current limits for your organisation.
-- **Answer key:** Exit 1: events such as push, pull_request, schedule, manual dispatch. 2: so only reviewed changes with green checks reach it. 3: False — CI only proves the checks you wrote passed.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

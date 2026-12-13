@@ -15,7 +15,7 @@ It was first written for schools in Nepal, and every lesson works in a classroom
 | You are… | Start with | Then |
 |---|---|---|
 | **a student** following the book on your own | Grade 8, Module 1 | one module at a time; do the PRIMM lab and at least one "Practise more" exercise; check yourself with the exit ticket |
-| **a teacher** | [Part I: Teaching version control as a foundation](teaching-foundation.md) and the [Teacher hub](../teachers/index.md) | teach one module ahead of your class; use the teacher guide/notes and answer keys |
+| **a teacher** | [Part I: Teaching version control as a foundation](teaching-foundation.md) and the [Teacher hub](../teachers/index.md) | teach one module ahead of your class; use the module's teacher guide and its answer keys |
 | **a learner joining late** (+2, university, adult) | [Part VII: the bridge course](after-grade-12.md#bridge-course) | the competency checklist, then Part VIII |
 | **someone starting a project** | [Part VIII: Version control in any project](any-project.md) | the cheat sheet and troubleshooting appendices |
 | **a curriculum planner** | Part I and the CDC brief | the alignment files in the repository |
@@ -51,7 +51,7 @@ Each module follows the same pattern, so students and teachers always know where
 7. **Parsons practice** — put the steps in order.
 8. **Common mistakes** — symptom, cause, fix.
 9. **Practise more with free resources** — exercises from the best free materials worldwide.
-10. **Exit ticket**, **Key points**, **New words**, **Extension quest**, and **Teacher notes** with answer keys.
+10. **Exit ticket**, **Key points**, **New words**, **Extension quest**, and **Teacher notes**, which point to the module's separate **teacher guide** (timing, materials, common errors, fallbacks, differentiation, evidence to collect and the full answer key).
 
 ## Delivery tiers
 
