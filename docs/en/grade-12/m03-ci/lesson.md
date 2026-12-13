@@ -21,11 +21,13 @@ license: CC-BY-4.0
     **By the end you can:** write a CI workflow, read its logs, fix a failing run, and make green CI a rule for merging.
 
 ## Hook (5 min)
+
 A robot runs your checks on every PR, in a clean computer, in under a minute — and refuses the merge if they fail. This book has one: every lesson you are reading was checked by it.
 
 ## Understand it
 
 ### From check script to pipeline
+
 In Grade 10 you ran `check.sh` by hand. **CI (Continuous Integration)** runs such checks automatically. A **workflow** (also called a **pipeline**) is a YAML file in the repository describing:
 
 - **triggers** — *when* to run (`on: push`, `on: pull_request`, on a schedule, by hand);
@@ -54,18 +56,22 @@ jobs:
 Every push to a PR triggers a run; the PR shows ✓ or ✗ next to each job, with a link to the **log**.
 
 ### Why a fresh machine matters
+
 CI starts from a clean computer every time. "Works on my machine" problems — a file you forgot to commit, a library installed only on your PC — fail in CI. That is a feature: CI proves the project builds **from the repository alone**.
 
 ### Reading a red run
+
 1. Open the failed job; find the **first** red step.
 2. Read the last lines of its log — the error is usually there.
 3. Reproduce locally: run the same command on your computer.
 4. Fix, commit, push — the PR re-runs automatically.
 
 ### CI as a rule
+
 Combine with branch protection (Module 2): *"require status checks to pass before merging"*. Now `main` can only receive changes that passed the checks.
 
 ### Good CI habits
+
 - **Fast:** under ~5 minutes, or people stop waiting for it.
 - **Pinned:** use fixed versions (`actions/checkout@v4`, `python-version: "3.12"`) so runs are repeatable.
 - **Safe:** never print secrets; PRs from forks don't get secrets (Module 5).
@@ -73,9 +79,11 @@ Combine with branch protection (Module 2): *"require status checks to pass befor
 - **Beyond tests:** linters, link checks, data validation, building the website, building the PDF of a book.
 
 ### CD: continuous delivery/deployment
+
 **CD** goes one step further: after CI passes on `main`, automatically publish (deploy the website, upload a release). This book's `.github/workflows/pages.yml` builds and deploys the site on every push to `main`.
 
 ## See it
+
 This book's own CI (`.github/workflows/ci.yml`, shortened):
 
 ```yaml
@@ -114,9 +122,11 @@ $ echo $?
 In CI this appears as a red ✗ on the step `run: bash check.sh`, with exactly those lines in its log.
 
 ## Unplugged: the pipeline relay (15 min)
+
 Students stand in a line as a pipeline: **trigger** (receives a "push" card), **checkout** (copies the paper project), **check 1** (every page has a title), **check 2** (every link exists), **report** (holds up ✓ or ✗). Pass three paper projects through, one with a hidden broken link. Then remove the "checkout" student — what goes wrong? (Checks run on nothing.)
 
 ## PRIMM lab (90 min)
+
 1. Look at `.github/workflows/ci.yml` in this repo. **Predict** what happens on a PR: which steps, in which order, and what makes it red.
 2. In your capstone repo (start from `practice-repos/g12-capstone-starter`), add a workflow running `bash check.sh` on push and pull request. Push; watch the first run.
 3. Push a broken change (e.g. add a row `7,bad row without a value` to `data/sample.csv`) on a branch and open a PR. **Investigate** the red run; read the log; reproduce it locally.
@@ -127,9 +137,11 @@ Students stand in a line as a pipeline: **trigger** (receives a "push" card), **
 **Tier 1:** run the steps by hand in a fresh clone (`git clone . /tmp/ci-test && cd /tmp/ci-test && bash check.sh`) — this imitates the clean machine.
 
 ## Parsons practice (5 min)
+
 Order: *push · workflow triggers · steps run · pass/fail shown on PR · merge allowed or blocked*.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | Workflow never runs | file in the wrong folder or wrong `on:` | `.github/workflows/*.yml` (GitHub), `.forgejo/workflows/*.yml` (Forgejo); check triggers |
@@ -140,6 +152,7 @@ Order: *push · workflow triggers · steps run · pass/fail shown on PR · merge
 | Red run ignored and merged | no protection | require status checks |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | GitHub Skills [**Hello GitHub Actions**](https://github.com/skills/hello-github-actions) (13+, account). | 3 | 45 min | completed course |
@@ -149,11 +162,13 @@ Order: *push · workflow triggers · steps run · pass/fail shown on PR · merge
 | 5 | Read `tools/smoke_practice_repos.sh` in this repo. What does it test, and why is that useful for a curriculum? | 1 | 15 min | answer |
 
 ## Exit ticket (5 min)
+
 1. What triggers a workflow?
 2. Why protect `main`?
 3. *Misconception:* "Green CI means no bugs."
 
 ## Key points
+
 - A **workflow** = triggers + jobs + steps, in YAML in the repo.
 - CI runs on a **fresh machine**: it proves the project works from the repo alone.
 - Read the first red step's log; reproduce locally; fix; push.
@@ -161,10 +176,13 @@ Order: *push · workflow triggers · steps run · pass/fail shown on PR · merge
 - **CD** publishes automatically after CI passes.
 
 ## New words
+
 **workflow / pipeline**, **trigger**, **job**, **step**, **runner**, **action**, **status check**, **continuous delivery (CD)**, **flaky test** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Add a `workflow_dispatch:` trigger so the workflow can be run by hand, and a `schedule:` trigger that checks external links once a week.
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

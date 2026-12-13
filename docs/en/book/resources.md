@@ -20,6 +20,7 @@ Every lesson in this book has a **"Practise more with free resources"** section.
 | [Oh My Git!](https://ohmygit.org/) ([source](https://github.com/git-learning-game/oh-my-git)) | Card game on top of *real* Git repositories; Windows/Linux/macOS download | 9–10 | 1 after download | none | Blue Oak Model 1.0.0 (permissive) · yes for code; check art |
 
 ### Learn Git Branching level map
+
 Levels are opened with `?level=<id>` (online: `https://learngitbranching.js.org/?locale=en_US&level=intro1`). The same ids work in the self-hosted copy.
 
 | Level id | Name (Main / Remote tab) | Used in |
@@ -50,6 +51,7 @@ Type `levels` inside the app to see the full list, and `sandbox` to leave a leve
 | [CS50 Web, Lecture 1: Git](https://cs50.harvard.edu/web/2020/weeks/1/) | Free university lecture video + notes | 11–12 | 3 | none | Harvard CS50 terms · link only |
 
 ### Software Carpentry episode map
+
 | Episode | Topic | Used in |
 |---|---|---|
 | [1 Automated Version Control](https://swcarpentry.github.io/git-novice/01-basics.html) | why version control | G8 M1 |

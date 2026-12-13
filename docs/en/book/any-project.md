@@ -53,7 +53,7 @@ Use these steps for a new project, or to bring an existing one under control.
 
 ## 4. A sensible project layout
 
-```
+```text
 my-project/
 ├── README.md           what, how to run, contact
 ├── LICENSE             permission
@@ -74,12 +74,14 @@ Not every project needs every file. Start with README, LICENSE and `.gitignore`.
 ## 5. Recipes by project type
 
 ### 5.1 School assignments and homework
+
 - One repository per subject or per big assignment.
 - Commit at the end of every work session with a message that says what you did.
 - Submit a **tag** (`submitted`) or the repository link if the teacher accepts it; the history shows your process (and protects you if someone claims you copied).
 - **Checklist:** `.gitignore` · commit per session · tag on submission.
 
 ### 5.2 Essays, reports, theses and books
+
 - Write in **plain text**: Markdown (convert with Pandoc to Word/PDF), or **LaTeX** (Overleaf has a [Git integration](https://www.overleaf.com/learn/how-to/Git_integration)).
 - Put **one sentence per line** (or one paragraph per line): diffs become readable and two people's edits rarely conflict.
 - Keep references in a `.bib` file; figures as files in `figures/` with the scripts that make them.
@@ -88,6 +90,7 @@ Not every project needs every file. Start with README, LICENSE and `.gitignore`.
 - **Checklist:** text format · line-per-sentence · tag per submission · bibliography in Git.
 
 ### 5.3 Research analysis and notebooks
+
 - Separate `data/raw/` (never edited), `data/clean/` (made by scripts), `scripts/` or `notebooks/`, `results/` (usually ignored and regenerated).
 - Record the software environment (`requirements.txt`, `environment.yml`).
 - **Jupyter notebooks** store outputs inside the file, which makes huge, unreadable diffs: clear outputs before committing (or use a tool such as `nbstripout`), and use [nbdime](https://nbdime.readthedocs.io/) to diff and merge notebooks.
@@ -96,17 +99,20 @@ Not every project needs every file. Start with README, LICENSE and `.gitignore`.
 - **Checklist:** raw/clean split · environment file · clean notebooks · CITATION.cff · tag the version used in each paper.
 
 ### 5.4 Data projects
+
 - Everything from Grade 11 Module 8: raw stays raw, clean by script, `DATA.md` with source, date, licence and changes, a changelog per data version.
 - Validate the data in CI (header, types, row counts, no personal data columns).
 - Large data: see §7.
 - **Checklist:** DATA.md · licence checked · validation in CI · no personal data.
 
 ### 5.5 Websites and documentation sites
+
 - Static sites (Grade 10 M7) or site generators (MkDocs, Hugo, Jekyll): content in Markdown, published by CI from `main`.
 - Preview every PR before merging; run a link checker in CI.
 - **Checklist:** `check` in CI · PR review · publish from `main` only · credits for images.
 
 ### 5.6 Programs and apps (any language)
+
 - `.gitignore` for the language (build folders, virtual environments, `node_modules/`).
 - Commit the **lock file** (`package-lock.json`, `poetry.lock`) for apps so builds are repeatable.
 - Tests in CI from day one; branch protection when the team grows.
@@ -114,41 +120,48 @@ Not every project needs every file. Start with README, LICENSE and `.gitignore`.
 - **Checklist:** language `.gitignore` · lock file · tests in CI · releases.
 
 ### 5.7 Mobile apps and games
+
 - Engines (Unity, Godot, Unreal) have ready `.gitignore` templates — use them; never commit the `Library/` or build caches.
 - Art, audio and video → **Git LFS** (§7); consider LFS **file locking** so two artists don't edit the same binary at once.
 - Keep signing keys and store credentials **out** of the repository.
 - **Checklist:** engine `.gitignore` · LFS for assets · locking for binaries · no signing keys.
 
 ### 5.8 Design, images and other binary files
+
 - Binary files can't be merged: agree **one owner per file** at a time, or use LFS locking.
 - Keep **exports** (PNG, PDF) only if needed; keep the **source** (SVG, `.kra`, `.fig` export) as the tracked file.
 - Prefer text-based formats where possible (SVG instead of PNG for diagrams).
 - **Checklist:** source files tracked · owner per file · LFS above a few MB.
 
 ### 5.9 Spreadsheets
+
 - Keep the **data** as **CSV** (diffable) and the calculations as a script; use the spreadsheet only to view.
 - If you must keep `.xlsx`, also export the important sheets to CSV in each commit so changes are visible.
 - Beware: spreadsheet programs silently change values when saving CSV (leading zeros in ward codes, dates). Check `git diff` after every save.
 - **Checklist:** CSV as truth · formulas → scripts · check diffs for silent changes.
 
 ### 5.10 Arduino, Raspberry Pi and hardware
+
 - Track sketches/code, wiring notes, circuit and PCB design files (KiCad files are text), a parts list (`BOM.csv`), photos of the build (LFS if many).
 - Tag the version that is flashed onto each device (`device-a-v1.2`).
 - **Checklist:** code + schematics + BOM · tag per flashed version · no Wi-Fi passwords in code (use a `secrets.h` that is git-ignored, with a `secrets.example.h`).
 
 ### 5.11 Translation and multilingual documentation
+
 - One file per language (`docs/en/…`, `docs/ne/…`) with the same structure — as this book does.
 - Mark which English version a translation follows (a commit id or a "last synced" note), so translators can run `git diff <that-id> -- docs/en/page.md` to see what changed since.
 - Labels such as `needs-nepali-review`; native-speaker review on every PR.
 - **Checklist:** parallel folders · "translated from" marker · reviewer per language.
 
 ### 5.12 Organisations: NGOs, offices, municipalities, schools
+
 - Policies, procedures, forms, minutes and open data as **Markdown/CSV in a repository**; proposals for change as **PRs**; discussion in **issues**; approved versions as **tags** (`policy-2083-v2`).
 - The history is an audit trail: who changed what, when, who approved it, and why.
 - Personal data stays in proper record systems, **not** in Git.
 - **Checklist:** text formats · PR for every change · approvals required · tagged official versions · no personal data.
 
 ### 5.13 Personal: notes, configuration files, portfolio
+
 - A notes repository (Markdown) synced between devices.
 - "Dotfiles" — your tool configurations — in a repository so a new computer is set up in minutes.
 - A portfolio repository: `CONTRIBUTIONS.md`, `BADGES.md`, pathway map (Grade 12 M9).
@@ -156,6 +169,7 @@ Not every project needs every file. Start with README, LICENSE and `.gitignore`.
 ## 6. Bringing an existing project under version control
 
 ### A folder full of `final_final` copies
+
 You can turn renamed copies into a real history, oldest first, keeping their dates. Test on a **copy** of the folder:
 
 ```bash
@@ -185,11 +199,13 @@ a95e70a 2026-09-01 Import old copy: essay.md
 Now `git diff` between any two old versions works — the `final_final` problem from Grade 8, solved retroactively.
 
 ### A ZIP or shared-drive project
+
 1. Copy the latest version into a new folder; `git init`; add `.gitignore`; commit "Import project as of <date>".
 2. Keep the old ZIPs as an archive; don't try to reconstruct every past state unless it matters.
 3. From now on, all changes go through commits.
 
 ### From another version control system
+
 Subversion, Mercurial and others can be converted with dedicated tools (`git svn`, import tools on hosts). See *Pro Git* chapter 9 (*Git and Other Systems*).
 
 ## 7. Large files and binaries
@@ -250,6 +266,7 @@ Check your host's LFS storage limits; a school Forgejo server can host LFS too.
 Copy and adapt. (All templates in this book are MIT-licensed.)
 
 ### `README.md`
+
 ```markdown
 # Project name
 One sentence: what this is and who it is for.
@@ -269,6 +286,7 @@ Code: MIT. Content: CC BY 4.0. See LICENSE.
 ```
 
 ### `CONTRIBUTING.md`
+
 ```markdown
 # Contributing
 - Open or pick an issue first; comment before starting.
@@ -280,6 +298,7 @@ Code: MIT. Content: CC BY 4.0. See LICENSE.
 ```
 
 ### Pull request template (`.github/pull_request_template.md` or `.forgejo/pull_request_template.md`)
+
 ```markdown
 ## What
 ## Why
@@ -292,6 +311,7 @@ Closes #
 ```
 
 ### `.gitattributes`
+
 ```gitattributes
 * text=auto
 *.sh text eol=lf
@@ -301,6 +321,7 @@ Closes #
 ```
 
 ### Minimal CI workflow (`.github/workflows/check.yml`; Forgejo: `.forgejo/workflows/check.yml`)
+
 ```yaml
 name: check
 on: [push, pull_request]
@@ -313,6 +334,7 @@ jobs:
 ```
 
 ### `CHANGELOG.md`
+
 ```markdown
 # Changelog
 ## [Unreleased]
@@ -322,6 +344,7 @@ jobs:
 ```
 
 ### `CITATION.cff`
+
 ```yaml
 cff-version: 1.2.0
 message: "If you use this, please cite it as below."

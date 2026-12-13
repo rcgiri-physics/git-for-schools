@@ -21,11 +21,13 @@ license: CC-BY-4.0
     **By the end you can:** merge a branch, say whether Git did a fast-forward or made a merge commit, and calmly resolve a conflict.
 
 ## Hook (5 min)
+
 Two edits to the same line of the poem. Sita wrote *"Rivers flow down to the Terai"*; Hari wrote *"Rivers rush to the plains"*. Who wins? Should a computer decide?
 
 ## Understand it
 
 ### Merging joins two lines of work
+
 In Module 3 the history split into branches. **Merging** brings the work of one branch *into* another. You always merge **into the branch you are on**:
 
 ```bash
@@ -36,9 +38,10 @@ git merge add-verse      # bring add-verse's commits into main
 Git can merge in two ways, depending on the shape of the history.
 
 ### Case 1: fast-forward
+
 If `main` has **not moved** since the branch was made, there is nothing to combine. Git simply slides the `main` label forward to the branch's newest commit:
 
-```
+```text
  before:  c1 -- c2 [main]                 after:  c1 -- c2 -- c3 [main] [add-verse]
                   \
                    c3 [add-verse]
@@ -47,9 +50,10 @@ If `main` has **not moved** since the branch was made, there is nothing to combi
 No new commit is made. Git prints `Fast-forward`.
 
 ### Case 2: merge commit
+
 If **both** branches have new commits, Git makes a new **merge commit** with **two parents** — it joins the two lines:
 
-```
+```text
  before:        c3 [fix-spelling]          after:        c3 -------.
                /                                         /           \
   c1 -- c2 --+                              c1 -- c2 --+             m [main]
@@ -60,9 +64,10 @@ If **both** branches have new commits, Git makes a new **merge commit** with **t
 Git compares both branches with their **common ancestor** (`c2`, the last commit they share) and combines the changes automatically — as long as they changed *different* lines.
 
 ### Conflicts: when a human must decide
+
 If both branches changed **the same lines** of the same file, Git cannot know which version is right. It stops and marks the file with a **conflict**:
 
-```
+```text
 Mountains stand tall
 <<<<<<< HEAD
 Rivers flow down to the Terai          <- the version on the branch you are on (main)
@@ -84,9 +89,11 @@ The morning is cold
     A conflict is Git politely asking a human for a decision. Nothing is lost: both versions are in the file and in history. If you feel lost, `git merge --abort` puts everything back to before the merge.
 
 ### Avoiding conflicts
+
 Conflicts are normal in teams, but you can make them rare: **merge often** (small branches live short lives), **split work by file or section**, and **talk** before two people edit the same paragraph.
 
 ## See it
+
 A fast-forward, then a real conflict:
 
 ```console
@@ -130,6 +137,7 @@ $ git log --oneline --graph --all
 The merge commit `97832b0` has two parents — you can see both lines joining in the graph.
 
 ## Unplugged: the paper merge-conflict game (20 min)
+
 Pairs share a printed 5-line poem — this is the **common ancestor**.
 
 1. Each partner gets a copy and edits it with their own pen colour: partner A changes lines 1 and 3; partner B changes lines 3 and 5.
@@ -138,6 +146,7 @@ Pairs share a printed 5-line poem — this is the **common ancestor**.
 4. Write the rule on the board: *Git can combine changes to different lines, but when both change the same line, a human decides.*
 
 ## PRIMM lab (40 min)
+
 1. **Predict:** you merge `add-verse` (new lines) into `main`. Will there be a conflict? Will it be a fast-forward? Run `git switch main`, `git merge add-verse`.
 2. **Investigate:** `git log --graph --oneline --all`. Was it a fast-forward or a merge commit? How can you tell?
 3. **Create a conflict:** make sure you have a `poem.txt` committed on `main`. On `fix-spelling` change line 2 and commit; on `main` change line 2 differently and commit. **Predict**, then `git merge fix-spelling`.
@@ -147,9 +156,11 @@ Pairs share a printed 5-line poem — this is the **common ancestor**.
 7. **Make:** write a team rule for your pair project: who edits which file, and how often you merge.
 
 ## Parsons practice (10 min)
+
 Order for resolving a conflict: *merge · open the file · edit and remove markers · git add · git commit*.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | Markers `<<<<<<<` left in the file and committed | forgot to delete them | edit the file, remove markers, commit again; search with `git grep "<<<<<<<"` |
@@ -159,6 +170,7 @@ Order for resolving a conflict: *merge · open the file · edit and remove marke
 | "Git deleted my line!" | you chose the other side | it is still in the branch's commit; `git show fix-spelling:poem.txt` |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Learn Git Branching [`intro3` "Merging in Git"](https://learngitbranching.js.org/?locale=en_US&level=intro3). | 1 / 3 | 10 min | goal graph drawing |
@@ -168,11 +180,13 @@ Order for resolving a conflict: *merge · open the file · edit and remove marke
 | 5 | **Conflict cards (paper):** the teacher hands out 6 pairs of edits; decide for each: no conflict / fast-forward / conflict. | 0 | 10 min | answers |
 
 ## Exit ticket (5 min)
+
 1. When does a conflict happen?
 2. What do the markers mean?
 3. *Misconception:* "After a conflict my work is lost." True or false?
 
 ## Key points
+
 - `git merge <branch>` brings that branch's work **into the current branch**.
 - **Fast-forward:** the label just moves; **merge commit:** a new commit with two parents.
 - Git merges changes to **different lines** automatically; the **same lines** → conflict → a human decides.
@@ -180,10 +194,13 @@ Order for resolving a conflict: *merge · open the file · edit and remove marke
 - Merge often, split work, talk — fewer conflicts.
 
 ## New words
+
 **merge**, **fast-forward**, **merge commit**, **common ancestor**, **conflict**, **conflict markers** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 After a merge commit, run `git log --first-parent --oneline`. What does it hide? Why might a team like this view?
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

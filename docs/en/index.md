@@ -17,9 +17,11 @@ Free, open, offline-first lessons on **Git and version control** for Grades 8–
 | [12](grade-12/index.md) | Engineering with Git | professional teams ship safely, repeatedly |
 
 ## For teachers
+
 Start with the [teacher hub](teachers/index.md). Each lesson lists the **delivery tiers** it supports: 0 no computer · 1 offline computers · 2 school LAN · 3 internet.
 
 ## The book chapters
+
 - [Part I. Teaching version control as a foundation](book/teaching-foundation.md)
 - [Part VII. After Grade 12: the foundation, consolidated](book/after-grade-12.md) (with a 4-week bridge course)
 - [Part VIII. Version control in any project](book/any-project.md)
@@ -27,9 +29,11 @@ Start with the [teacher hub](teachers/index.md). Each lesson lists the **deliver
 - [Cheat sheet](book/cheatsheet.md) · [Troubleshooting](book/troubleshooting.md)
 
 ## More
+
 [Glossary](glossary.md) · [Pathway map](pathways.md) · [Policy brief draft](cdc-brief.md)
 
 ## How every lesson is built
+
 See the [module template](module-template.md). Lessons follow **PRIMM**: Predict → Run → Investigate → Modify → Make.
 
 Reusable under CC BY 4.0 — see attribution (`ATTRIBUTION.md` in the repo root).

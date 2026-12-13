@@ -20,11 +20,13 @@ license: CC-BY-4.0
     **By the end you can:** open an unfamiliar repository and, in 30 minutes, know what it is, how to run it, how to contribute, and what is being worked on.
 
 ## Hook (5 min)
+
 You join a new club. Before you speak at the first meeting, you read the notice board: rules, who is in charge, what is planned. A repository's notice board is its **README**, **CONTRIBUTING** file, **licence** and **issues**.
 
 ## Understand it
 
 ### The standard files
+
 Most healthy open-source projects have the same set of files at the top level. Learn to look for them first:
 
 | File | Answers | In this book's repo |
@@ -40,6 +42,7 @@ Most healthy open-source projects have the same set of files at the top level. L
 | `.github/` | issue/PR templates, CI workflows, code owners | yes |
 
 ### A reading strategy (30 minutes)
+
 1. **README** — one sentence: what is this project for?
 2. **LICENSE** — may I contribute and reuse?
 3. **CONTRIBUTING** — the rules for a first contribution; checks to run.
@@ -50,6 +53,7 @@ Most healthy open-source projects have the same set of files at the top level. L
 8. **Run it** — follow the README's build steps. If they fail, *that* might be your first contribution (improving the README)!
 
 ### Git commands for orientation
+
 | Question | Command |
 |---|---|
 | What are the top-level folders? | `ls` / `git ls-files \| head` |
@@ -62,9 +66,11 @@ Most healthy open-source projects have the same set of files at the top level. L
 `git grep` searches only tracked files and is much faster than searching the folder by hand.
 
 ### Is this project healthy?
+
 Signs of a welcoming project: a clear README and CONTRIBUTING, recent commits, issues that get replies, labels for beginners, a code of conduct. Warning signs: no licence, no activity for years, unanswered issues, rude comments. Contribute where you will be welcome.
 
 ## See it
+
 Orienting in this book's repository:
 
 ```console
@@ -83,9 +89,11 @@ docs/en/grade-08/m03-first-repo/lesson.md
 ```
 
 ## Unplugged: the notice-board hunt (10 min, Tier 0 option)
+
 Print `README.md`, `CONTRIBUTING.md` and the first page of `git log --oneline` of this repository. Pin them on the wall like a notice board. Teams race to answer the worksheet questions using only the printouts.
 
 ## PRIMM lab (30 min)
+
 1. Open this repo (on the server, or your clone). Answer the 8 questions on the worksheet:
     1. What is the project for, in one sentence?
     2. How do I build the website locally?
@@ -101,9 +109,11 @@ Print `README.md`, `CONTRIBUTING.md` and the first page of `git log --oneline` o
 5. **Make:** write a 5-line "how to contribute" summary in your own words.
 
 ## Parsons practice (5 min)
+
 Order the first steps on a new project: *read README · read CONTRIBUTING · check issues · build/run · ask*.
 
 ## Common mistakes
+
 | Mistake | Fix |
 |---|---|
 | Starting to change code before reading CONTRIBUTING | read it first; it may require an issue first |
@@ -112,6 +122,7 @@ Order the first steps on a new project: *read README · read CONTRIBUTING · che
 | Getting lost in a big project | follow the 30-minute strategy; ask in the issue |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Open Source Guides, [**How to Contribute**](https://opensource.guide/how-to-contribute/) — section "Orienting yourself to a new project". Compare its checklist with ours. | 3 | 20 min | 2 differences |
@@ -120,21 +131,26 @@ Order the first steps on a new project: *read README · read CONTRIBUTING · che
 | 4 | Pick an open project from your country (e.g. [OKN localboundaries](https://github.com/openknowledgenp/localboundaries)). Answer worksheet questions 1, 3 and 8 for it. | 3 | 20 min | answers |
 
 ## Exit ticket (5 min)
+
 1. Which file tells you how to contribute?
 2. Where do you look for easy tasks?
 3. *Misconception:* "Just send a PR without reading anything."
 
 ## Key points
+
 - Read the standard files first: README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT.
 - Follow a strategy: purpose → licence → rules → tree → history → issues → PRs → run.
 - `git log`, `git shortlog`, `git grep` orient you fast.
 - Choose healthy, welcoming projects.
 
 ## New words
+
 **CONTRIBUTING file**, **code of conduct**, **governance**, **`git grep`**, **maintainer** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Draw a map of this repository's folders (like Grade 9 Module 1's tree) with one line describing each folder.
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

@@ -21,14 +21,16 @@ license: CC-BY-4.0
     **By the end you can:** mark a finished version with an annotated tag, publish a release with notes, and keep a changelog.
 
 ## Hook (5 min)
+
 The head teacher asks: *"Which version of the website is the finished one we showed at the festival?"* The team is still committing new changes every day. How do you point to *exactly* the version that was shown — today, and in a year?
 
 ## Understand it
 
 ### Tags: names that never move
+
 A **branch** label moves forward with every commit. A **tag** is a label that **stays on one commit for ever**. It answers "which exact snapshot was version 1.0?".
 
-```
+```text
   c1 -- c2 -- c3 -- c4 -- c5   [main]   <- main keeps moving
               ^
            (v1.0)                       <- the tag stays here
@@ -45,6 +47,7 @@ Two kinds:
 Tags are **not pushed automatically**: `git push origin v1.0` (or `git push --tags` for all).
 
 ### Releases
+
 A **release** is a tag plus **release notes** on the hosting server's *Releases* page, often with files to download (a ZIP of the site, a program). Notes are written for **users**, not programmers:
 
 ```markdown
@@ -57,11 +60,13 @@ A **release** is a tag plus **release notes** on the hosting server's *Releases*
 ```
 
 ### The changelog
+
 `CHANGELOG.md` collects the notes of **every** release, newest first, in the repository itself. The free standard [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) uses the headings *Added, Changed, Deprecated, Removed, Fixed, Security* and keeps an *Unreleased* section at the top for changes not yet released.
 
 Release notes and changelogs are **not** the same as `git log`. The log has every small commit ("Fix typo in about.html"); the changelog says what matters to users.
 
 ### Version numbers, lightly
+
 Many projects number versions **MAJOR.MINOR.PATCH** (`1.2.0`):
 
 - **PATCH** (1.2.**1**) — a small fix;
@@ -71,6 +76,7 @@ Many projects number versions **MAJOR.MINOR.PATCH** (`1.2.0`):
 This is called **semantic versioning**; Grade 12 learns its exact rules. For the school site: v1.0.0 at the festival, v1.1.0 when the gallery is added, v1.1.1 for a typo fix.
 
 ### Going back to a release
+
 ```bash
 git switch --detach v1.0     # look at the festival version (read-only "detached HEAD")
 git switch main              # come back
@@ -79,6 +85,7 @@ git log --oneline v1.0..main # which commits came after it?
 ```
 
 ## See it
+
 ```console
 $ git tag -a v1.0.0 -m "Festival version"
 $ git tag
@@ -98,9 +105,11 @@ To http://school-server/team-3/school-website.git
 ```
 
 ## Unplugged (5 min)
+
 Hold up the class magazine card row from Grade 8. Clip a **paper clip** labelled *v1.0* onto one card, and a **sticky note** *main* onto the newest card. Add two cards: the sticky note moves, the paper clip does not.
 
 ## PRIMM lab (30 min)
+
 1. On `main`, when the site is ready, **predict** what `git tag` lists. Then: `git tag -a v1.0.0 -m "First public version"`.
 2. `git push origin v1.0.0`. On the server, open *Releases* (or *Tags*) and create a release from the tag with notes using the headings above.
 3. **Predict:** what happens to the tag if you commit more? (It stays on the old commit.) Make a commit and check with `git log --oneline --decorate`.
@@ -108,9 +117,11 @@ Hold up the class magazine card row from Grade 8. Clip a **paper clip** labelled
 5. **Make:** write `CHANGELOG.md` for v1.0.0 in three bullet points, with an empty `## [Unreleased]` section on top. Commit it via a PR.
 
 ## Parsons practice (5 min)
+
 Order: *main is ready · tag · push tag · release notes · announce*.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | Tag not on the server | tags are not pushed by default | `git push origin v1.0.0` |
@@ -119,6 +130,7 @@ Order: *main is ready · tag · push tag · release notes · announce*.
 | `fatal: tag 'v1.0' already exists` | — | choose the next version number |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | *Pro Git* [§2.6 **Tagging**](https://git-scm.com/book/en/v2/Git-Basics-Tagging): try `git tag -l "v1.*"` and tagging an older commit. | 1 / 3 | 15 min | commands used |
@@ -128,21 +140,26 @@ Order: *main is ready · tag · push tag · release notes · announce*.
 | 5 | Look at this book's own `CHANGELOG.md` (in the repository). Which headings does it use? | 1 | 5 min | headings |
 
 ## Exit ticket (5 min)
+
 1. What does a tag mark?
 2. What goes in release notes?
 3. *Misconception:* "The tag moves when I commit." True or false?
 
 ## Key points
+
 - A **tag** is a permanent name on one commit; use **annotated** tags for versions.
 - Push tags explicitly; never move a public tag — release a new version instead.
 - A **release** = tag + notes for users; a **changelog** collects them in the repo.
 - MAJOR.MINOR.PATCH: break · add · fix (details in Grade 12).
 
 ## New words
+
 **tag**, **annotated tag**, **release**, **release notes**, **changelog**, **semantic version** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Run `git describe` on a commit after the tag. What do the parts of its output mean? (Learn Git Branching level `mixed5` "Git Describe".)
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

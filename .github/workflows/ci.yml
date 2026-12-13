@@ -19,11 +19,8 @@ jobs:
         run: python tools/check_datasets.py
       - name: Link check (relative links)
         run: python tools/check_links.py
-      - name: Markdown lint
-        uses: DavidAnson/markdownlint-cli2-action@v16
-        with:
-          globs: "docs/en/**/*.md"
-        continue-on-error: true
+      - name: Markdown lint (rules in .markdownlint-cli2.yaml)
+        run: npx --yes markdownlint-cli2@0.24.2 "docs/en/**/*.md"
       - name: Build site
         run: mkdocs build --strict
       - name: Practice-repo smoke test

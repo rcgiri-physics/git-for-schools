@@ -6,18 +6,21 @@
 **Materials:** a team repo per team on the class server with the `g10-school-website` starter; the board (host project board or a wall); printed rubric and viva questions (below); projector for demos.
 
 ## Before class
+
 - Create team repos, protect `main`, and (if available) enable the CI workflow from Module 8.
 - Book lab time between the three periods.
 - Agree the privacy rule with the class: no student names, photos, marks or phone numbers on the site.
 
 ## Board drawing (copy this)
-```
+
+```text
  issue -> branch -> commits -> PR -> CI ✓ -> review -> merge -> (weekly) demo -> (end) release
    ^                                                                      |
    +-------------------- new issues from feedback ------------------------+
 ```
 
 ## Common errors
+
 - **Roles treated as jobs** ("I'm the tester, so I don't write code"). Roles are hats: everyone writes code and reviews.
 - **Direct pushes to `main`.** Protect `main`; every change goes through a PR with one approval from someone else.
 - **Three "About" pages again:** issues without assignees. Every issue gets one owner on the board.
@@ -25,12 +28,14 @@
 - **Retrospective that blames people.** The three questions are about the process.
 
 ## Fallbacks
+
 - **Tier 1:** one shared USB "server" bundle per team, and a teacher-run integration session each week where the teacher merges bundles on their laptop.
 - **Few computers:** pairs inside the team share a PC; each still commits under their own pseudonym.
 - **No Pages host:** publish on the LAN server for the exhibition (Module 7).
 - **Alternative project:** a small Python app (quiz, unit converter) with the same process. Django is optional enrichment only.
 
 ## Rubric (out of 15)
+
 | Criterion | Points |
 |---|---|
 | Individual contribution visible in history (≥ 5 commits each) | 3 |
@@ -43,20 +48,24 @@
 **Fairness:** read messages and reviews, not only counts. Students with fewer but larger, well-reviewed commits can still score well.
 
 ## Viva questions
+
 - "Show me a PR you reviewed. What did you ask for and why?"
 - "Why is this branch named like this?"
 - "What would you do if your PR had a conflict now?"
 - "Show me where in the history I can see your work."
 
 ## Differentiation
+
 - **Support:** give the team a starter list of 10 issues to adapt; assign roles for week 1.
 - **Stretch:** CI on PRs, a `404.html`, a changelog in Keep a Changelog format, the Django enrichment.
 
 ## Evidence to collect
+
 - `CHARTER.md`, the board, the graph, ≥ 10 issues, PRs with reviews, the `v1.0.0` tag and release notes, the live URL, `RETRO.md`.
 - `git shortlog -s -n` per team (as a prompt, not a mark), and viva notes.
 
 ## Answer key
+
 - **Parsons:** issue → branch → commits → PR → review → merge → demo.
 - **Exit 2:** commits per person (`git shortlog -s -n`), PRs opened and reviewed, issues closed, review comments written.
 - **Exit 3:** names of reviewers should be visible on each merged PR.

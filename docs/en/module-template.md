@@ -34,9 +34,11 @@ license: CC-BY-4.0
 | 13 | **Teacher notes** | one line linking to `teacher-guide.md` | — |
 
 ## Teacher guide sections (all grades)
+
 Goal · timing · materials · before class (Grades 9–12) · board drawing · common errors · fallback if no internet / no computer · differentiation · evidence to collect · answer key (including the free-resource exercises) · extension quest.
 
 ## Rules
+
 - Concept before commands. Commands and code stay in English.
 - Diagrams are plain text inside code blocks, so they print on any printer and work offline.
 - Free resources are **linked, not copied**, unless their licence allows it (see the library).

@@ -12,9 +12,10 @@
 **Tools:** Git internals tools, CI (GitHub Actions / Forgejo Actions), static analysis/check scripts.
 
 ## How this chapter is built
+
 Grade 12 turns habits into **engineering**: first understanding the machine (internals), then the systems professionals build around it — strategies, automation, releases, security, AI review and debugging — all applied in a six-week capstone.
 
-```
+```text
  M1  internals              (the machine)
  M2  strategies             (team rules)
  M3  CI                     (robots)
@@ -27,6 +28,7 @@ Grade 12 turns habits into **engineering**: first understanding the machine (int
 ```
 
 ## Modules
+
 | # | Module | Periods | Tiers | Key ideas |
 |---|---|---|---|---|
 | 1 | [Git from the inside](m01-internals/lesson.md) · [teacher guide](m01-internals/teacher-guide.md) | 3 | 0–3 | blob, tree, commit, refs |
@@ -40,6 +42,7 @@ Grade 12 turns habits into **engineering**: first understanding the machine (int
 | 9 | [Where Git goes next](m09-where-next/lesson.md) · [teacher guide](m09-where-next/teacher-guide.md) | 3 | 0–3 | pathway map |
 
 ## Chapter outcomes
+
 1. describe Git's object model
 2. choose and justify a branching strategy
 3. write and read CI workflows
@@ -49,14 +52,17 @@ Grade 12 turns habits into **engineering**: first understanding the machine (int
 7. locate a bug with bisect
 
 ## Free resources used in this chapter
+
 [*Pro Git*](https://git-scm.com/book/en/v2) chapters 7 and 10, [*Git from the Bottom Up*](https://jwiegley.github.io/git-from-the-bottom-up/), MIT [Missing Semester](https://missing.csail.mit.edu/2020/version-control/), [Semantic Versioning](https://semver.org/), GitHub/Forgejo Actions docs, [pre-commit](https://pre-commit.com/), [gitleaks](https://github.com/gitleaks/gitleaks), [OpenSSF Scorecard](https://scorecard.dev/), GitHub Skills (Actions, releases, supply chain) and the PLOS *Ten Simple Rules* paper. Full list: [free resource library](../book/resources.md).
 
 ## Assessment
+
 Capstone rubric, CI green, viva on design decisions. First-draft item bank: `assessments/g12-item-bank.md` (to be reviewed after Pilot 1).
 
 ## Capstone
+
 A 3–4 person team project for 6+ weeks (CDC's software-project unit caps groups at four). Practice repo: `practice-repos/g12-capstone-starter/`.
 
-
 ## After Grade 12
+
 Continue with [After Grade 12: the foundation, consolidated](../book/after-grade-12.md) and [Version control in any project](../book/any-project.md).

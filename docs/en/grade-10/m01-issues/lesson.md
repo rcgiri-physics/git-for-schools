@@ -21,17 +21,20 @@ license: CC-BY-4.0
     **By the end you can:** write an issue that anyone can act on, label and assign it, plan with a board, and close it from a commit.
 
 ## Hook (5 min)
+
 A team of four building the school website says *"we'll just remember what to do"*. Two weeks later, three people have each made an "About us" page, and nobody made the contact page. What went wrong?
 
 ## Understand it
 
 ### An issue is a written task
+
 An **issue** (called a *ticket* or *work item* on some platforms) is a task, bug report, question or idea written down **where the whole team can see it** — on the Issues page of the repository's host. Each issue gets a number (`#1`, `#2`, …), a discussion thread, and a status: **open** or **closed**.
 
 Issues turn "we should…" into a shared, numbered, checkable list. They are also history: a year later, you can read *why* a feature was built.
 
 ### Anatomy of a good issue
-```
+
+```text
 Title:   Add contact page with the school's phone and address        <- verb first, specific
 
 What:    The website has no way to contact the school.
@@ -52,12 +55,14 @@ Labels:  feature        Assignee: @student-12
 A good issue is **one task**, small enough for one person in a few days, with a **"done when"** check so everyone agrees when it is finished.
 
 ### Labels, assignees, milestones, boards
+
 - **Labels** group issues: `bug` (something is wrong), `feature` (something new), `docs` (writing), `good first issue` (easy start for newcomers — Grade 11!).
 - **Assignee** — the *one* person responsible. Several people can help, but one person owns it.
 - **Milestone** — a target date or version (`v1.0 — exhibition day`).
 - **Board** (kanban) — columns *To do · Doing · Done*; each issue is a card that moves right.
 
 ### Linking work to issues
+
 When you fix an issue, mention its number. Most hosts (GitHub, GitLab, Forgejo/Codeberg) understand **closing keywords**: a commit message or pull request description containing `Closes #3` or `Fixes #3` will automatically close issue #3 when merged into the main branch. Just `#3` (without the keyword) creates a link without closing.
 
 ```bash
@@ -65,9 +70,10 @@ git commit -m "Add contact page (closes #3)"
 ```
 
 ## See it
+
 A team board at the start of the project:
 
-```
+```text
 | To do                              | Doing                         | Done                 |
 |------------------------------------|-------------------------------|----------------------|
 | #4 Add photo gallery      feature  | #2 Write About page  @s-07    | #1 Set up repo       |
@@ -78,9 +84,11 @@ A team board at the start of the project:
 Every card has a number, a label and — once someone starts — exactly one owner.
 
 ## Unplugged: the kanban wall (15 min)
+
 Draw three columns on the board or a wall: **To do · Doing · Done**. Each team writes the tasks of the School Website project on sticky notes, one task per note, using the "anatomy" above (title + done-when on the back). Rules: a person can have at most **two** notes in *Doing*; a note moves to *Done* only when its done-when check is ticked by someone else.
 
 ## PRIMM lab (25 min)
+
 1. In your team's repo (LAN server or hosting platform), open the **Issues** page.
 2. **Predict:** which of these is a good issue — `fix it`, `Add contact form to the school website`, `website bad`? Why?
 3. Write **5 issues** for the School Website project, each with *what, why, done when*. **Modify** them after a neighbour team's feedback.
@@ -89,9 +97,11 @@ Draw three columns on the board or a wall: **To do · Doing · Done**. Each team
 6. **Make:** put them on a board (the host's project board, or the wall); agree the first three to do. Make one commit with `closes #N` in the message and push — watch the issue close.
 
 ## Parsons practice (5 min)
+
 Order the life of an issue: *open · discuss · assign · work on a branch · close with a commit message that mentions it*.
 
 ## Common mistakes
+
 | Problem | Fix |
 |---|---|
 | One issue holds a whole week's work | split it; one task each |
@@ -101,6 +111,7 @@ Order the life of an issue: *open · discuss · assign · work on a branch · cl
 | Personal data (phone numbers, marks) in an issue | issues are visible to everyone in the repo; edit it out |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | GitHub Docs: [**Hello World**](https://docs.github.com/en/get-started/start-your-journey/hello-world) — read the steps; then compare with your class server: where is the Issues tab? | 3 | 15 min | 2 differences |
@@ -109,21 +120,26 @@ Order the life of an issue: *open · discuss · assign · work on a branch · cl
 | 4 | **Paper sort:** the teacher gives 10 issues; mark each *good / fix it* and rewrite the weak ones. | 0 | 15 min | rewritten issues |
 
 ## Exit ticket (5 min)
+
 1. What three parts make a good issue?
 2. Who should an issue be assigned to?
 3. *Misconception:* "Issues are only for bugs." True or false?
 
 ## Key points
+
 - An **issue** is a numbered, visible task with a discussion and a status.
 - Good issue: verb-first title, what + why, **done when** checks; one task.
 - Labels group, one assignee owns, milestones set targets, boards show flow.
 - `Closes #N` in a merged commit or PR closes the issue automatically.
 
 ## New words
+
 **issue**, **label**, **assignee**, **milestone**, **kanban board**, **closing keyword** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Add an **issue template** to your repo (`.github/ISSUE_TEMPLATE/bug.md` on GitHub, `.forgejo/issue_template/…` or `.gitea/issue_template/…` on Forgejo) so every new bug report asks *what happened / what should happen / steps*. This book's own repository has templates in `.github/ISSUE_TEMPLATE/` — look at them.
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

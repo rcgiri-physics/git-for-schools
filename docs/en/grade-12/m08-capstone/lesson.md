@@ -21,14 +21,17 @@ license: CC-BY-4.0
     **By the end you can:** run a professional-style project from charter to second release, and explain and defend its design and process.
 
 ## Hook (5 min)
+
 A client — a local organisation, with written consent — needs a small tool: a validated data repository for their records, a simple web page, a translation of documentation. Your team of 3–4 (CDC's software-project unit allows at most four members) has 6+ weeks. Everything you learned since Grade 8 comes together here.
 
 ## Understand it
 
 ### What makes a project "professional"?
+
 Not size — **process**. A small project is professional when anyone can see *what* is being built (issues), *why* each change was made (PRs, messages), *that* it works (CI), *which* version is which (releases), *how* to use and contribute (docs), and *that* it is safe (security review, no private data).
 
 ### The planning documents (week 1)
+
 | Document | Contents | Built on |
 |---|---|---|
 | `CHARTER.md` | goal, client, team roles (rotating), meetings, communication | G10 M9 |
@@ -38,14 +41,17 @@ Not size — **process**. A small project is professional when anyone can see *w
 | Issues + milestones | ≥ 20 issues, milestones per release | G10 M1 |
 
 ### Project options
+
 - **(a) Data repository** with a data card (`DATA.md`, `CITATION.cff`), cleaning scripts, and CI that validates the CSV on every PR — builds directly on Grade 11 Module 8.
 - **(b) Web or Python app** — links to the CDC OOP/programming syllabus; tests in CI.
 - **(c) Documentation or translation** contribution to a partner project — with the maintainers' consent and their review process.
 
 ### Requirements (all options)
+
 ≥ 20 issues · PRs with reviews (every member authors and reviews) · CI green on `main` · branch protection on `main` · ≥ 2 tagged releases following SemVer · `README`, `CONTRIBUTING`, `CHANGELOG`, `LICENSE`, `SECURITY.md` · no secrets, no personal data.
 
 ### Milestones
+
 | Week | Milestone | Evidence |
 |---|---|---|
 | 1 | plan: charter, contributing, risks, ≥ 20 issues | documents, board |
@@ -55,9 +61,11 @@ Not size — **process**. A small project is professional when anyone can see *w
 | 6 | release `v1.0.0` + client demo + viva + retrospective | tag, demo, `RETRO.md` |
 
 ### The viva
+
 Each member explains, in about 5 minutes: one **design decision** (and an alternative you rejected), one **review** you gave (and what changed because of it), one **problem** you solved with Git (conflict, revert, bisect …), and how the **history** shows your work.
 
 ## See it
+
 A capstone repository at release time:
 
 ```console
@@ -78,13 +86,15 @@ CHARTER.md    CONTRIBUTING.md  LICENSE  RETRO.md   check.sh     data/
 ```
 
 ## Weekly cycle
-```
+
+```text
  Monday: plan issues for the week (board)
    -> branches -> PRs -> review -> CI -> merge (every day)
  Friday: 5-minute demo to the class/teacher; update risks
 ```
 
 ## Lab
+
 1. Week 1: write the planning documents; open ≥ 20 issues; set milestones.
 2. Week 2: build the skeleton from `practice-repos/g12-capstone-starter`; add CI (Module 3); protect `main` (Module 2).
 3. Weeks 3–4: features via PRs; release `v0.1.0` (Module 4).
@@ -92,9 +102,11 @@ CHARTER.md    CONTRIBUTING.md  LICENSE  RETRO.md   check.sh     data/
 5. Week 6: release `v1.0.0`; demo; viva; retrospective.
 
 ## Parsons practice
+
 Order the weekly cycle: *plan issues · branch · PR · review · CI · merge · demo*.
 
 ## Rubric (100 points)
+
 | Area | Points | Look for |
 |---|---|---|
 | Repository quality | 25 | structure, README/CONTRIBUTING/CHANGELOG/LICENSE, clean history, conventions followed |
@@ -106,6 +118,7 @@ Order the weekly cycle: *plan issues · branch · PR · review · CI · merge ·
 | Viva | 15 | individual explanation of a decision, a review and a Git problem |
 
 ## Common mistakes
+
 | Problem | Fix |
 |---|---|
 | Plan written, then ignored | update the board every Monday; issues for all work |
@@ -115,6 +128,7 @@ Order the weekly cycle: *plan issues · branch · PR · review · CI · merge ·
 | Client's real personal data used | synthetic or anonymised data only, agreed in writing |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Perez-Riverol et al., [*Ten Simple Rules for Taking Advantage of Git and GitHub*](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1004947): score your project against the ten rules. | 3 | 30 min | score sheet |
@@ -123,14 +137,17 @@ Order the weekly cycle: *plan issues · branch · PR · review · CI · merge ·
 | 4 | Software Carpentry [**Citation**](https://swcarpentry.github.io/git-novice/12-citation.html) — make sure your `CITATION.cff` is valid. | 1 / 3 | 15 min | file |
 
 ## Exit ticket
+
 1. What was your hardest decision and why?
 2. How does the history show each member's work?
 3. *Check:* what would you do differently?
 
 ## Key points
+
 - Professional = visible process: issues, PRs, reviews, CI, releases, docs, security.
 - Plan in week 1, CI in week 2, release early (week 3), harden in week 5, release and reflect in week 6.
 - Every member authors, reviews and can explain their work.
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

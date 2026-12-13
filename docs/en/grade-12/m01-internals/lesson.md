@@ -21,14 +21,16 @@ license: CC-BY-4.0
     **By the end you can:** inspect Git's objects with plumbing commands, draw the object graph of a small repository, and explain branches, HEAD and tags as references.
 
 ## Hook (5 min)
+
 Git feels like magic: it brings back last year's file in a second, knows exactly what changed, and two computers can compare histories without sending everything. Today we open the box. Inside there is no magic — just small files in a folder, named by fingerprints.
 
 ## Understand it
 
 ### Content-addressed storage
+
 Git stores everything as **objects** in `.git/objects/`. Each object is named by a **hash** — a 40-character fingerprint (SHA-1; newer Git can use SHA-256) calculated from the object's **content**:
 
-```
+```text
  "hi\n"  --SHA-1-->  45b983be36b73c0788dc9cbcb76cbb80fc7bb057
 ```
 
@@ -39,6 +41,7 @@ Three consequences explain much of Git's behaviour:
 3. **Integrity.** If anyone changes an old object, its hash no longer matches its name. And because each commit includes its parent's hash, changing *any* old commit changes every commit after it. History cannot be altered silently — this is why rebase creates *new* commit ids (Grade 11).
 
 ### The four object types
+
 | Object | Stores | Like |
 |---|---|---|
 | **blob** | the contents of one file (no name, no date) | the text on a page |
@@ -46,7 +49,7 @@ Three consequences explain much of Git's behaviour:
 | **commit** | one tree (the snapshot) + parent commit(s) + author, committer, dates + message | a dated, signed photo with a caption |
 | **tag** (annotated) | a pointer to a commit + tagger, date, message | a label with a note |
 
-```
+```text
  commit e303976 ----------> tree 0d8a474 ----> blob 45b983b  ("hi\n")   named a.txt
    parent: (none)
    "Add a.txt"
@@ -59,6 +62,7 @@ Three consequences explain much of Git's behaviour:
 So Grade 8's model was exactly right: **a commit is a whole snapshot** (a tree), and unchanged files are *shared* (the same blob), not copied.
 
 ### References: branches, HEAD, tags
+
 Objects never change. The things that *move* are **references** — small text files holding a hash:
 
 - a **branch** = `.git/refs/heads/main`, containing one commit hash;
@@ -69,6 +73,7 @@ Objects never change. The things that *move* are **references** — small text f
 Committing = write new blobs/trees + a commit object, then update the branch file to the new hash. That is all.
 
 ### Porcelain and plumbing
+
 Commands you have used (`add`, `commit`, `log`) are **porcelain** — the friendly surface. Underneath are **plumbing** commands that read and write objects directly:
 
 | Plumbing | Does |
@@ -81,9 +86,11 @@ Commands you have used (`add`, `commit`, `log`) are **porcelain** — the friend
 | `git count-objects -v` | how many objects are stored |
 
 ### Packfiles
+
 Loose objects are compressed (zlib). Later, Git packs many objects into **packfiles** and stores similar versions as **deltas** to save space (`git gc`). This is a storage optimisation; the *model* is still snapshots.
 
 ## See it
+
 Real output (the blob and tree hashes will be identical on your computer — they depend only on content):
 
 ```console
@@ -118,9 +125,11 @@ $ git cat-file -p HEAD^{tree}
 The number `1791692100` is the time in seconds since 1 January 1970 (Unix time); `+0545` is the author's time zone (Nepal, UTC+5:45); yours will differ.
 
 ## Unplugged: build the object graph (20 min)
+
 Give pairs a printed version of the *See it* output. Using three colours of cards (blob, tree, commit) and arrows, build the object graph. Then add a third commit on paper that changes `a.txt` to "hello": which cards are new? Which are reused? (New blob, new tree, new commit; `b.txt`'s blob is reused.) Finally, place sticky notes for `main` and `HEAD`.
 
 ## PRIMM lab (80 min)
+
 1. `git init demo && cd demo`, `echo hi > a.txt`, `git add a.txt`.
 2. **Predict:** what is in `.git/objects` now? Look: `find .git/objects -type f`. (Surprise: `add` already wrote the blob.)
 3. `git cat-file -t <hash>` and `git cat-file -p <hash>` on the blob. Compare with `git hash-object a.txt`.
@@ -131,9 +140,11 @@ Give pairs a printed version of the *See it* output. Using three colours of card
 8. **Make:** draw the object graph for 3 commits and 2 files (one changed, one not), with refs.
 
 ## Parsons practice (10 min)
+
 Order what `git commit` creates: *blob for each changed file · tree · commit pointing to tree and parent · move branch file*.
 
 ## Common mistakes
+
 | Misunderstanding | Correction |
 |---|---|
 | "Git stores differences" | the model stores snapshots; deltas are only a packing optimisation |
@@ -143,6 +154,7 @@ Order what `git commit` creates: *blob for each changed file · tree · commit p
 | "The blob knows its file name" | names live in trees |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | *Pro Git* [§10.2 **Git Objects**](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects) — build a commit **only with plumbing** (`hash-object -w`, `update-index`, `write-tree`, `commit-tree`). | 1 / 3 | 45 min | your commit's `cat-file -p` |
@@ -152,21 +164,26 @@ Order what `git commit` creates: *blob for each changed file · tree · commit p
 | 5 | *Pro Git* [§10.1 **Plumbing and Porcelain**](https://git-scm.com/book/en/v2/Git-Internals-Plumbing-and-Porcelain) and [§10.4 **Packfiles**](https://git-scm.com/book/en/v2/Git-Internals-Packfiles): run `git gc` on a repo and look in `.git/objects/pack`. | 1 / 3 | 20 min | what you found |
 
 ## Exit ticket (5 min)
+
 1. What is a blob?
 2. What does a branch file contain?
 3. *Misconception:* "Git stores differences between versions." True or false? (Conceptually it stores snapshots.)
 
 ## Key points
+
 - Objects are named by the **hash of their content**: identical content stored once; any change is detectable.
 - **blob** (contents) · **tree** (folder) · **commit** (tree + parents + metadata + message) · **tag**.
 - **References** (branches, HEAD, tags, remote branches) are small files holding hashes; only they move.
 - Porcelain commands are built on plumbing commands you can run yourself.
 
 ## New words
+
 **object**, **hash / SHA-1**, **blob**, **tree**, **content-addressed**, **reference (ref)**, **plumbing / porcelain**, **packfile**, **detached HEAD** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Explain, using objects, why `git clone` of a repo with 10 years of history can still be fast, and what `git clone --depth 1` changes.
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

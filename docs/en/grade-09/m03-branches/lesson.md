@@ -21,14 +21,16 @@ license: CC-BY-4.0
     **By the end you can:** explain what a branch really is, create one, switch between branches, and read a branch graph.
 
 ## Hook (5 min)
+
 Two students want to improve the same poem differently: Sita adds a verse, Hari fixes spelling. Do they have to take turns? What if Sita's verse turns out badly — can we throw it away without losing Hari's fixes?
 
 ## Understand it
 
 ### A branch is a label, not a copy
+
 In Grade 8 the history was one straight line of commits. A **branch** is simply a **name stuck on one commit** — like a sticky note. The default branch is usually called `main`.
 
-```
+```text
   c1 <-- c2 <-- c3
                 ^
               [main]
@@ -36,7 +38,7 @@ In Grade 8 the history was one straight line of commits. A **branch** is simply 
 
 When you make a new commit on a branch, the commit is added *after* the one the label points to, and **the label moves forward** to the new commit:
 
-```
+```text
   c1 <-- c2 <-- c3 <-- c4
                        ^
                      [main]        <- the label moved
@@ -44,7 +46,7 @@ When you make a new commit on a branch, the commit is added *after* the one the 
 
 Creating a new branch makes a **new label on the same commit** — nothing is copied:
 
-```
+```text
   c1 <-- c2 <-- c3
                 ^
          [main] [add-verse]
@@ -52,7 +54,7 @@ Creating a new branch makes a **new label on the same commit** — nothing is co
 
 Now commit on `add-verse`, and only *that* label moves:
 
-```
+```text
   c1 <-- c2 <-- c3 <-- c4
                 ^      ^
              [main]  [add-verse]
@@ -60,7 +62,7 @@ Now commit on `add-verse`, and only *that* label moves:
 
 Switch back to `main` and commit there (Hari's spelling fix): the history **splits**. Two lines of work grow side by side from `c3`:
 
-```
+```text
                     c4   [add-verse]
                    /
   c1 <-- c2 <-- c3
@@ -71,14 +73,17 @@ Switch back to `main` and commit there (Hari's spelling fix): the history **spli
 Because a branch is only a label (Git stores it as a tiny file containing a commit id), branches are **cheap**: you can make one for every idea, experiment or task, and delete it later.
 
 ### HEAD: "you are here"
+
 How does Git know which label to move when you commit? It keeps one more special pointer, **`HEAD`**, which points at the branch you are on. In `git log` you see it as `HEAD -> main`. **Switching** branches moves HEAD and changes the files in your folder to match that branch's latest commit.
 
 ### Switching changes your files
+
 This surprises everyone the first time: if `add-verse` has a file `poem.md` that `main` does not have, then after `git switch main` the file **disappears from the folder**. It is not deleted — it lives in the `add-verse` commits. Switch back and it returns. Your working folder always shows *the snapshot of the branch you are on*.
 
 That is also why Git **refuses to switch** if you have uncommitted changes that would be overwritten — it protects your work. Commit first (or use `git stash`, Grade 11).
 
 ### Commands
+
 | Task | Command | Older form (still works) |
 |---|---|---|
 | list branches (`*` = current) | `git branch` | |
@@ -91,6 +96,7 @@ That is also why Git **refuses to switch** if you have uncommitted changes that 
 Good branch names are short, lower-case, with hyphens, and say what the work is: `add-verse`, `fix-spelling`, `ward-7-data`.
 
 ## See it
+
 ```console
 $ git branch
 * main
@@ -118,6 +124,7 @@ $ git log --oneline --graph --all
 Read the graph from the bottom: two commits on `main`, then the history splits into `add-verse` and `fix-spelling`. HEAD is on `fix-spelling`.
 
 ## Unplugged: the sticky-note model (15 min)
+
 The history is a row of cards (from Grade 8, or new ones). A branch is a **sticky note** stuck on one card.
 
 1. Put a note `main` on the newest card. Put a small coin or a note `HEAD` on the `main` note.
@@ -128,6 +135,7 @@ The history is a row of cards (from Grade 8, or new ones). A branch is a **stick
 6. Ask: *when we switched, which card's sheet should be on the desk as the working copy?*
 
 ## PRIMM lab (40 min)
+
 Visual first: open [Learn Git Branching level `intro2` "Branching in Git"](https://learngitbranching.js.org/?locale=en_US&level=intro2) (self-hosted in the lab). Complete it, then continue in your own repo.
 
 1. In `ward-facts`: **predict** then run `git branch`.
@@ -138,9 +146,11 @@ Visual first: open [Learn Git Branching level `intro2` "Branching in Git"](https
 6. **Make:** draw the three labels, HEAD and the commits with sticky notes; compare with `git log --graph --all`. They should match exactly.
 
 ## Parsons practice (10 min)
+
 Order to make a branch with one commit and return: *switch -c · edit · add · commit · switch main*.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | "My file vanished!" | you switched to a branch that does not have it | switch back; it is in the other branch's commits |
@@ -150,6 +160,7 @@ Order to make a branch with one commit and return: *switch -c · edit · add · 
 | `You are in 'detached HEAD' state` | switched to a commit id, not a branch | `git switch main`; detached HEAD is explained in Grade 12 |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Learn Git Branching [`intro2`](https://learngitbranching.js.org/?locale=en_US&level=intro2) and [`rampup1` "Detach yo' HEAD"](https://learngitbranching.js.org/?locale=en_US&level=rampup1). | 1 / 3 | 20 min | drawing of each goal graph |
@@ -159,11 +170,13 @@ Order to make a branch with one commit and return: *switch -c · edit · add · 
 | 5 | **Paper quiz:** the teacher draws 4 graphs; for each, write which branch HEAD is on and which files would be in the folder. | 0 | 10 min | answers |
 
 ## Exit ticket (5 min)
+
 1. What is a branch?
 2. Why did the new file disappear when you switched back to main?
 3. *Misconception:* "A branch is a full copy of the folder." True or false?
 
 ## Key points
+
 - A **branch** is a movable **label** on a commit; committing moves the label you are on.
 - **HEAD** marks the branch you are on.
 - **Switching** changes the files in your folder to that branch's snapshot.
@@ -171,10 +184,13 @@ Order to make a branch with one commit and return: *switch -c · edit · add · 
 - Git refuses to switch rather than lose uncommitted work.
 
 ## New words
+
 **branch**, **`main`**, **HEAD**, **switch**, **graph**, **detached HEAD** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Run `cat .git/HEAD` and `cat .git/refs/heads/main`. What do the files contain? (You have just seen that a branch really is a tiny file with a commit id. Grade 12 goes deeper.)
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

@@ -1,0 +1,16 @@
+# Markdown lint settings for docs/en (CI: .github/workflows/ci.yml).
+# Style rules that fight this book's layout are off; structural rules stay on.
+config:
+  default: true
+  MD013: false          # line length: prose is one paragraph per line
+  MD060: false          # table column alignment: compact tables are easier to edit
+  MD033: false          # inline HTML: used for a few layout details
+  MD041: false          # first line heading: lessons start with YAML front matter
+  MD024:
+    siblings_only: true # same heading text under different parents is fine
+  MD046: false         # indented blocks are MkDocs admonition bodies, not code
+  MD014: false          # `$` prompts without output: shell sessions show the prompt on purpose
+  MD038: false          # spaces inside code spans are meaningful (git status -s codes like ` M`)
+  MD029: false          # ordered lists may continue after a block (e.g. "7." after a Tier 1 aside)
+  MD028: false          # consecutive blockquotes are separate review comments
+  MD036: false          # a bold or italic line is sometimes a quote or a label, not a heading

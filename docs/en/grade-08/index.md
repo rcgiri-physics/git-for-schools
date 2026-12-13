@@ -6,9 +6,10 @@
 **Hooks:** file management, digital literacy, basic statistics.
 
 ## How this chapter is built
+
 Grade 8 is the **foundation** of the whole book. Students meet one mental model — *a commit is a snapshot of the whole project, with a message, that points to its parent* — first on paper, then on a computer. Everything in Grades 9–12 (branches, remotes, pull requests, CI, internals) is built on that picture, so take time here.
 
-```
+```text
  M1  why?               (paper)
  M2  snapshots          (paper cards)
  M3  first repo         (GUI)
@@ -19,6 +20,7 @@ Grade 8 is the **foundation** of the whole book. Students meet one mental model 
 ```
 
 ## Modules
+
 | # | Module | Periods | Tiers | Key commands / actions |
 |---|---|---|---|---|
 | 1 | [The `final_final_v3` problem](m01-final-final/lesson.md) · [teacher guide](m01-final-final/teacher-guide.md) | 1 | 0–3 | — (unplugged) |
@@ -32,6 +34,7 @@ Grade 8 is the **foundation** of the whole book. Students meet one mental model 
 Printable materials: [cards, Parsons strips and badges](cards.md).
 
 ## Chapter outcomes
+
 By the end, a student can:
 
 1. explain why keeping many copies of a file by renaming is risky;
@@ -42,16 +45,20 @@ By the end, a student can:
 6. present a bar chart of their own commit counts.
 
 ## Free resources used in this chapter
+
 All Grade 8 exercises work **without an account**. The main ones: [Learn Git Branching](https://learngitbranching.js.org/) (self-hosted copy for offline labs), Software Carpentry's [git-novice](https://swcarpentry.github.io/git-novice/) episodes 1, 4 and 5 (CC BY, may be printed), [*Pro Git*](https://git-scm.com/book/en/v2) chapters 1–2 (link only), and the [VS Code Source Control docs](https://code.visualstudio.com/docs/sourcecontrol/overview). The full list with licences is in the [free resource library](../book/resources.md).
 
 ## Assessment
+
 - Exit tickets in every lesson.
 - **Commit-history rubric:** ≥ 5 meaningful commits, each message says *what and why*, no commit larger than one idea.
 - Oral explanation (2 minutes): "show me how you would get yesterday's version back."
 - Board-style item bank: `assessments/g08-item-bank.md`.
 
 ## Capstone
+
 **Class Magazine:** each student keeps one article's history; the class exhibits the "evolution" of an article. Practice repo: `practice-repos/g08-class-magazine/`.
 
 ## Ready for Grade 9?
+
 A student is ready when they can, without help: make three commits with good messages; find who/when/why for a change; and choose between *restore* and *revert*. Students who cannot yet should repeat Modules 3–5 with a buddy at the start of Grade 9 (the [bridge course](../book/after-grade-12.md#bridge-course) also covers this).

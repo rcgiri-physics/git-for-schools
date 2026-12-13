@@ -9,6 +9,7 @@ Fill in your own copy in Grade 12 Module 9.
 | **University** | team projects, research code | DevOps, software, data roles | mentoring programmes such as GSoC and Outreachy (both 18+; re-check each year) | |
 
 ## Fields where version control appears
+
 - **Software and DevOps:** pull requests, CI/CD, infrastructure as code.
 - **Research:** reproducible analysis — code, data and papers versioned together.
 - **Writing and documentation:** Markdown, translation, documentation-as-code.

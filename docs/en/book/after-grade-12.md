@@ -4,7 +4,7 @@ You have finished the five chapters. This part helps you **check** that your fou
 
 ## 1. The foundation in one page
 
-```
+```text
  objects & refs:  commit = snapshot (tree) + parents + message      G12 M1 explains G8 M2
       |
  three places:    working copy -> staging area -> history           G8 M3, G9 M2
@@ -32,42 +32,50 @@ You have finished the five chapters. This part helps you **check** that your fou
 Tick what you can do **without help**. Each line says where it was taught, so you can go back.
 
 ### A. History and snapshots
+
 - [ ] I can explain a commit as a snapshot with a message, author, date and parent(s). *(G8 M2)*
 - [ ] I can read `git log`, `git show` and a diff, and answer who/when/what/why for any change. *(G8 M4)*
 - [ ] I can explain blobs, trees, commits and refs, and why commit ids change after a rebase. *(G12 M1)*
 
 ### B. Undo and safety
+
 - [ ] I can choose between `restore`, `restore --source`, `revert`, `reset`, `commit --amend` and `stash` for a situation. *(G8 M5, G11 M5)*
 - [ ] I follow the golden rule: never rewrite history others already have. *(G11 M5)*
 - [ ] I can recover "lost" commits with `reflog`. *(G11 M5)*
 
 ### C. Branching and integration
+
 - [ ] I can create, switch, merge and delete branches, and read `log --graph`. *(G9 M3–M4)*
 - [ ] I can resolve a conflict calmly, test the result, and finish or abort a merge. *(G9 M4, G10 M5)*
 - [ ] I can rebase my own branch and explain when not to. *(G11 M5)*
 - [ ] I can find the commit that broke something with `bisect`. *(G12 M7)*
 
 ### D. Sharing and remotes
+
 - [ ] I can clone, fetch, pull and push, and fix a rejected push. *(G9 M5)*
 - [ ] I can fork a project, set `upstream`, and keep my fork in sync. *(G10 M2)*
 - [ ] I can move a repository with no network using `git bundle`. *(G9 M5)*
 
 ### E. Collaboration and communication
+
 - [ ] I can write clear issues, PR descriptions and full commit messages. *(G10 M1, M3; G11 M6)*
 - [ ] I can review a PR with a checklist and write specific, kind, actionable comments. *(G10 M4)*
 - [ ] I can contribute to someone else's project following its rules. *(G11 M2–M4)*
 
 ### F. Automation and quality
+
 - [ ] I can write `.gitignore`, check scripts and a CI workflow, and fix a red run. *(G9 M6, G10 M8, G12 M3)*
 - [ ] I can release with tags, SemVer and a changelog. *(G10 M6, G12 M4)*
 - [ ] I can make data cleaning reproducible and documented. *(G11 M8)*
 
 ### G. Ethics, licences, privacy, security
+
 - [ ] I can credit sources (TASL) and choose a licence. *(G11 M1)*
 - [ ] I keep secrets and personal data out of repositories and know the incident checklist. *(G12 M5)*
 - [ ] I never commit code I cannot explain, including AI-generated code. *(G12 M6)*
 
 ### H. Beyond code
+
 - [ ] I can bring version control into a non-software project. *(Part VIII)*
 
 **Reading your result:** 20–22 ticks — a strong foundation; go to section 5. 14–19 — fix the gaps with the table below. Fewer than 14 — take the bridge course.

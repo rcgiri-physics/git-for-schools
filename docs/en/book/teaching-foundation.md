@@ -117,6 +117,7 @@ These rules decided the order of every lesson.
 ## 7. Lesson design in practice
 
 ### PRIMM with Git
+
 **P**redict → **R**un → **I**nvestigate → **M**odify → **M**ake (Sentance, Waite and Kallia, 2019). For Git, the "program" is a command and the "output" is the repository state:
 
 | Stage | Git example |
@@ -130,18 +131,23 @@ These rules decided the order of every lesson.
 Insist on *written* predictions; that is where learning happens.
 
 ### Parsons problems
+
 Jumbled steps to put in order (Parsons and Haden, 2006). They test understanding of *sequence and dependency* without requiring recall of syntax — ideal for mixed-ability rooms and for Tier 0. Every lesson has a set; printable strips are on the [Grade 8 cards page](../grade-08/cards.md).
 
 ### Unplugged models
+
 Cards, string, sticky notes, trays, floor maps and acting out make invisible structures visible. They also make every lesson possible with **no computer at all** (Tier 0).
 
 ### Live demonstration ("think aloud")
+
 When you demonstrate on the projector, *type slowly and say your thinking*: "Before I commit, I always check the diff — let me read it… oh, I left a debug line." Make a mistake on purpose and fix it. Students copy habits more than commands.
 
 ### Pair programming
+
 **Driver** (keyboard) and **navigator** (reads, predicts, checks), swapping every 10 minutes. It halves the number of computers needed and doubles the talking about ideas.
 
 ### Worked examples and fading
+
 Each lesson's *See it* section is a worked example with real output. In later lessons, show less and ask more ("fade" the support).
 
 ## 8. Assessment progression
@@ -155,14 +161,17 @@ Each lesson's *See it* section is a worked example with real output. In later le
 | 12 | CI logs, security checklist | bisect a planted bug | capstone (100-point rubric); viva |
 
 ### Assess the process: read the history
+
 The repository **is** the evidence. Before marking a product, read `git log` (or the card row): Are commits small and meaningful? Do messages say what and why? Did the student restore, revert, resolve, review? Is there work across several sessions? `git shortlog -s -n` shows contribution, but **read messages and reviews, not only counts** — counts are easy to game and unfair to students who make fewer, larger, well-explained commits.
 
 ### Fitting a marks-based exam system
+
 Every grade has a board-style item bank in `assessments/` (definitions, ordering, "what will this command do?", misconception true/false, short explanations). Practical rubrics give marks too, so internal assessment can combine both.
 
 ## 9. Running labs in low-resource schools
 
 ### Delivery tiers
+
 | Tier | Setting | What to do |
 |---|---|---|
 | 0 | no computer | cards, string, sticky notes, printed diffs and logs; every lesson has an unplugged path |
@@ -171,18 +180,22 @@ Every grade has a board-style item bank in `assessments/` (definitions, ordering
 | 3 | internet | GitHub / Codeberg / GitLab; GitHub Skills; real open-source contributions (learners 13+) |
 
 ### 40 students, 10 computers
+
 - **Pairs at PCs, the rest at paper:** half the class runs the unplugged version while the other half is at computers; swap after 20 minutes.
 - **Stations:** PCs for the lab, a table for Parsons strips, a table for the predict worksheet.
 - **One projector:** the class predicts aloud; volunteers drive.
 
 ### Shared lab PCs
+
 - Set a **pseudonymous identity per PC** (`Student 07`, `s07@example.invalid`) and `init.defaultBranch main`, `pull.rebase false`, and an easy editor (`code --wait`).
 - Keep each student's repo on a named USB folder or a per-student folder; back up the whole folder **including `.git`**.
 
 ### Power cuts
+
 Teach "commit often" as the defence. A commit is safe on disk even if the PC then loses power. After the power returns, run `git status` with the class — it is a perfect lesson.
 
 ### Windows quirks
+
 Use **Git Bash** for the same commands as Linux; ignore `LF will be replaced by CRLF` warnings in Grade 8; in Grade 10–12, add a `.gitattributes` (`* text=auto`, `*.sh text eol=lf`) so scripts run in CI.
 
 ## 10. Differentiation and inclusion

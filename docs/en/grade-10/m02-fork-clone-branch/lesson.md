@@ -21,11 +21,13 @@ license: CC-BY-4.0
     **By the end you can:** explain the three words, pick the right one for a situation, and keep a fork up to date with `upstream`.
 
 ## Hook (5 min)
+
 You want to improve a project you do **not** own — say, a dictionary app for your language made by strangers. You cannot push to their repository. What are your options?
 
 ## Understand it
 
 ### Three ways to have "your own" version
+
 | | Where it lives | What it is | Who uses it | Made with |
 |---|---|---|---|---|
 | **branch** | inside one repository | a label for a line of work | people who can **write** to that repository | `git switch -c` |
@@ -34,7 +36,7 @@ You want to improve a project you do **not** own — say, a dictionary app for y
 
 They are not alternatives so much as **layers**. A visitor contributing to an open-source project uses all three:
 
-```
+```text
    [ original repo ]  owner: the project            <- "upstream"
           |  Fork (on the server)
           v
@@ -47,6 +49,7 @@ They are not alternatives so much as **layers**. A visitor contributing to an op
 Changes travel back up this ladder: you **push** your branch to your fork (`origin`), then open a **pull request** from your fork to the original (`upstream`) — Module 3.
 
 ### Which do I need?
+
 | Situation | Use |
 |---|---|
 | I'm in the team and have write access | **clone** the team repo, work on a **branch** |
@@ -55,6 +58,7 @@ Changes travel back up this ladder: you **push** your branch to your fork (`orig
 | I want my own long-term variant of a template (our school's site from the template) | **fork** (or *Use this template*, which copies without the link) |
 
 ### `origin` and `upstream`
+
 When you clone your fork, Git names it `origin` automatically. Add the original project as a second remote, by convention called **`upstream`**:
 
 ```bash
@@ -74,6 +78,7 @@ git push origin main         # update your fork on the server
 Most hosts also have a **"Sync fork"** button that does the same.
 
 ## See it
+
 ```console
 $ git clone http://school-server/s-12/school-website-template.git site
 $ cd site
@@ -88,9 +93,11 @@ Switched to a new branch 'feature/about-page'
 ```
 
 ## Unplugged: owners and visitors (10 min)
+
 A poster on the wall is the **original** repo; only two "owners" may write on it. Visitors **photocopy** the poster (fork), take a copy home (clone), and write their idea on a sticky note on *their* copy (branch). To get the idea onto the original, a visitor brings their copy to an owner and asks (pull request). Meanwhile the owners add something new to the poster: visitors must **sync** their copy (fetch + merge upstream).
 
 ## PRIMM lab (25 min)
+
 1. Teacher repo `school-website-template`. **Predict** which of fork/clone/branch you need (a) as the owner of your team repo, (b) as a visitor to the teacher's repo.
 2. **Fork** the template into your account/organisation (on a LAN Forgejo server: the *Fork* button at the top right).
 3. **Clone your fork.** Run `git remote -v`. Add the original as `upstream`: `git remote add upstream <url>`.
@@ -99,9 +106,11 @@ A poster on the wall is the **original** repo; only two "owners" may write on it
 6. **Make:** draw the three copies (original, fork, local) and the arrows (fork, clone, push, fetch upstream, pull request).
 
 ## Parsons practice (5 min)
+
 Order: *fork · clone · branch · commit · push to fork*.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | `Permission denied` / `403` on push | pushing to the original, not your fork | push to `origin` (your fork) |
@@ -111,6 +120,7 @@ Order: *fork · clone · branch · commit · push to fork*.
 | Forked the same repo many times | — | one fork per project; branches inside it |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | *Pro Git* [§6.2 **Contributing to a Project** (GitHub)](https://git-scm.com/book/en/v2/GitHub-Contributing-to-a-Project): read "Forking Projects" and "The GitHub Flow". List its numbered steps. | 3 | 20 min | step list |
@@ -119,20 +129,25 @@ Order: *fork · clone · branch · commit · push to fork*.
 | 4 | Atlassian, [**Comparing workflows**](https://www.atlassian.com/git/tutorials/comparing-workflows) — read the "Forking workflow" part. Draw it. | 3 | 15 min | drawing |
 
 ## Exit ticket (5 min)
+
 1. When do you need a fork?
 2. What is `upstream`?
 3. *Misconception:* "A fork is the same as a branch." True or false?
 
 ## Key points
+
 - **Branch** = label inside a repo · **clone** = copy on your computer · **fork** = your copy on the server.
 - Team member with write access: clone + branch. Outsider: fork + clone + branch.
 - `origin` = your fork; `upstream` = the original. Fetch and merge upstream to stay in sync.
 
 ## New words
+
 **fork**, **upstream**, **origin**, **sync fork**, **template repository** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Find out what `git push -u` (set upstream tracking) changes: after it, what does `git status` say about your branch?
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

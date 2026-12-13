@@ -21,21 +21,24 @@ license: CC-BY-4.0
     **By the end you can:** set up a data repository that anyone can trust — raw data untouched, cleaning done by a script, every step in history, and source and licence documented.
 
 ## Hook (5 min)
+
 Borders change: districts merge, wards are renumbered, cities grow. (In Nepal, for example, local-level boundaries were restructured in 2017.) If your analysis of ward or municipality data uses an old copy, your answers are wrong — and nobody can tell which copy you used. **Version the data like code.**
 
 ## Understand it
 
 ### Why version data?
+
 Data changes: new census rounds, corrections, new boundaries, cleaning fixes. Without history you cannot answer *"which data did this chart use?"*, *"who changed this number, and why?"* or *"can I reproduce last year's report?"*. Git answers all three — for data files that are text (CSV, JSON, GeoJSON) and of moderate size.
 
 ### The data rules
+
 1. **Raw stays raw.** Put downloaded data in `raw/` and never edit it by hand. It is your evidence.
 2. **Clean by script.** A script (`clean.py`) turns `raw/` into `clean/`. Anyone can re-run it and get the same result — the cleaning is **reproducible**.
 3. **Document the source.** `DATA.md` records where the data came from, when, under which licence, and what you changed.
 4. **Explain each change.** One cleaning step per commit, with a message saying why; a `CHANGELOG.md` entry per version of the dataset.
 5. **No personal data.** Ever. Names, phone numbers, citizenship numbers stay out of repositories.
 
-```
+```text
  raw/schools.csv  --clean.py-->  clean/schools.csv
    (untouched)      (in Git)       (in Git, or regenerated)
          \                              /
@@ -43,6 +46,7 @@ Data changes: new census rounds, corrections, new boundaries, cleaning fixes. Wi
 ```
 
 ### `DATA.md`: the data card
+
 This repository uses a short format (see `datasets/README.md`):
 
 ```yaml
@@ -58,12 +62,15 @@ changes_made: raw/ is never edited; clean/ is produced by clean.py (strip spaces
 Add the **date retrieved** and the **version** of the source for real data.
 
 ### Licences for data
+
 Module 1 applies: **being able to download data does not mean you may redistribute it.** Check the licence on the source page. OKN's `localboundaries` states CC BY 4.0; Open Data Nepal lists a licence per dataset — read it. If a repository has **no stated licence**, do not copy its data; **link** to it instead.
 
 ### Diffs for data
+
 Because CSV is text, `git diff` shows exactly which rows changed. `git diff --stat` counts them. Useful options: `git diff --word-diff` (changes inside a row), and for large tables, compare with a small script instead. Very large files (hundreds of MB) do not belong in plain Git — see *Version control in any project* for Git LFS and DVC.
 
 ## See it
+
 ```console
 $ cat raw/schools.csv
 school_id,name,district,students
@@ -84,9 +91,11 @@ $ git commit -m "Clean school names and drop row without student count" \
 ```
 
 ## Unplugged: the data detective (15 min)
+
 Give pairs a printed "raw" table with problems (extra spaces, mixed capitals, a missing value, a duplicate row) and two different "clean" versions made by two invented students — one documented, one not. Which clean version would you trust for a report to the municipality? Why? What would you need to know?
 
 ## PRIMM lab (3 periods)
+
 Practice repo: `practice-repos/g11-data-thread` (synthetic starter). **Real data:** choose an openly licensed dataset from your country's open-data portal (examples from Nepal: Open Knowledge Nepal `localboundaries` (stated CC BY 4.0) or Open Data Nepal) — **verify each licence yourself and record it**; do not copy data whose licence is unclear or missing (e.g. a repo with no stated licence).
 
 1. Fetch the data (Tier 3) or use the teacher's USB copy (Tier 1). Commit it in `raw/` with a message naming the source and date.
@@ -98,9 +107,11 @@ Practice repo: `practice-repos/g11-data-thread` (synthetic starter). **Real data
 7. **Make:** open a PR proposing the dataset for the shared `datasets/` folder **only if its licence allows redistribution**.
 
 ## Parsons practice
+
 Order: *download raw · commit raw · write cleaning script · commit clean · document in DATA.md*.
 
 ## Rubric
+
 | Criterion | 3 | 2 | 1 |
 |---|---|---|---|
 | Raw data untouched, in `raw/` | yes | edited once, documented | edited |
@@ -111,6 +122,7 @@ Order: *download raw · commit raw · write cleaning script · commit clean · d
 | Changelog + tag | both | one | neither |
 
 ## Common mistakes
+
 | Mistake | Fix |
 |---|---|
 | Editing `raw/` "just to fix one typo" | fix it in `clean.py`; raw stays evidence |
@@ -121,6 +133,7 @@ Order: *download raw · commit raw · write cleaning script · commit clean · d
 | Personal data in the dataset | remove it before committing; tell the teacher |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | The Turing Way, [**Version Control**](https://book.the-turing-way.org/reproducible-research/vcs) — read the data versioning part. List two tools for large data. | 3 | 20 min | 2 tools |
@@ -130,17 +143,20 @@ Order: *download raw · commit raw · write cleaning script · commit clean · d
 | 5 | [Citation File Format](https://citation-file-format.github.io/): check your `CITATION.cff` with its description of fields. | 3 | 10 min | corrected file |
 
 ## Exit ticket
+
 1. Why keep raw and clean data apart?
 2. What goes in `DATA.md`?
 3. *Misconception:* "If I can download it, I can redistribute it."
 
 ## Key points
+
 - Raw stays raw; clean by script; one step per commit; document in `DATA.md`.
 - Reproducible = anyone re-runs the script and gets identical output.
 - Check and record every licence; link when redistribution is not allowed.
 - Never commit personal data.
 
 ## New words
+
 **raw data**, **clean data**, **reproducible**, **data card / DATA.md**, **CITATION.cff** — see the [glossary](../../glossary.md).
 
 ---
@@ -148,4 +164,5 @@ Order: *download raw · commit raw · write cleaning script · commit clean · d
 **Chapter complete.** You have contributed to a real project and versioned real data. In Grade 12 you will look **inside** Git, design **branching strategies**, build **CI pipelines**, handle **security**, **review AI-written code**, hunt bugs with **blame and bisect**, and run a professional **capstone**.
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

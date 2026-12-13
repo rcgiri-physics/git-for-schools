@@ -12,9 +12,10 @@
 **Tools:** Git, a Git host (GitHub, Codeberg/Forgejo, GitLab), HTML/CSS, Python (optional), check scripts.
 
 ## How this chapter is built
+
 Grade 9 was two people. Grade 10 is a **team** with a **server** in the middle: work is planned in issues, proposed in pull requests, checked by people (review) and robots (CI), and shipped as releases.
 
-```
+```text
  M1  issues                (plan)
  M2  fork/clone/branch     (where copies live)
  M3  pull requests         (propose)
@@ -27,6 +28,7 @@ Grade 9 was two people. Grade 10 is a **team** with a **server** in the middle: 
 ```
 
 ## Modules
+
 | # | Module | Periods | Tiers | Key ideas |
 |---|---|---|---|---|
 | 1 | [Issues as a to-do list](m01-issues/lesson.md) · [teacher guide](m01-issues/teacher-guide.md) | 1 | 0, 2–3 | issue anatomy, labels, `Closes #N` |
@@ -40,6 +42,7 @@ Grade 9 was two people. Grade 10 is a **team** with a **server** in the middle: 
 | 9 | [Team project](m09-team-project/lesson.md) · [teacher guide](m09-team-project/teacher-guide.md) | 3 | 1–3 | charter, demo, retrospective |
 
 ## Chapter outcomes
+
 1. plan team work with issues
 2. choose between fork, clone and branch
 3. open and review pull requests
@@ -49,14 +52,17 @@ Grade 9 was two people. Grade 10 is a **team** with a **server** in the middle: 
 7. run a check script
 
 ## Free resources used in this chapter
+
 [GitHub Skills](https://skills.github.com/) courses (Introduction to GitHub, Review pull requests, Resolve merge conflicts, GitHub Pages, Hello GitHub Actions, Release-based workflow — learners 13+), [*Pro Git*](https://git-scm.com/book/en/v2) chapters 2, 5 and 6, [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), [Open Source Guides](https://opensource.guide/), Atlassian's [workflow comparison](https://www.atlassian.com/git/tutorials/comparing-workflows), Learn Git Branching's Remote tab and the Codeberg/Forgejo docs. Full list: [free resource library](../book/resources.md).
 
 ## Assessment
+
 Team rubric (individual contribution visible in history), peer-review quality, viva. First-draft item bank: `assessments/g10-item-bank.md` (to be reviewed after Pilot 1).
 
 ## Capstone
+
 **Our School Website** (or a Python app) built by teams of 3–4 with issues, PRs and review. Practice repo: `practice-repos/g10-school-website/`.
 
-
 ## Ready for Grade 11?
+
 A student is ready when they can, without help: write a clear issue; open a PR that closes it; give a specific, kind review; and fix a conflicted PR by merging `main` into their branch.

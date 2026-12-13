@@ -22,9 +22,11 @@ license: CC-BY-4.0
 Each student keeps **one article** (a poem, a school news item, a description of a local festival, a recipe from home, a short report on a science model) under version control. At the end the class holds an **exhibition** of the "evolution" of each article: not only the final text, but *how it was made*.
 
 ## Why a project?
+
 Everything so far was practice on someone else's article. Now it is your own work, over several days — exactly how real people use version control. You will find out for yourself why small commits and good messages matter, because *you* will be the one reading your history.
 
 ## The brief
+
 - Choose a topic from the school or community. **Do not include real names of classmates**, phone numbers or addresses; use roles ("the captain", "our neighbour").
 - Make a repo: copy `practice-repos/g08-class-magazine` and replace `article.md` with your own text, or create a new folder and *Initialize Repository* (Tier 1+). Tier 0: a card stack.
 - Write the article in at least **5 commits** over at least **3 sessions**.
@@ -33,7 +35,8 @@ Everything so far was practice on someone else's article. Now it is your own wor
 - Prepare a 2-minute explanation for the exhibition.
 
 ## Suggested shape of a good history
-```
+
+```text
 c1  Add working title and three ideas for the article
 c2  Write first paragraph about where the festival happens
 c3  Add paragraph about the food
@@ -42,9 +45,11 @@ c5  Revert "Add joke in the conclusion" — it was unkind
 c6  Fix spelling of Janakpurdham and Mithila
 c7  Add closing sentence
 ```
+
 Notice: each commit is one idea; the messages tell a story; feedback and the revert are visible.
 
 ## Plan
+
 | Stage | Time | What |
 |---|---|---|
 | Choose and plan | 10 min | topic, 3 bullet ideas, first commit |
@@ -55,11 +60,13 @@ Notice: each commit is one idea; the messages tell a story; feedback and the rev
 | Exhibition | 20 min | show `git log` (or card stack), one diff, one chart; explain a key commit |
 
 ## Peer-feedback questions (for your partner)
+
 1. Reading only the messages, can you tell how the article grew?
 2. Is any commit doing two things at once?
 3. One thing you liked in the text; one suggestion.
 
 ## Exhibition checklist
+
 - [ ] My history (`git log --oneline` printed or written, or my card row).
 - [ ] One diff I am proud of — I can explain the red and green lines.
 - [ ] My restore or revert, and *why* I did it.
@@ -67,6 +74,7 @@ Notice: each commit is one idea; the messages tell a story; feedback and the rev
 - [ ] The final article.
 
 ## Rubric (commit-history rubric)
+
 | Criterion | 3 | 2 | 1 |
 |---|---|---|---|
 | Number of commits | ≥ 5 | 3–4 | 1–2 |
@@ -79,6 +87,7 @@ Notice: each commit is one idea; the messages tell a story; feedback and the rev
 Maximum 18 points.
 
 ## Common mistakes
+
 | Mistake | Fix |
 |---|---|
 | All commits in one session, minutes apart | spread work over ≥ 3 sessions |
@@ -88,6 +97,7 @@ Maximum 18 points.
 | Messages like "update" | use the Module 2 message rules |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Before you start, play [Learn Git Branching `intro1`](https://learngitbranching.js.org/?locale=en_US&level=intro1) once more and draw the history you *plan* for your article (5–7 circles with messages). Compare it with the real history at the end. | 1 / 3 | 10 min | plan vs real drawing |
@@ -95,15 +105,18 @@ Maximum 18 points.
 | 3 | **Badges:** create `BADGES.md` in your repo and record the badges from the [Grade 8 cards page](../cards.md) you earned this chapter — commit it! | 1 | 5 min | `BADGES.md` commit |
 
 ## Exit ticket (5 min)
+
 Which commit are you proudest of, and what does its message say?
 
 ## Key points
+
 - Version control is most useful on *your own* work over *several days*.
 - Small commits + clear messages = a history that tells a story.
 - Undo (restore/revert) is a skill, not a failure.
 - Private information never goes into a repo.
 
 ## Extension quest
+
 Compare two classmates' histories of different topics: whose is more detailed? What makes a history useful to a reader?
 
 ---

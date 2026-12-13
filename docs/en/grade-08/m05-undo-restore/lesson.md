@@ -21,17 +21,20 @@ license: CC-BY-4.0
     **By the end you can:** throw away a messy uncommitted change; bring back a file from any older commit; undo a bad commit with a new "revert" commit; choose the right undo for a situation.
 
 ## Hook (5 min)
+
 Your teacher shows a "disaster": a student deleted three paragraphs of the article and pressed Save. *"In your old way, it is gone. Today it comes back in 10 seconds."* Then the teacher brings it back — in front of you.
 
 ## Understand it
+
 Git is a **time machine**, but a careful one. There are three different kinds of "undo", for three different situations. Choosing the right one is the skill.
 
 ### Situation 1 — "I made a mess since my last commit"
+
 You edited a file, it went wrong, you have **not committed**. You want the file exactly as it was in the last commit.
 
 → **Restore** the file: `git restore article.md` (VS Code: right-click the file in Source Control → *Discard Changes*; GitHub Desktop: right-click → *Discard changes*).
 
-```
+```text
  history:  c1 - c2 - c3          working copy: c3 + mess
                       \___ restore copies c3's version back ___/
 ```
@@ -40,16 +43,18 @@ You edited a file, it went wrong, you have **not committed**. You want the file 
     Restore throws away the uncommitted changes, and **Git cannot bring them back** — they were never in a commit. Always look at the diff first: *am I sure I want to lose all of this?*
 
 ### Situation 2 — "I need an old version of one file"
+
 Last Tuesday's version was better. You want *that* version back, but keep the history that came after.
 
 → **Restore from an older commit**: `git restore --source=<id> article.md`. The old version appears in your working copy as a normal change. Look at it, then **commit** it with a message such as `Bring back Tuesday's opening paragraph`.
 
 ### Situation 3 — "My last commit was a mistake"
+
 You committed something wrong. You do *not* rub out the bad commit — remember the khata: you never tear out a page. Instead you add a **new commit that does the opposite**.
 
 → **Revert**: `git revert <id>` (VS Code / GitHub Desktop: right-click the commit in the history → *Revert*).
 
-```
+```text
  before:  c1 - c2 - c3 - BAD
  after:   c1 - c2 - c3 - BAD - "Revert BAD"     <- the article is like c3 again,
                                                    and the record shows what happened
@@ -58,6 +63,7 @@ You committed something wrong. You do *not* rub out the bad commit — remember 
 Why keep the bad commit? Because history is a **true record**. A teacher or teammate can see the mistake *and* the fix. And if the "bad" commit turns out to be good after all, you can even revert the revert.
 
 ### Which undo do I need?
+
 | Situation | Committed yet? | Use | History after |
 |---|---|---|---|
 | Messy edits I don't want | no | `git restore <file>` / *Discard* | unchanged (edits lost!) |
@@ -68,10 +74,12 @@ Why keep the bad commit? Because history is a **true record**. A teacher or team
 In Grade 11 you will meet more powerful (and more dangerous) tools such as `git reset`, which *can* rewrite history. In Grade 8 we use only the safe ones above.
 
 ### The safety rule
+
 - **Committed work is safe.** You can always get it back.
 - **Uncommitted work is fragile.** Commit often — then nothing is ever really lost.
 
 ## See it
+
 A bad commit and its revert, with real output:
 
 ```console
@@ -101,6 +109,7 @@ nothing to commit, working tree clean        <- back to the last commit
 ```
 
 ## Unplugged (15 min)
+
 With the Module 2 cards, three situations. For each, pick the right card action and say which Git command it matches:
 
 1. "I made a mess on my sheet since my last card." → throw the messy sheet away and re-copy the last card (**restore**).
@@ -110,6 +119,7 @@ With the Module 2 cards, three situations. For each, pick the right card action 
 Then the teacher reads out 6 quick situations (see the teacher guide); pairs hold up a card saying **RESTORE**, **REVERT** or **OLD VERSION**.
 
 ## PRIMM lab (40 min)
+
 1. **Predict & run:** delete the middle paragraph of `article.md` and save (do not commit). Predict what Source Control shows. Look at the diff — it should be all red. Then **discard changes** for that file (in the tool) or `git restore article.md`.
    *Checkpoint:* the paragraph is back; `git status` says clean.
 2. **Predict:** make and commit a bad edit (`Change title to ???`). Predict what `git log` shows if we **revert** it: one commit fewer, the same, or one more?
@@ -120,9 +130,11 @@ Then the teacher reads out 6 quick situations (see the teacher guide); pairs hol
 6. **Make:** break and repair something on purpose (for example add a silly sentence and commit, then revert it). Write a revert message that explains *why* — `git revert` lets you edit the message.
 
 ## Parsons practice (10 min)
+
 Order: *notice the mistake · look at git log · choose revert · check the log again · write why*.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | "I discarded changes and lost an hour's work" | restore on uncommitted work cannot be undone | always check the diff first; commit more often |
@@ -132,6 +144,7 @@ Order: *notice the mistake · look at git log · choose revert · check the log 
 | Typed `git reset --hard` from a website | it can destroy work | stop and ask the teacher; we learn reset in Grade 11 |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Software Carpentry [**Exploring History**](https://swcarpentry.github.io/git-novice/05-history.html), second half (restoring old versions with `git restore`/`git checkout`). Do its "Recovering Older Versions of a File" exercise on our article. | 1 / 3 | 20 min | answer to the exercise |
@@ -141,18 +154,22 @@ Order: *notice the mistake · look at git log · choose revert · check the log 
 | 5 | **Time-machine challenge:** in your own Module 3 `poem` repo, bring back the 2-line version of the poem, commit it, then revert that commit. Draw the history. | 1 | 15 min | drawing + `git log --oneline` |
 
 ## Exit ticket (5 min)
+
 1. Which command/tool throws away an uncommitted edit?
 2. Does `revert` delete the bad commit? What does it do?
 3. *Misconception check:* "Once I commit, I can never fix a mistake." (False.)
 
 ## Key points
+
 - Three undos: **restore** (throw away uncommitted mess), **restore from an old commit** (bring back an old version of a file), **revert** (undo a commit with a new commit).
 - `git restore` on uncommitted work **cannot be undone** — check the diff first.
 - Revert keeps the bad commit in history; history is a true record.
 - Committed work is safe. Commit often.
 
 ## New words
+
 **restore**, **discard**, **revert**, **HEAD**, **unstage** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 After a revert, can you "revert the revert"? What happens to the article? Try it and draw the history.

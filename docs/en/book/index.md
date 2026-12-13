@@ -69,6 +69,6 @@ This material was drafted with the assistance of AI, then curated, verified and 
 
 Text: **CC BY 4.0**; code and templates: **MIT**. You may print, adapt and share this book — including commercially — if you credit it:
 
-> "Git for Schools" by Ram Chandra Giri and contributors, licensed under CC BY 4.0. Source: https://github.com/rcgiri-physics/git-for-schools
+> "Git for Schools" by Ram Chandra Giri and contributors, licensed under CC BY 4.0. Source: <https://github.com/rcgiri-physics/git-for-schools>
 
 External resources referred to in this book keep their own licences; several are linked rather than copied for that reason (see the resource library).

@@ -12,9 +12,10 @@
 **Tools:** Git, GitHub/Codeberg/Forgejo, the curriculum repo itself, partner projects with consent.
 
 ## How this chapter is built
+
 Grades 8–10 happened inside the classroom. Grade 11 steps **outside**: other people's projects, other people's rules, and real open data. It also adds the "sharp tools" (rebase, reset, reflog) once students have the judgement to use them safely.
 
-```
+```text
  M1  licences                (may I?)
  M2  read a project          (how do they work?)
  M3  triage                  (what can I do?)
@@ -26,6 +27,7 @@ Grades 8–10 happened inside the classroom. Grade 11 steps **outside**: other p
 ```
 
 ## Modules
+
 | # | Module | Periods | Tiers | Key ideas |
 |---|---|---|---|---|
 | 1 | [Licences and attribution](m01-licences/lesson.md) · [teacher guide](m01-licences/teacher-guide.md) | 2 | 0–3 | CC BY, MIT, GPL, TASL credit |
@@ -38,6 +40,7 @@ Grades 8–10 happened inside the classroom. Grade 11 steps **outside**: other p
 | 8 | [Data project](m08-data-project/lesson.md) · [teacher guide](m08-data-project/teacher-guide.md) | 3 | 1–3 | raw/clean, DATA.md |
 
 ## Chapter outcomes
+
 1. explain common open licences and credit sources correctly
 2. find an appropriate first issue
 3. open a pull request to an open project
@@ -46,14 +49,17 @@ Grades 8–10 happened inside the classroom. Grade 11 steps **outside**: other p
 6. version and document a dataset
 
 ## Free resources used in this chapter
+
 [First Contributions](https://firstcontributions.github.io/), [Open Source Guides](https://opensource.guide/), [choosealicense.com](https://choosealicense.com/), [Creative Commons](https://creativecommons.org/licenses/by/4.0/), [SPDX](https://spdx.org/licenses/), [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), [*Pro Git*](https://git-scm.com/book/en/v2) chapters 3, 5–7, Learn Git Branching's rebase and cherry-pick levels, [The Turing Way](https://book.the-turing-way.org/reproducible-research/vcs) and Software Carpentry's licensing, open-science and citation episodes. Full list: [free resource library](../book/resources.md).
 
 ## Assessment
+
 Portfolio (`CONTRIBUTIONS.md`), reflection, viva on a PR the student reviewed. First-draft item bank: `assessments/g11-item-bank.md` (to be reviewed after Pilot 1).
 
 ## Capstone
+
 A merged contribution and a `CONTRIBUTIONS.md` portfolio. Contribution targets: this curriculum repo first; **3–5 partner projects are still to be agreed with maintainers' consent** (FOSS Nepal, NOSK, Open Knowledge Nepal, Code for Nepal are candidates — not yet contacted).
 
-
 ## Ready for Grade 12?
+
 A student is ready when they can, without help: credit a CC BY source correctly; open a PR to a project that follows its CONTRIBUTING rules; choose revert vs reset by asking "is it pushed?"; and recover a commit with `reflog`.

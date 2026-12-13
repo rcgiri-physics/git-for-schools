@@ -3,7 +3,8 @@
 Print on A4, cut along the lines. Black-and-white friendly.
 
 ## Paper-commit card (print 8 per pair)
-```
+
+```text
 +--------------------------------------------+
 | Commit no.: c___        parent: c___       |
 | Message (what + why):                      |
@@ -16,12 +17,14 @@ Print on A4, cut along the lines. Black-and-white friendly.
 ```
 
 ## Parsons cards — Module 3 (cut each line into a strip, shuffle, order)
+
 - edit the file
 - git add article.md
 - git commit -m "Change title"
 - git status says "nothing to commit"
 
 ## Parsons cards — Module 5
+
 - notice the mistake
 - look at git log
 - git revert HEAD
@@ -29,6 +32,7 @@ Print on A4, cut along the lines. Black-and-white friendly.
 - write why in the message
 
 ## Badges (record in your own `BADGES.md`; no leaderboards)
+
 | Badge | Earned when |
 |---|---|
 | First Snapshot | made your first commit |

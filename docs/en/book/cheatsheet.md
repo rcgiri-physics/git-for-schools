@@ -3,6 +3,7 @@
 Commands grouped by the grade where they are taught. `<file>`, `<branch>`, `<id>` are placeholders — replace them, without the `< >`.
 
 ## Set up once per computer (teacher, Grade 8–9)
+
 ```bash
 git config --global user.name "Student 07"            # pseudonym in school
 git config --global user.email "s07@example.invalid"
@@ -12,6 +13,7 @@ git config --global core.editor "code --wait"         # VS Code instead of Vim
 ```
 
 ## Grade 8 — my own history
+
 | I want to… | Command | Button (VS Code) |
 |---|---|---|
 | make a folder a repository | `git init` | *Initialize Repository* |
@@ -27,6 +29,7 @@ git config --global core.editor "code --wait"         # VS Code instead of Vim
 | dates for statistics | `git log --date=short --format=%ad` | — |
 
 ## Grade 9 — branch and share
+
 | I want to… | Command |
 |---|---|
 | where am I / what's here / move / make folder | `pwd` · `ls` · `cd <path>` · `mkdir <name>` |
@@ -45,6 +48,7 @@ git config --global core.editor "code --wait"         # VS Code instead of Vim
 | commits per person | `git shortlog -s -n` |
 
 ## Grade 10 — team workflows
+
 | I want to… | Command |
 |---|---|
 | connect the original project of my fork | `git remote add upstream <url>` |
@@ -57,6 +61,7 @@ git config --global core.editor "code --wait"         # VS Code instead of Vim
 | close an issue from a commit | message contains `Closes #12` |
 
 ## Grade 11 — contributor tools
+
 | I want to… | Command |
 |---|---|
 | search tracked files | `git grep "word"` |
@@ -71,6 +76,7 @@ git config --global core.editor "code --wait"         # VS Code instead of Vim
 | search history | `git log --grep="fix"` · `git log --author="…"` · `git log -S "text"` |
 
 ## Grade 12 — engineering
+
 | I want to… | Command |
 |---|---|
 | inspect objects | `git cat-file -t <id>` · `git cat-file -p <id>` · `git ls-tree HEAD` |
@@ -83,6 +89,7 @@ git config --global core.editor "code --wait"         # VS Code instead of Vim
 | large files | `git lfs install` · `git lfs track "*.mp4"` |
 
 ## Which undo do I need?
+
 | Situation | Pushed / shared? | Use |
 |---|---|---|
 | messy edits, not committed | — | `git restore <file>` ⚠ edits lost |
@@ -96,6 +103,7 @@ git config --global core.editor "code --wait"         # VS Code instead of Vim
 | secret committed | either | **revoke the secret first**, then see Grade 12 Module 5 |
 
 ## Names for commits
+
 | Write | Means |
 |---|---|
 | `HEAD` | the commit you are on |
@@ -106,6 +114,7 @@ git config --global core.editor "code --wait"         # VS Code instead of Vim
 | `<id>:<path>` | a file as it was in a commit (`git show v1.0:README.md`) |
 
 ## Reading `git status -s`
+
 | Code | Means |
 |---|---|
 | `??` | untracked |

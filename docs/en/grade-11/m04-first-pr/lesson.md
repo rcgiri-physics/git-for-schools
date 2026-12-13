@@ -21,14 +21,16 @@ license: CC-BY-4.0
     **By the end you can:** contribute a change to a real project from fork to merge, following its rules, and handle review gracefully.
 
 ## Hook (5 min)
+
 You will improve the very lessons you are learning from. When your PR is merged, your work becomes part of a book that other students around the world will read — with your name in the history.
 
 ## Understand it
 
 ### The open-source contribution path
+
 You did all of these steps in Grade 10 inside your class. The difference now: **you are a visitor** to someone else's project, so you follow *their* rules.
 
-```
+```text
   1 fork (server)  ->  2 clone (your PC)  ->  3 branch  ->  4 change
   ->  5 run checks  ->  6 commit  ->  7 push to your fork
   ->  8 open PR to upstream  ->  9 respond to review  ->  10 merged!
@@ -37,6 +39,7 @@ You did all of these steps in Grade 10 inside your class. The difference now: **
 This is the same model used by the well-known [First Contributions](https://github.com/firstcontributions/first-contributions) practice repository.
 
 ### Follow the project's rules
+
 For this book, `CONTRIBUTING.md` says:
 
 - branch name `type/short-description` — e.g. `fix/typo-g9-m03`;
@@ -48,12 +51,15 @@ For this book, `CONTRIBUTING.md` says:
 Other projects have other rules — always read theirs (Module 2).
 
 ### Keep your first PR small
+
 A first PR should be small enough that a maintainer can review it in five minutes: a typo, a broken link, a missing glossary word, a clearer example. Small PRs are merged quickly, and you learn the whole process without getting stuck on a big change.
 
 ### Review is a conversation
+
 Maintainers may ask for changes. That is normal and good — it is free mentoring from an experienced person. Answer every comment; push fixes to the **same branch**; say thank you. If your PR is closed without merging, ask politely why: maybe the change was already made, or does not fit the project. **A closed PR is not a failure** — you still learned the whole process, and the conversation is public evidence of your work.
 
 ### Staying in sync
+
 While you wait, `main` upstream may move. If your PR shows a conflict, update your branch exactly as in Grade 10 Module 5:
 
 ```bash
@@ -63,6 +69,7 @@ git push
 ```
 
 ## See it
+
 ```console
 $ git clone https://github.com/<you>/git-for-schools.git
 $ cd git-for-schools
@@ -79,9 +86,11 @@ $ git push -u origin fix/typo-g9-m03
 ```
 
 ## Unplugged rehearsal (10 min)
+
 Before touching a computer, each student writes on paper: the issue number, the branch name, the exact file and line, the commit message, and the PR description (What and why · Type · Checklist). A partner checks it against `CONTRIBUTING.md`.
 
 ## PRIMM lab (60 min)
+
 1. **Fork** this repo (Tier 3) or the class copy on the LAN (Tier 2).
 2. **Clone** your fork; add `upstream`; `git switch -c fix/...` (use the issue's topic).
 3. Make **one** change. **Predict:** will the checks pass? Run `python tools/validate_frontmatter.py` and `python tools/check_links.py` (and `mkdocs build --strict` if installed).
@@ -90,9 +99,11 @@ Before touching a computer, each student writes on paper: the issue number, the 
 6. **Make:** after the merge, record it in your `CONTRIBUTIONS.md` portfolio (link, what you changed, what you learned) and add yourself to the contributors list if the project has one.
 
 ## Parsons practice (5 min)
+
 Order: *fork · clone · branch · change · check · commit · push · PR · respond to review*.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | PR opened against your own fork's main | wrong base repository | base = upstream `main`, compare = your branch |
@@ -102,6 +113,7 @@ Order: *fork · clone · branch · change · check · commit · push · PR · re
 | Arguing with a reviewer | — | ask questions, give reasons, accept the project's decision |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Do the [First Contributions](https://firstcontributions.github.io/) tutorial (13+, account) — the safe practice PR. READMEs in many languages are in the repo's translations folder. | 3 | 45 min | PR link |
@@ -110,21 +122,26 @@ Order: *fork · clone · branch · change · check · commit · push · PR · re
 | 4 | Review a classmate's PR to this repo using the Grade 10 checklist. | 2 / 3 | 20 min | review comments |
 
 ## Exit ticket (5 min)
+
 1. What did the review change in your PR?
 2. Why keep the first PR small?
 3. *Misconception:* "If my PR is closed, I failed."
 
 ## Key points
+
 - Fork → clone → branch → change → **run checks** → commit → push → PR → review → merge.
 - Follow the project's CONTRIBUTING rules exactly.
 - Small first PRs; answer every review comment; be patient and polite.
 - A closed PR is still learning and evidence.
 
 ## New words
+
 **contribution**, **base / compare branch**, **contributor**, **portfolio** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Make a second contribution that is a little bigger: add an exercise answer to a teacher guide, or improve a translation.
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).
