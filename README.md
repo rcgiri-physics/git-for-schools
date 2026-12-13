@@ -3,7 +3,7 @@
 **A free, open, offline-first curriculum for teaching Git and version control, Grades 8–12 (ages ~13–18).**
 Five chapters, 41 modules, teacher guides, assessments, practice repos and a ~260-page printable book — built to work in classrooms with **no computers, offline computers, a school network, or full internet**.
 
-[**Read online**](https://rcgiri-physics.github.io/git-for-schools/) · [**Download the PDF book**](book/dist/git-for-schools-book.pdf) · [**Teachers start here**](docs/en/teachers/index.md) · [**Contribute**](CONTRIBUTING.md)
+[**Read online**](https://rcgiri-physics.github.io/git-for-schools/) · [**Download the PDF book**](https://github.com/rcgiri-physics/git-for-schools/releases/latest/download/git-for-schools-book.pdf) · [**Teachers start here**](docs/en/teachers/index.md) · [**Contribute**](CONTRIBUTING.md)
 
 > **Status: edition 0.3 — not yet piloted in a classroom.** Grade 8 is a full chapter; Grades 9–12 are complete drafts. Feedback from teachers who try a module is the most useful contribution right now.
 
@@ -27,7 +27,7 @@ Every module has a lesson, a teacher guide (timing, misconceptions, fallback), e
 Every module says which it supports: **0** no computer · **1** offline computers · **2** school LAN (self-hosted Forgejo) · **3** internet. See [`offline/`](offline/README.md).
 
 ## The book (PDF)
-**Teaching Version Control: A Foundation Book for Grades 8–12** — [`book/dist/git-for-schools-book.pdf`](book/dist/git-for-schools-book.pdf). Adds a teaching guide, a bridge course after Grade 12, a handbook for using version control in any project, a reading list, a free-resource library, a cheat sheet and a troubleshooting guide. Rebuild with `python tools/build_book.py` (needs Chrome, Chromium or Edge).
+**Teaching Version Control: A Foundation Book for Grades 8–12** — [download the PDF from the latest release](https://github.com/rcgiri-physics/git-for-schools/releases/latest/download/git-for-schools-book.pdf). Adds a teaching guide, a bridge course after Grade 12, a handbook for using version control in any project, a reading list, a free-resource library, a cheat sheet and a troubleshooting guide. The PDF is built by CI and attached to every [release](https://github.com/rcgiri-physics/git-for-schools/releases); build it yourself with `python tools/build_book.py` (needs Chrome, Chromium or Edge; writes `book/dist/`).
 
 ## Who is it for?
 - **Teachers** — [`docs/en/teachers/`](docs/en/teachers/index.md)

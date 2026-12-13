@@ -6,7 +6,7 @@ Free, open, offline-first lessons on **Git and version control** for Grades 8–
     Grade 8 is the most complete chapter. Grades 9–12 are full lessons that have **not yet been tried in a classroom**. The example curriculum mapping (Nepal's CDC) is a draft until the official syllabi are checked.
 
 !!! tip "The whole book as a PDF"
-    All lessons, teacher guides and the new book chapters are also available as one printable book: [**Teaching Version Control: A Foundation Book for Grades 8–12** (PDF)](https://github.com/rcgiri-physics/git-for-schools/raw/main/book/dist/git-for-schools-book.pdf). Start with the [preface](book/index.md).
+    All lessons, teacher guides and the new book chapters are also available as one printable book: [**Teaching Version Control: A Foundation Book for Grades 8–12** (PDF)](https://github.com/rcgiri-physics/git-for-schools/releases/latest/download/git-for-schools-book.pdf). Start with the [preface](book/index.md).
 
 | Grade | Chapter | Big idea |
 |---|---|---|
