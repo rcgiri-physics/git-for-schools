@@ -147,8 +147,4 @@ Maximum 21 points.
 **Chapter complete.** You can now branch, merge and share. In Grade 10 you will work in **teams** with **issues**, **pull requests** and **code review**, publish a website, and meet **automated checks (CI)**.
 
 ## Teacher notes
-- **Timing:** P1: hook + agreement 15, build 25. P2: build/conflict 25, review 15. P3: release 15, presentations 25.
-- **Rubric:** ≥ 8 commits per pair; each partner ≥ 3; branch used and merged; ≥ 1 conflict resolved; README explains how to run; messages say what and why. **Peer review:** swap repos and write two comments on paper.
-- **Fairness:** use `git shortlog -s -n` but don't mark only by counts; read the messages. One partner may legitimately have fewer, larger commits.
-- **Tier 1 version:** each pair passes a bundle on USB at the end of each session (`git bundle create pair.bundle --all`; partner `git pull pair.bundle main`).
-- **Answer key for question ideas (synthetic data):** Q1 Test Ward Four (480 households); Q2 sizes ≈ 4.82, 4.68, 4.83, 4.81, 4.57; Q3 average 1242 → Test Ward Two (1450) and Test Ward Four (2310); Q5 2310 / 6210 ≈ 37.2 %.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

@@ -28,14 +28,14 @@ Grade 8 gave students one line of history on one computer. Grade 9 adds two dime
 ## Modules
 | # | Module | Periods | Tiers | Key commands |
 |---|---|---|---|---|
-| 1 | [Terminal basics bridge](m01-terminal-bridge/lesson.md) | 1 | 1–3 | `pwd`, `ls`, `cd`, `mkdir` |
-| 2 | [status/add/commit/log on the CLI](m02-cli-basics/lesson.md) | 2 | 1–3 | `init`, `status`, `add`, `commit`, `diff --staged` |
-| 3 | [Branches](m03-branches/lesson.md) | 2 | 0–3 | `branch`, `switch -c`, `log --graph --all` |
-| 4 | [Merge and the conflict game](m04-merge/lesson.md) | 2 | 0–3 | `merge`, `merge --abort` |
-| 5 | [Remotes](m05-remotes/lesson.md) | 2 | 1–3 | `clone`, `push`, `pull`, `fetch`, `bundle` |
-| 6 | [Python under version control](m06-python-in-git/lesson.md) | 2 | 1–3 | `.gitignore`, `log -p` |
-| 7 | [SQL under version control](m07-sql-in-git/lesson.md) | 2 | 1–3 | schema/queries, dumps |
-| 8 | [Pair project: Ward Facts](m08-pair-project/lesson.md) | 3 | 1–3 | `tag`, `shortlog` |
+| 1 | [Terminal basics bridge](m01-terminal-bridge/lesson.md) · [teacher guide](m01-terminal-bridge/teacher-guide.md) | 1 | 1–3 | `pwd`, `ls`, `cd`, `mkdir` |
+| 2 | [status/add/commit/log on the CLI](m02-cli-basics/lesson.md) · [teacher guide](m02-cli-basics/teacher-guide.md) | 2 | 1–3 | `init`, `status`, `add`, `commit`, `diff --staged` |
+| 3 | [Branches](m03-branches/lesson.md) · [teacher guide](m03-branches/teacher-guide.md) | 2 | 0–3 | `branch`, `switch -c`, `log --graph --all` |
+| 4 | [Merge and the conflict game](m04-merge/lesson.md) · [teacher guide](m04-merge/teacher-guide.md) | 2 | 0–3 | `merge`, `merge --abort` |
+| 5 | [Remotes](m05-remotes/lesson.md) · [teacher guide](m05-remotes/teacher-guide.md) | 2 | 1–3 | `clone`, `push`, `pull`, `fetch`, `bundle` |
+| 6 | [Python under version control](m06-python-in-git/lesson.md) · [teacher guide](m06-python-in-git/teacher-guide.md) | 2 | 1–3 | `.gitignore`, `log -p` |
+| 7 | [SQL under version control](m07-sql-in-git/lesson.md) · [teacher guide](m07-sql-in-git/teacher-guide.md) | 2 | 1–3 | schema/queries, dumps |
+| 8 | [Pair project: Ward Facts](m08-pair-project/lesson.md) · [teacher guide](m08-pair-project/teacher-guide.md) | 3 | 1–3 | `tag`, `shortlog` |
 
 ## Chapter outcomes
 1. use the terminal to create and navigate folders

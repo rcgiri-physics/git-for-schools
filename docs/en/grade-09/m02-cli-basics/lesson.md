@@ -168,8 +168,4 @@ Order: *git init · create a file · git add · git commit · git log*. Second s
 Make an **alias**: `git config --global alias.lg "log --oneline --graph --all"`. Now `git lg` draws the graph. (*Pro Git* §2.7 "Git Aliases".)
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 15, see it (live) 10, warm-up 10. P2: lab 35, Parsons 5, exit 5. Lab steps 7–8 can be homework.
-- Set `user.name`/`user.email` with pseudonyms first (see [teacher setup](../../teachers/setup.md)). Also set `init.defaultBranch main` and an easy editor.
-- **Typical errors:** committing from the wrong folder, forgetting quotes around the message, Vim opening for the message (type `:q!`; teach `-m`).
-- **Predict-the-status worksheet** (exercise 4) — situations and answers (`git status -s`): new file not added → `?? a.txt`; new file added → `A  a.txt`; committed file edited → ` M a.txt`; edited and added → `M  a.txt`; added then edited again → `MM a.txt`; nothing changed → (no output); file deleted with `rm` → ` D a.txt`; two new files, one added → `A  a.txt` and `?? b.txt`.
-- **Answer key:** Exit 1: which branch, what is staged, modified, untracked. 2: unstaged changes vs staged changes. 3: False — `add` only puts it in the box; `commit` makes history. Lab 5: after `add`, the working copy equals the box, so `git diff` is empty. Exercise 2: `??` untracked, `A` added (new, staged), `M` modified.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

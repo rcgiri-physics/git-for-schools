@@ -45,13 +45,21 @@ parts:
     chapters:
       - grade-09/index.md
       - grade-09/m01-terminal-bridge/lesson.md
+      - {path: grade-09/m01-terminal-bridge/teacher-guide.md, level: 2}
       - grade-09/m02-cli-basics/lesson.md
+      - {path: grade-09/m02-cli-basics/teacher-guide.md, level: 2}
       - grade-09/m03-branches/lesson.md
+      - {path: grade-09/m03-branches/teacher-guide.md, level: 2}
       - grade-09/m04-merge/lesson.md
+      - {path: grade-09/m04-merge/teacher-guide.md, level: 2}
       - grade-09/m05-remotes/lesson.md
+      - {path: grade-09/m05-remotes/teacher-guide.md, level: 2}
       - grade-09/m06-python-in-git/lesson.md
+      - {path: grade-09/m06-python-in-git/teacher-guide.md, level: 2}
       - grade-09/m07-sql-in-git/lesson.md
+      - {path: grade-09/m07-sql-in-git/teacher-guide.md, level: 2}
       - grade-09/m08-pair-project/lesson.md
+      - {path: grade-09/m08-pair-project/teacher-guide.md, level: 2}
 
   - title: "Part IV. Grade 10 — Team Workflows"
     chapters:
