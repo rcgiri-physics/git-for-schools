@@ -148,8 +148,4 @@ Order: *download raw · commit raw · write cleaning script · commit clean · d
 **Chapter complete.** You have contributed to a real project and versioned real data. In Grade 12 you will look **inside** Git, design **branching strategies**, build **CI pipelines**, handle **security**, **review AI-written code**, hunt bugs with **blame and bisect**, and run a professional **capstone**.
 
 ## Teacher notes
-- **Teacher checks every licence before class. No personal data. Link-only is always a safe fallback.**
-- **Timing:** P1: hook + understand 20, detective 15, lab 1–2. P2: lab 3–5. P3: lab 6–7, peer check with the rubric.
-- For Tier 1, prepare the dataset on USB together with its licence page saved as a PDF.
-- **Data detective answers:** trust the documented version — it records source, steps and reasons and can be reproduced.
-- **Answer key:** Exit 1: raw is evidence; clean can be regenerated and checked against it. 2: name, source, date, licence, redistribution, attribution, personal data, changes made. 3: False.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

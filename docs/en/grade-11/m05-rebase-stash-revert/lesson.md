@@ -206,8 +206,4 @@ Match situation → tool: pushed bad commit → revert; unpushed typo commit →
 Use `git cherry-pick <id>` to copy one commit from another branch onto yours. When would that be better than merging the whole branch?
 
 ## Teacher notes
-- **Timing:** P1: hook 5, understand 20, card table 15. P2: see it 5, lab 30, Parsons + exit 5.
-- **Run this lesson on throwaway repos only.** Do not allow `push --force` on shared branches; protect `main` on the class server (Forgejo/GitHub branch protection: block force pushes).
-- **Key misconception:** "reset deletes commits." It moves a label; commits remain reachable via reflog until garbage-collected.
-- **Fallback Tier 0:** the card table plus the second-group experiment is the whole lesson.
-- **Answer key:** Exit 1: others already have those commits; moving the label (and force-pushing) breaks their history and can lose their work. 2: lists where HEAD has been, so you can find and restore "lost" commits. 3: False — rebase creates new commits in a straight line; merge keeps both lines and adds a merge commit. Lab 3: rebased commits are new objects with new parents, so new ids.
+Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).
