@@ -21,14 +21,16 @@ license: CC-BY-4.0
     **By the end you can:** say where you are (`pwd`), look around (`ls`), move (`cd`), make folders (`mkdir`), and explain absolute and relative paths.
 
 ## Hook (5 min)
+
 The teacher asks a student to find `article.md` using only typed words — no mouse. It feels slow at first. Then the teacher types one line that makes 30 folders, one per student, in a second. *Why might a programmer prefer typing?*
 
 ## Understand it
 
 ### What is the terminal?
+
 The **terminal** (also called the *command line* or *shell*) is a window where you give the computer instructions by typing. Each instruction is a **command**. You type it after the **prompt**, press Enter, and the computer replies with text.
 
-```
+```text
 student07@LAB-PC MINGW64 ~/school/class9        <- prompt: who @ computer, WHERE
 $ ls                                            <- you type a command after the $
 ward-facts  magazine  notes.txt                 <- the computer's answer
@@ -42,9 +44,10 @@ Why learn it when buttons exist?
 - It works the same on Windows (with Git Bash), Linux and macOS.
 
 ### Folders form a tree
+
 Your files live in folders inside folders — a **tree**, drawn upside down:
 
-```
+```text
 /c/Users/student07            <- your "home" folder (shortcut: ~)
 ├── school
 │   ├── class8
@@ -61,6 +64,7 @@ A **path** is the address of a folder or file in that tree.
 - Two special names: `.` means "this folder" and `..` means "the folder above". `~` means your home folder.
 
 ### Five commands for today
+
 | Command | Means | Example |
 |---|---|---|
 | `pwd` | **p**rint **w**orking **d**irectory — where am I? | `pwd` → `/c/Users/student07/school` |
@@ -75,6 +79,7 @@ Useful extras: `ls -a` shows hidden files (such as `.git`!), `clear` clears the 
     Use **Git Bash** (installed with Git for Windows), not `cmd`. Then every command in this book works the same on Windows and Linux. In `cmd` the equivalent of `ls` is `dir`.
 
 ## See it
+
 ```console
 $ pwd
 /c/Users/student07
@@ -95,10 +100,12 @@ $ pwd
 ```
 
 ## Unplugged: the human terminal (15 min)
+
 Draw a floor map of folders with chalk squares: `home` → `school` → `class9` → `ward-facts`, and a side branch `Downloads`. One student is the **computer** and stands in `home`. The partner is the **user** and writes commands on paper, one at a time: `cd school`, `ls`, `cd class9`, `cd ..`, `pwd`. The computer obeys *exactly* — no guessing. If the command is impossible (`cd ward-facts` from `home`), the computer says `No such file or directory`.
 Swap roles. Then the class writes, on the board, the **shortest** command list to go from `Downloads` to `ward-facts` (answer: `cd ../school/class9/ward-facts`).
 
 ## PRIMM lab (25 min)
+
 1. **Predict:** what will `pwd` print when you open the terminal? Run it.
 2. `ls` (or `dir` on Windows cmd; Git Bash accepts `ls`). Predict, then run. Then `ls -a`: what new names appear?
 3. `mkdir ward-facts` then `cd ward-facts`. Check with `pwd`.
@@ -107,9 +114,11 @@ Swap roles. Then the class writes, on the board, the **shortest** command list t
 6. **Make:** create a folder tree for your pair project (for example `ward-facts/data`, `ward-facts/scripts`, `ward-facts/docs`) and draw it as a tree in your notebook.
 
 ## Parsons practice (5 min)
+
 Order: *mkdir ward-facts · cd ward-facts · pwd · ls*. Then: write the commands to go from `ward-facts` back to the folder above.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | `No such file or directory` | you are not where you think, or a typo | `pwd`, then `ls`; use Tab completion |
@@ -119,6 +128,7 @@ Order: *mkdir ward-facts · cd ward-facts · pwd · ls*. Then: write the command
 | Lost in the tree | — | `cd` alone goes home; start again |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Software Carpentry Shell: [**Navigating Files and Directories**](https://swcarpentry.github.io/shell-novice/02-filedir.html) (CC BY — can be printed). Do its exercises on absolute vs relative paths. | 1 / 3 | 30 min | exercise answers |
@@ -128,21 +138,26 @@ Order: *mkdir ward-facts · cd ward-facts · pwd · ls*. Then: write the command
 | 5 | **Speed challenge (paper or PC):** from `home`, reach five folders the teacher names using the fewest commands. | 0 / 1 | 10 min | command lists |
 
 ## Exit ticket (5 min)
+
 1. What does `cd ..` do?
 2. Which command shows where you are?
 3. *Misconception:* "The terminal deletes things by itself." True or false?
 
 ## Key points
+
 - The terminal runs typed **commands**; the prompt shows where you are.
 - Folders form a **tree**; a **path** is an address in it (absolute from the top, relative from here).
 - `pwd` where · `ls` look · `cd` move · `mkdir` make. `..` is up, `~` is home.
 - Tab completes, ↑ repeats. Use Git Bash on Windows.
 
 ## New words
+
 **terminal / shell**, **command**, **prompt**, **path**, **absolute / relative path**, **home folder** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Find out what `ls -l` shows that `ls` does not. What is the date column?
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

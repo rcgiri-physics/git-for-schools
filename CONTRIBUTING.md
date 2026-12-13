@@ -6,7 +6,7 @@ Thank you! Ways to help: **new module**, **translation**, **dataset**, **correct
 1. Open an issue using a template in `.github/ISSUE_TEMPLATE/`, or pick one labelled `good-first-issue`.
 2. Fork the repo (or create a branch if you are a collaborator).
 3. Make a small change on a branch named `type/short-description`, e.g. `fix/typo-g8-m02`.
-4. Run the checks locally: `python tools/validate_frontmatter.py` and `mkdocs build --strict`.
+4. Run the checks locally: `python tools/validate_frontmatter.py`, `mkdocs build --strict` and, if you have Node.js, `npx markdownlint-cli2 "docs/en/**/*.md"` (add `--fix` to repair blank-line issues automatically).
 5. Open a pull request using the template. Explain what and why.
 
 ## Rules

@@ -21,12 +21,14 @@ license: CC-BY-4.0
     **By the end you can:** create a repository from the terminal, run the full commit cycle, and predict `git status` before you run it.
 
 ## Hook (5 min)
+
 In Grade 8 you clicked buttons. Today you type the same actions — and every click now has a name you can write down, share in a chat, and repeat exactly. "Click the plus, then the tick" becomes `git add README.md && git commit -m "Add README"`.
 
 ## Understand it
 
 ### Same three places, now with names
-```
+
+```text
   working copy  --git add-->  staging area  --git commit-->  history
        ^                                                       |
        +------------------ git restore (Grade 8) --------------+
@@ -43,7 +45,8 @@ In Grade 8 you clicked buttons. Today you type the same actions — and every cl
 | History / Timeline | `git log`, `git log --oneline` | read the history |
 
 ### The shape of a Git command
-```
+
+```text
 git  commit  -m  "Add README"
  |     |      |      |
  |     |      |      +-- argument for the option (quotes keep the words together)
@@ -53,26 +56,30 @@ git  commit  -m  "Add README"
 ```
 
 ### Status is your best friend
+
 Run `git status` **before and after every other command** until you can predict its answer. It shows the branch you are on, what is staged ("to be committed"), what is changed but not staged, and what is untracked (new files Git does not know yet). It also prints hints for the next command.
 
 A file's life:
 
-```
+```text
  untracked --add--> staged (new file) --commit--> committed (clean)
                                                      |
                      staged (modified) <--add-- modified (edit + save)
 ```
 
 ### `diff` vs `diff --staged`
+
 - `git diff` = working copy compared with the staging area → *"what have I changed but not staged?"*
 - `git diff --staged` = staging area compared with the last commit → *"what will my next commit contain?"*
 
 Professionals run `git diff --staged` right before committing. It catches accidents — a debugging line, a password, a file you didn't mean to include.
 
 ### Messages on the command line
+
 `-m "…"` gives the message directly. If you forget `-m`, Git opens a text editor to ask for one. If that editor is **Vim** (a black screen with `~` signs), type `:q!` and Enter to quit without committing, then use `-m`. Your teacher can set an easier editor with `git config --global core.editor "code --wait"`.
 
 ## See it
+
 Real output from a new repository:
 
 ```console
@@ -116,9 +123,11 @@ $ git log --oneline
 `root-commit` means "the first commit — it has no parent".
 
 ## Concept warm-up (10 min, unplugged)
+
 On the board, draw the three places as boxes. The teacher reads out commands one by one (`git add notes.md`, edit `notes.md` again, `git commit`…); students move a paper slip for each file between the boxes on their desks, then say what `git status` would print.
 
 ## PRIMM lab (50 min)
+
 1. `git init ward-facts` and `cd ward-facts`. **Predict** `git status`, then run it.
 2. Create `README.md` with one line (`echo "# Ward Facts" > README.md`, or use VS Code: `code README.md`). **Predict** status ("untracked"). Run.
 3. `git add README.md`; predict status ("new file", staged). Run.
@@ -129,9 +138,11 @@ On the board, draw the three places as boxes. The teacher reads out commands one
 8. **Make:** draw your history as cards (like Grade 8) and check with `git log --oneline --graph`. Then try `git log --stat` and `git show HEAD`.
 
 ## Parsons practice (10 min)
+
 Order: *git init · create a file · git add · git commit · git log*. Second set (harder): *edit file · git diff · git add · git diff --staged · git commit -m "…" · git status*.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | `fatal: not a git repository` | you are in the wrong folder | `pwd`; `cd` into the repo |
@@ -142,6 +153,7 @@ Order: *git init · create a file · git add · git commit · git log*. Second s
 | `git add .` added files you did not want | `.` means *everything here* | check with `git status` first; `git restore --staged <file>` |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Software Carpentry [**Creating a Repository**](https://swcarpentry.github.io/git-novice/03-create.html) and [**Tracking Changes**](https://swcarpentry.github.io/git-novice/04-changes.html). Do the exercises "Places to Create Git Repositories" and "Choosing a Commit Message". | 1 / 3 | 40 min | answers |
@@ -151,21 +163,26 @@ Order: *git init · create a file · git add · git commit · git log*. Second s
 | 5 | Check your setup: `git config --list --show-origin`. Where is your name stored? (*Pro Git* [§1.6 **First-Time Git Setup**](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup).) | 1 | 10 min | file path |
 
 ## Exit ticket (5 min)
+
 1. What does `git status` tell you?
 2. Difference between `git diff` and `git diff --staged`?
 3. *Misconception:* "`git add` saves my file to history." True or false?
 
 ## Key points
+
 - `init` → (edit) → `add` → `commit` → `log` is the cycle; `status` between every step.
 - A file is untracked → staged → committed → modified → staged …
 - `git diff` = not yet staged; `git diff --staged` = what the next commit contains.
 - Always use `-m "message"` with quotes; read Git's hints.
 
 ## New words
+
 **`git init`**, **root commit**, **option / argument**, **short status**, **`git diff --staged`** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Make an **alias**: `git config --global alias.lg "log --oneline --graph --all"`. Now `git lg` draws the graph. (*Pro Git* §2.7 "Git Aliases".)
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

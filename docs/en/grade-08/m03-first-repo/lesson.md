@@ -24,19 +24,22 @@ license: CC-BY-4.0
     Tier 0: the teacher does the steps on one computer while pairs run the *same* steps on their paper cards. The "three places" picture below works on paper.
 
 ## Hook (5 min)
+
 In Module 2 you made commit cards by hand: copy the whole sheet, write a message, link the parent. It was slow. Today the computer makes the cards for you — in one click, perfectly, with the date, author and parent filled in automatically.
 
 ## Understand it
 
 ### A repository is a folder with a memory
+
 A **repository** (**repo** for short) is an ordinary folder that Git is watching. It looks like any folder: you see your files (`article.md`, pictures, notes). The difference is a hidden sub-folder called **`.git`**. That is where Git keeps every commit — the whole history. If you delete `.git`, the folder forgets its history and becomes an ordinary folder again. So: **never touch `.git` by hand.**
 
 You make a folder into a repository once, with **`git init`** (or "Initialize Repository" in VS Code). Or you get a ready-made one, as we do today, by **cloning** the practice repo.
 
 ### Three places
+
 Your work moves through three places on its way into history:
 
-```
+```text
   my files              the "next snapshot" box        the history
   (working copy)  --->  (staging area)          --->   (commits)
        edit                  add / stage                 commit
@@ -49,6 +52,7 @@ Your work moves through three places on its way into history:
 Why a box in the middle? Imagine you fixed a spelling mistake *and* started a new paragraph that is only half done. You can stage only the spelling fix, commit it with the message `Fix spelling of Pokhara`, and leave the half paragraph for later. Each commit stays **one idea**.
 
 ### Saving is not committing
+
 This is the most important sentence of the lesson:
 
 > **Ctrl+S saves the file. Only a commit puts it into history.**
@@ -56,6 +60,7 @@ This is the most important sentence of the lesson:
 If you edit and save but do not commit, Git knows the file *changed* but has no snapshot of it. If you then make a mess, there is nothing to go back to.
 
 ### Reading `git status`
+
 `git status` answers "where are my changes right now?". In plain words:
 
 | Git says | It means |
@@ -68,6 +73,7 @@ If you edit and save but do not commit, Git knows the file *changed* but has no 
 In VS Code the same information appears in the **Source Control** panel: **M** = modified, **U** = untracked, **A** = added (staged new file). GitHub Desktop shows a list of changed files with ticks.
 
 ### Who am I?
+
 Every commit records an author. Before the first commit on a computer, Git needs a name and an email. In school we use a **pseudonym**, never your real email:
 
 ```bash
@@ -78,6 +84,7 @@ git config --global user.email "s07@example.invalid"
 Your teacher may already have done this on the lab PCs.
 
 ## See it
+
 Here is the whole cycle on the command line, with the real output (your commit id will be different). The teacher can show this on the projector while students use the buttons in VS Code.
 
 ```console
@@ -114,6 +121,7 @@ $ git log --oneline -2
 Notice that `git status` even tells you which command to use next — read its hints.
 
 ## PRIMM lab (40 min) — pairs, driver/navigator
+
 Use the practice repo `practice-repos/g08-class-magazine`. Copy it from the USB kit, or make your own copy with:
 
 ```bash
@@ -138,9 +146,11 @@ The **driver** uses the mouse and keyboard; the **navigator** reads the steps, p
 Optional command-line peek (teacher demonstrates on the projector): repeat steps 2–4 with `git status`, `git add article.md`, `git commit -m "…"`.
 
 ## Parsons practice (10 min)
+
 Order the steps: *edit the file · git add article.md · git commit -m "…" · git status says 'nothing to commit'*. Then add where **Ctrl+S** goes.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | `Please tell me who you are` | no name/email set on this PC | run the two `git config` lines above |
@@ -151,6 +161,7 @@ Order the steps: *edit the file · git add article.md · git commit -m "…" · 
 | A strange `LF will be replaced by CRLF` warning | Windows and Linux use different line endings | harmless; ignore it in Grade 8 |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Software Carpentry [**Tracking Changes**](https://swcarpentry.github.io/git-novice/04-changes.html) — read the diagram of the staging area (the "git add → git commit" picture). Redraw it with our three places and labels in Nepali and English. | 0 (printed, CC BY) / 3 | 15 min | drawing |
@@ -160,11 +171,13 @@ Order the steps: *edit the file · git add article.md · git commit -m "…" · 
 | 5 | (Teacher or 13+ at home with internet) Read GitHub's [**Hello World**](https://docs.github.com/en/get-started/start-your-journey/hello-world) page *without* doing it — just spot the words *repository*, *commit* and *branch*. We do the online version in Grade 9. | 3 | 10 min | 3 words found |
 
 ## Exit ticket (5 min)
+
 1. What is the "box for the next snapshot" called?
 2. Why can a file be changed but not yet committed?
 3. *Misconception check:* "If I saved the file in my editor, it is in Git's history." True or false? (False.)
 
 ## Key points
+
 - A **repository** is a folder whose history lives in a hidden `.git` folder.
 - Work flows **working copy → staging area → history** (edit → add → commit).
 - **Saving is not committing.** Only a commit makes a snapshot.
@@ -172,7 +185,9 @@ Order the steps: *edit the file · git add article.md · git commit -m "…" · 
 - Commits need an author; in school use a pseudonym.
 
 ## New words
+
 **repository (repo)**, **`.git` folder**, **working copy**, **staging area**, **stage / add**, **untracked**, **modified**, **`git status`** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Use `git log --oneline` and match each line to a card from Module 2. Then run `git log` (without `--oneline`) and find the author and date of the oldest commit. Press **q** to leave the list.

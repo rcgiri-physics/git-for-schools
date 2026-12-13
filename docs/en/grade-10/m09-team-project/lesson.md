@@ -21,11 +21,13 @@ license: CC-BY-4.0
     **By the end you can:** run a small real project as a team — plan with issues, build with branches and PRs, review every change, release, publish, and reflect.
 
 ## Hook (5 min)
+
 The principal wants a school website for the festival. You have **3 weeks** and **4 team members**. Last year's team ended up with three "About" pages and a broken menu on the big day. This year you will use everything from this chapter.
 
 ## Understand it
 
 ### Team charter
+
 Before writing code, write down how you will work. A **team charter** (`CHARTER.md`, committed in week 1) is the Grade 9 working agreement grown up:
 
 ```markdown
@@ -48,26 +50,32 @@ Before writing code, write down how you will work. A **team charter** (`CHARTER.
 **Roles** are hats, not jobs: *everyone* writes code and reviews; the role says who is responsible for making sure something happens.
 
 ### The team cycle
-```
+
+```text
  issue -> branch -> commits -> PR -> CI ✓ -> review -> merge -> (weekly) demo -> (end) release
    ^                                                                      |
    +-------------------- new issues from feedback ------------------------+
 ```
 
 ### Weekly demo
+
 Once a week, each team shows the class (3 minutes): the **board** (what is done, doing, to do), the **graph** (`git log --oneline --graph --all`), and the live site. Others give one compliment and one suggestion — which become new issues.
 
 ### Retrospective
+
 At the end, the team answers three questions, honestly and without blame:
+
 1. **What went well?** (keep doing)
 2. **What was hard?** (change next time)
 3. **What will we try next time?** (one concrete experiment)
 Professional teams do this after every project; it is how teams get better.
 
 ### Evidence of your contribution
+
 The history is the evidence: commits per person (`git shortlog -s -n`), PRs opened and reviewed, issues closed, review comments written. Every team member must be **visible** in it.
 
 ## Plan
+
 | Week | Goals | Evidence |
 |---|---|---|
 | 1 | charter; ≥ 10 issues with labels and owners; skeleton pages | `CHARTER.md`, board |
@@ -75,6 +83,7 @@ The history is the evidence: commits per person (`git shortlog -s -n`), PRs open
 | 3 | release `v1.0.0`, publish, release notes, retrospective, viva | tag, live URL, `RETRO.md` |
 
 ## See it
+
 A healthy team repository at the end of week 2 (summary):
 
 ```console
@@ -91,6 +100,7 @@ c1d0e9a Merge pull request #14 from team-3/feature/12-contact-hours
 ```
 
 ## Lab (3 periods)
+
 1. **Issues → plan** (≥ 10 issues), charter, board.
 2. Each member works on branches; **every change goes through a PR with one review**.
 3. **Weekly demo:** show the board and the graph.
@@ -101,9 +111,11 @@ c1d0e9a Merge pull request #14 from team-3/feature/12-contact-hours
 **Alternative project:** a small Python app (for example a quiz or a unit converter) with the same process.
 
 ## Parsons practice
+
 Order the team cycle: *issue · branch · commits · PR · review · merge · demo*.
 
 ## Rubric
+
 | Criterion | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|
 | Individual commits (history) | ≥ 8, clear messages | 5–7 | 3–4 | < 3 |
@@ -117,6 +129,7 @@ Order the team cycle: *issue · branch · commits · PR · review · merge · de
 Maximum 28 points; the first three rows are **individual**, the rest are shared by the team.
 
 ## Common mistakes
+
 | Problem | Fix |
 |---|---|
 | One person does everything, others "help" | issues assigned to everyone; rubric rows are individual |
@@ -126,6 +139,7 @@ Maximum 28 points; the first three rows are **individual**, the rest are shared 
 | Blame in the retrospective | talk about the process, not people |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Atlassian, [**Comparing workflows**](https://www.atlassian.com/git/tutorials/comparing-workflows): which workflow did your team use? | 3 | 15 min | answer |
@@ -134,17 +148,20 @@ Maximum 28 points; the first three rows are **individual**, the rest are shared 
 | 4 | Read another team's `RETRO.md`; write one suggestion for them. | 1 | 10 min | suggestion |
 
 ## Exit ticket
+
 1. What did you learn about working in a team?
 2. How can the teacher see your contribution?
 3. *Check:* who reviewed your PRs?
 
 ## Key points
+
 - A **charter** sets roles, rules and privacy before work starts.
 - Issue → branch → PR → checks → review → merge; demo weekly; release at the end.
 - The history is the evidence of each person's contribution.
 - **Retrospectives** turn experience into improvement.
 
 ## New words
+
 **team charter**, **role**, **demo**, **retrospective**, **viva** — see the [glossary](../../glossary.md).
 
 ---
@@ -152,4 +169,5 @@ Maximum 28 points; the first three rows are **individual**, the rest are shared 
 **Chapter complete.** Your team can now ship a real project together. In Grade 11 you will step outside your class: **licences**, reading and contributing to **real open-source projects**, and safer history tools (**rebase, stash, revert**).
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

@@ -13,9 +13,11 @@
 | 2:40–3:00 | Exit | Each teacher writes one thing they will try and one worry. Collect (anonymously) for the maintainers. |
 
 ## Trainer notes
+
 - Let teachers be confused with the *model* first; commands come after.
 - Show that mistakes are recoverable: deliberately delete a file and bring it back.
 - Hand out the printed Module 1 teacher guide and a Parsons card set.
 
 ## Follow-up (2-day workshop kit — outline)
+
 Day 1: Grade 8–9 labs end to end. Day 2: set up a LAN Forgejo or GitHub class organisation; plan the pilot; practise giving feedback on commit messages.

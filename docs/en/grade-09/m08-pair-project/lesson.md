@@ -20,11 +20,13 @@ license: CC-BY-4.0
     **By the end you can:** plan and deliver a small project with a partner, using branches, merges, a remote, a changelog and a tag.
 
 ## Hook (5 min)
+
 The class will present to a visiting official (or the head teacher): *"What do the ward numbers tell us?"* Each pair answers three questions — and must be able to show **how** they got the answers, step by step, from their history.
 
 ## Understand it
 
 ### Working as a pair
+
 Two people, one repository, two computers. The project only goes well if you agree how to work **before** you start. A **working agreement** is a short written list of rules, kept in the repo as `AGREEMENT.md`:
 
 ```markdown
@@ -37,7 +39,8 @@ Two people, one repository, two computers. The project only goes well if you agr
 ```
 
 ### The pair routine
-```
+
+```text
  start of session:  git switch main  ->  git pull
  work:              git switch -c sita/q1   ->  edit  ->  add  ->  commit (repeat)
  share:             git switch main  ->  git pull  ->  git merge sita/q1  ->  git push
@@ -46,13 +49,16 @@ Two people, one repository, two computers. The project only goes well if you agr
 Each partner works on their **own branch**, so they never block each other; `main` always holds the combined, working version.
 
 ### Finishing like professionals: changelog and tag
+
 - A **`CHANGELOG.md`** lists, for humans, what changed in each version: *Added 3 questions; Fixed population total*.
 - A **tag** is a permanent name for one commit — like a branch label that never moves. `git tag v1.0` marks "this is the version we presented". Push it with `git push origin v1.0`. (Grade 10 Module 6 and Grade 12 Module 4 go deeper into releases.)
 
 ### What the teacher looks at
+
 The history is the evidence. `git log --oneline --graph --all` shows the branches and merges; `git shortlog -s -n` counts commits per author; the messages show your thinking.
 
 ## See it
+
 A healthy pair history at the end:
 
 ```console
@@ -72,6 +78,7 @@ $ git shortlog -s -n
 Sita's branch was merged first as a **fast-forward** (main had not moved), so it looks like a straight line; Hari's branch then needed a **merge commit**.
 
 ## Plan (3 periods)
+
 | Stage | When | What |
 |---|---|---|
 | Agree | P1, 15 min | write and commit `AGREEMENT.md`; choose the 3 questions |
@@ -82,9 +89,11 @@ Sita's branch was merged first as a **fast-forward** (main had not moved), so it
 | Present | P3 | show the graph, a diff, and the answers (3 min per pair) |
 
 ### Question ideas
+
 1. Which ward has the most households? 2. What is the average household size (`population / households`) per ward? 3. Which wards are above the average population? 4. What is the population density (if you added `area_km2`)? 5. What share of the total population lives in the largest ward?
 
 ## PRIMM lab
+
 **Brief:** pairs maintain a Python script + SQL file answering 3 questions about the small ward dataset.
 
 1. **Predict:** before cloning, draw the graph you *expect* at the end (two branches, two merges, a tag).
@@ -96,9 +105,11 @@ Sita's branch was merged first as a **fast-forward** (main had not moved), so it
 7. Present: show the graph, a diff, and the answers.
 
 ## Parsons practice
+
 Order the pair routine: *pull · switch to your branch · work · commit · switch main · pull · merge · push*.
 
 ## Rubric
+
 | Criterion | 3 | 2 | 1 |
 |---|---|---|---|
 | Commits | ≥ 8 per pair, each partner ≥ 3 | 5–7 / one partner < 3 | < 5 |
@@ -112,6 +123,7 @@ Order the pair routine: *pull · switch to your branch · work · commit · swit
 Maximum 21 points.
 
 ## Common mistakes
+
 | Problem | Fix |
 |---|---|
 | One partner does everything | the agreement assigns files; `git shortlog -s -n` shows it |
@@ -121,6 +133,7 @@ Maximum 21 points.
 | Conflict "resolved" by deleting the partner's work | talk first; keep both ideas where possible |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Software Carpentry [**Collaborating**](https://swcarpentry.github.io/git-novice/08-collab.html): compare its workflow with your agreement; add one rule you like. | 1 / 3 | 20 min | new rule |
@@ -129,17 +142,20 @@ Maximum 21 points.
 | 4 | Learn Git Branching [`remote5` "Faking Teamwork"](https://learngitbranching.js.org/?locale=en_US&level=remote5) and `remote7` "Diverged History" (use the merge solution, not rebase). | 1 / 3 | 20 min | levels done |
 
 ## Exit ticket
+
 1. Which commit are you most proud of?
 2. What did your pair agreement say?
 3. *Check:* how can the teacher see who did what?
 
 ## Key points
+
 - Agree how to work first: owners, branches, when to pull and push, review.
 - Each partner on their own branch; `main` is the combined, working version.
 - Pull at the start, push at the end, merge often.
 - Finish with a changelog and a tag; the history is your evidence.
 
 ## New words
+
 **working agreement**, **tag**, **changelog**, **`git shortlog`** — see the [glossary](../../glossary.md).
 
 ---
@@ -147,4 +163,5 @@ Maximum 21 points.
 **Chapter complete.** You can now branch, merge and share. In Grade 10 you will work in **teams** with **issues**, **pull requests** and **code review**, publish a website, and meet **automated checks (CI)**.
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

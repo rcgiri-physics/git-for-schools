@@ -24,11 +24,13 @@ license: CC-BY-4.0
     **By the end you can:** explain the difference between a database and the scripts that build it, keep both schema and queries in Git, and rebuild the database from them at any time.
 
 ## Hook (5 min)
+
 A database is a living thing: in a real ward office, records change every minute. What exactly would you put in Git — the whole database file, every minute? What happens when two people change it?
 
 ## Understand it
 
 ### Recipe vs. dish
+
 Think of a database as a **dish** and the SQL scripts as the **recipe**. You cannot keep a history of a dish — it changes as people eat it — but you can keep a history of the recipe, and cook the dish again whenever you want.
 
 | | Database file (`ward.db`, MySQL data folder) | SQL scripts (`schema.sql`, `queries.sql`) |
@@ -46,9 +48,11 @@ So we version:
 - later, **migrations** — numbered scripts that change the structure step by step (`001_create_wards.sql`, `002_add_area.sql`). This is how professional teams evolve databases; you will meet it again in Grade 12.
 
 ### Dumps
+
 A **dump** is a database exported *as a recipe*: `mysqldump wards_db > dump.sql` (MySQL) or `sqlite3 ward.db .dump > dump.sql` writes SQL statements that recreate the tables and data. Dumps of small, shareable data can be committed; dumps containing **personal data must never be** — a ward database with names and phone numbers is private.
 
 ### Rebuild any time
+
 Because the recipe is in Git, anyone can rebuild the exact database from any commit:
 
 ```bash
@@ -60,9 +64,11 @@ sqlite3 ward.db < queries.sql      # ask the questions
 Checkout an old commit and you can even rebuild **last month's** database — very useful for "the report used to say 6,210, why does it say 6,500 now?".
 
 ### Changing a table safely
+
 When the structure changes, change **schema and queries together** in one commit, so every commit in history is consistent (the queries in commit X work with the schema in commit X).
 
 ## See it
+
 ```console
 $ cat queries.sql
 -- Q1: total population
@@ -88,9 +94,11 @@ python -c "import sqlite3; c=sqlite3.connect('ward.db'); c.executescript(open('s
 ```
 
 ## Unplugged: recipe or dish? (10 min)
+
 Pairs get cards: *a photo of the school register*, *the instructions for drawing the register's columns*, *the list of questions the head teacher asks every month*, *the filled-in register for October*, *a printed copy of all students' phone numbers*. Sort into **recipe (version it)**, **dish (rebuild it)**, **private (never share)**.
 
 ## PRIMM lab (50 min)
+
 Repo: `practice-repos/g09-ward-facts` (your copy from Module 6).
 
 1. Open `schema.sql` and `queries.sql`. **Predict** the result of each query on the data (add up the populations by hand!).
@@ -102,9 +110,11 @@ Repo: `practice-repos/g09-ward-facts` (your copy from Module 6).
 7. **Make:** write 3 questions about the dataset in a `QUESTIONS.md`, with the SQL answer for each.
 
 ## Parsons practice (10 min)
+
 Order to change a table safely: *edit schema.sql · rebuild the database · run queries · git add · git commit*.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | `ward.db` committed | missing `*.db` in `.gitignore` | `git rm --cached ward.db`, add the pattern, commit |
@@ -114,6 +124,7 @@ Order to change a table safely: *edit schema.sql · rebuild the database · run 
 | Real names or phone numbers in `INSERT` lines | private data | remove; use synthetic data; tell the teacher |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Software Carpentry [**Exploring History**](https://swcarpentry.github.io/git-novice/05-history.html) — use `git diff HEAD~1 schema.sql` and `git restore --source=HEAD~1 schema.sql` on your schema. | 1 / 3 | 15 min | commands used |
@@ -122,21 +133,26 @@ Order to change a table safely: *edit schema.sql · rebuild the database · run 
 | 4 | Open data: look at your country's open-data portal (for example [data.gov](https://data.gov/), [data.gov.uk](https://www.data.gov.uk/), [Open Data Nepal](https://opendatanepal.com/)) and find one small dataset whose licence allows sharing. Write a `DATA.md` for it (source, licence, date) — do not download yet. | 3 | 20 min | `DATA.md` draft |
 
 ## Exit ticket (5 min)
+
 1. Why do we put `.sql` files in Git and not the database file?
 2. What does a dump contain?
 3. *Misconception:* "Git can merge two live databases." True or false?
 
 ## Key points
+
 - Version the **recipe** (schema, queries, migrations), not the **dish** (the database file).
 - SQL scripts are text: readable diffs, mergeable, small.
 - Rebuild the database from any commit; change schema and queries **together**.
 - Dumps are recipes too — but never commit personal data.
 
 ## New words
+
 **schema**, **query**, **dump**, **migration**, **binary file** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Split `schema.sql` into numbered migrations (`001_create_wards.sql`, `002_add_area.sql`) and write a one-line script that runs them in order.
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

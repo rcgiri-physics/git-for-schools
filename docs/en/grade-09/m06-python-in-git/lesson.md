@@ -24,11 +24,13 @@ license: CC-BY-4.0
     **By the end you can:** decide which files belong in a repository, write a `.gitignore`, write a useful README, and use history to find the commit that broke a program.
 
 ## Hook (5 min)
+
 Your program worked yesterday and breaks today. You changed "only a little". Can history tell you exactly what changed — and when it broke?
 
 ## Understand it
 
 ### What belongs in a repository?
+
 A repository should contain everything a person needs to **rebuild and understand** the project, and nothing that the computer can **regenerate** or that must stay **secret**.
 
 | Kind of file | Example | In Git? | Why |
@@ -43,6 +45,7 @@ A repository should contain everything a person needs to **rebuild and understan
 | **secrets** | passwords, API keys, `.env` | **never** | anyone with the repo can read them — for ever |
 
 ### `.gitignore`
+
 A file named **`.gitignore`** in the top folder lists patterns of files Git should not track. Ignored files do not appear in `git status` and `git add .` skips them.
 
 ```gitignore
@@ -63,9 +66,11 @@ Pattern rules: `*` matches any characters; a name ending with `/` means a folder
     If a file was already committed, adding it to `.gitignore` does not remove it from history. Remove it from tracking with `git rm --cached <file>` and commit — and if it was a secret, treat it as leaked (Grade 12, Module 5).
 
 ### A README that helps
+
 Every repository needs a `README.md` that answers: **What is this? How do I run it? Where does the data come from? Who made it, and under what licence?** A stranger (or you next year) should be able to run the project using only the README.
 
 ### History as a debugging tool
+
 When a program breaks, ask *what changed since it last worked?*
 
 - `git diff` — what have I changed since my last commit?
@@ -77,6 +82,7 @@ When a program breaks, ask *what changed since it last worked?*
 This is why **small commits** matter for code: if each commit changes one thing, the commit that broke the program is short and easy to read. (In Grade 12 you will learn `git bisect`, which finds the bad commit automatically.)
 
 ## See it
+
 ```console
 $ python facts.py
 Largest ward: Test Ward Four (2310 people)
@@ -98,9 +104,11 @@ diff --git a/facts.py b/facts.py
 The diff shows the bug at once: the variable was renamed on one line but not on the next, so `top` no longer exists. (Your ids will differ.)
 
 ## Concept sort (10 min, unplugged)
+
 Print 12 file names on slips (`facts.py`, `__pycache__/facts.cpython-312.pyc`, `README.md`, `.env`, `ward.db`, `data/wards.csv`, `chart.png`, `.vscode/settings.json`, `schema.sql`, `passwords.txt`, `DATA.md`, `notes-for-me.txt`). Pairs sort them into **commit**, **ignore**, **never**. Discuss the hard ones (`chart.png`, `notes-for-me.txt`).
 
 ## PRIMM lab (50 min)
+
 Repo: `practice-repos/g09-ward-facts` — copy the folder, then `git init` it and commit everything (`git add . && git commit -m "Start from ward-facts starter"`), or clone the bundle your teacher gives you.
 
 1. **Predict:** read `facts.py`. What will it print? Run `python facts.py`.
@@ -111,9 +119,11 @@ Repo: `practice-repos/g09-ward-facts` — copy the folder, then `git init` it an
 6. **Make:** on a branch `add-average`, add a function `average_population(wards)` and print it. Merge the branch into `main` (Module 4). Update the README with one line: *how to run*.
 
 ## Parsons practice (10 min)
+
 Order: *edit facts.py · run python · git diff · git add · git commit*. Second set: *program fails · git log -p · find bad commit · fix · commit "Fix … introduced in …"*.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | `__pycache__` shows as untracked | no `.gitignore` | add the patterns above |
@@ -123,6 +133,7 @@ Order: *edit facts.py · run python · git diff · git add · git commit*. Secon
 | Committed a password | — | tell the teacher; change the password; see Grade 12 Module 5 |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Software Carpentry [**Ignoring Things**](https://swcarpentry.github.io/git-novice/06-ignore.html): do the exercises "Ignoring Nested Files" and "Including Specific Files". | 1 / 3 | 25 min | answers |
@@ -132,21 +143,26 @@ Order: *edit facts.py · run python · git diff · git add · git commit*. Secon
 | 5 | **Debug race (Tier 1):** the teacher gives a repo with 10 commits where one broke the script. Find it with `git log -p` faster than the other pairs. | 1 | 15 min | bad commit id |
 
 ## Exit ticket (5 min)
+
 1. Why do we ignore `__pycache__/`?
 2. How can `git log -p` help debugging?
 3. *Misconception:* "If the code works, the history does not matter."
 
 ## Key points
+
 - Commit **source, docs and small shareable data**; ignore **generated files**; **never** commit secrets.
 - `.gitignore` is itself committed; it does not remove already-tracked files.
 - A README says what, how to run, where data comes from, who and licence.
 - `git log -p` and small commits turn history into a debugging tool.
 
 ## New words
+
 **`.gitignore`**, **pattern / glob**, **generated file**, **secret**, **README**, **`git log -p`** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Write a `requirements.txt` (even if empty) and a "How to run" section that a Grade 8 student could follow. Ask one to try it.
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

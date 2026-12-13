@@ -6,6 +6,7 @@
 **Materials:** the 8 bad messages (below) with a one-line description of each change, printed per pair; each student's Grade 10 team repo and a clone of this book's repo.
 
 ## Bad messages for the makeover (with the change behind each)
+
 | Bad message | What actually changed | Sample rewrite (Conventional Commits) |
 |---|---|---|
 | `update` | festival dates for 2083 added to `festival.html` | `docs(festival): add 2083 festival dates` |
@@ -20,7 +21,8 @@
 Each full message also gets a body explaining *why*, and a reference (`Closes #N`) where there is an issue.
 
 ## Board drawing (copy this)
-```
+
+```text
  fix(menu): repair link to about.html        <- summary: ~50 chars, max 72, imperative
                                              <- blank line
  The About link pointed to abuot.html after  <- body: WHY, and any trade-offs
@@ -30,6 +32,7 @@ Each full message also gets a body explaining *why*, and a reference (`Closes #N
 ```
 
 ## Common errors
+
 - **"Messages are only for me."** They are for every future reader, including teammates, reviewers and tools that build changelogs. The exit ticket checks this.
 - **Body explains *what* line by line** (the diff already shows that) instead of *why*.
 - **One commit for several unrelated changes.** Split it.
@@ -37,17 +40,21 @@ Each full message also gets a body explaining *why*, and a reference (`Closes #N
 - **The `.gitmessage` template applies only without `-m`.** Students who keep typing `-m` never see it.
 
 ## Fallbacks
+
 - **Tier 0:** the makeover on paper, then swap and check; draw the board template in notebooks.
 - **No internet:** compare `git log --oneline` of the team repo with this book's repo from a bundle.
 
 ## Differentiation
+
 - **Support:** give the summary line; the student writes only the body.
 - **Stretch:** Conventional Commits FAQ (exercise 1); the extension quest (changelog tools); `git log --grep` with regular expressions.
 
 ## Evidence to collect
+
 - The 8 rewritten messages and the team's `CONVENTIONS.md` (messages, branches, merge vs rebase, review).
 
 ## Answer key
+
 - **Lab 2:** short, verb-first summaries make `git log --oneline` readable; compare a team repo with "update/fix" lines.
 - **Lab 3:** a commit without `-m` opens the editor with the template's comment lines; lines starting with `#` are removed from the final message.
 - **Lab 4:** `git log --grep="fix"` lists commits whose message contains "fix"; `--author` filters by author name or email.
@@ -56,4 +63,5 @@ Each full message also gets a body explaining *why*, and a reference (`Closes #N
 - **Free-resource 1:** if a commit fits more than one type, go back and make several commits where possible. **2:** e.g. *Pro Git* wraps the body at about 72 characters and uses the imperative mood ("Fix bug", not "Fixed bug"). **3:** the clearest option says what changed and why, briefly. **4:** evidence: several messages showing the pattern (e.g. `type(scope):` prefixes, or plain imperative summaries).
 
 ## Extension quest
+
 Tools such as *conventional-changelog*, *git-cliff* or *release-please* build a changelog from Conventional Commits: `feat` commits go under *Features*, `fix` under *Bug Fixes*, grouped by version tag.

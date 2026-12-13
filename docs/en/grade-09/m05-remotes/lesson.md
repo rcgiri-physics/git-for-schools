@@ -21,14 +21,16 @@ license: CC-BY-4.0
     **By the end you can:** clone a repository, push your commits, pull your partner's, and fix "rejected — fetch first".
 
 ## Hook (5 min)
+
 How do two computers share work without e-mailing files back and forth, and without losing anyone's changes? Today your repository learns to travel.
 
 ## Understand it
 
 ### Every copy is complete
+
 Git is **distributed**: when you copy a repository, you get **all** of its history, not just the latest files. Your laptop's copy, your partner's copy and the server's copy are equals. A **remote** is simply *another copy of the same repository* that your copy knows about, with a name — usually **`origin`** for the place you cloned from.
 
-```
+```text
             [ server: Forgejo / GitHub / Codeberg ]
                origin  (a full copy, with history)
               ^   |                        ^   |
@@ -39,6 +41,7 @@ Git is **distributed**: when you copy a repository, you get **all** of its histo
 ```
 
 ### Four verbs
+
 | Command | What travels | When |
 |---|---|---|
 | `git clone <url>` | the **whole** repository, once | at the start |
@@ -49,12 +52,14 @@ Git is **distributed**: when you copy a repository, you get **all** of its histo
 Nothing moves until you say so. `git commit` never touches the network — it only writes to *your* copy. That is why Git works perfectly offline, and why a power or internet cut can never damage a commit you already made.
 
 ### Remote-tracking branches
+
 After a fetch or pull, your repository remembers where the remote's branches were, as **`origin/main`**. `git status` compares: `Your branch is ahead of 'origin/main' by 1 commit` means you have something to push; `behind` means you should pull.
 
 ### "Rejected — fetch first"
+
 Sita pushes. Then Hari, who has *not* got Sita's commit, tries to push. The server refuses, because accepting Hari's history would throw Sita's commit away:
 
-```
+```text
  ! [rejected]        main -> main (fetch first)
 hint: Updates were rejected because the remote contains work that you do not
 hint: have locally. ... use 'git pull' before pushing again.
@@ -63,6 +68,7 @@ hint: have locally. ... use 'git pull' before pushing again.
 The fix is always the same: **pull** (which merges Sita's work into Hari's), resolve any conflict, then **push** again. Never "force" a push to make the error go away — that is how teams lose work.
 
 ### Hosts are interchangeable
+
 Git is the tool; **GitHub, GitLab, Codeberg and Forgejo are places that host Git repositories** and add web pages, issues and pull requests. Everything in this lesson works the same on all of them, on a school LAN server, or with a USB stick:
 
 | Tier | Remote | URL looks like |
@@ -72,6 +78,7 @@ Git is the tool; **GitHub, GitLab, Codeberg and Forgejo are places that host Git
 | 3 — internet | a teacher-managed class organisation | `https://github.com/our-class/ward-facts.git` |
 
 ## See it
+
 Two people, one server (real output; paths shortened):
 
 ```console
@@ -105,9 +112,11 @@ hari$ git pull /e/share.bundle main               <- on the other computer
 ```
 
 ## Concept drawing (10 min, unplugged)
+
 Draw two laptops and a server on the board, each with a full row of commit cards. Act it out with three students holding card rows: **clone** (copy the whole row), **push** (add your new card to the server's row — only if the server has nothing you don't have!), **pull** (copy the server's new cards to you). Then act out the rejected push and its fix.
 
 ## PRIMM lab (50 min)
+
 **Tier 2 (Forgejo LAN) or Tier 3 (class organisation, students 13+):**
 
 1. The teacher gives each pair a remote URL and pseudonymous logins. Partner A: `git clone <url> ward-facts`.
@@ -126,9 +135,11 @@ Draw two laptops and a server on the board, each with a full row of commit cards
 7. **Make:** write a 3-step teamwork routine on a poster: **pull · work (add, commit) · push**. Add "pull again if push is rejected".
 
 ## Parsons practice (10 min)
+
 Order: *pull · edit · add · commit · push*. Second set: *push · rejected · pull · resolve conflict · add · commit · push*.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | `! [rejected] … (fetch first)` | the remote has commits you don't have | `git pull`, then push |
@@ -139,6 +150,7 @@ Order: *pull · edit · add · commit · push*. Second set: *push · rejected ·
 | Someone suggests `git push --force` | it overwrites others' work | **never** in a shared branch |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Learn Git Branching, **Remote** tab: [`remote1` Clone Intro](https://learngitbranching.js.org/?locale=en_US&level=remote1) to `remote6` Git Pushin'. Watch `o/main` (origin/main) move. | 1 / 3 | 40 min | levels done + one drawing |
@@ -148,11 +160,13 @@ Order: *pull · edit · add · commit · push*. Second set: *push · rejected ·
 | 5 | Software Carpentry [**Hosting**](https://swcarpentry.github.io/git-novice/13-hosting.html): list two pros and cons of hosting at school vs on a public service. | 0 (printed) / 3 | 15 min | table |
 
 ## Exit ticket (5 min)
+
 1. Does `git commit` send anything over the network?
 2. What does `git clone` copy?
 3. *Misconception:* "GitHub is Git." True or false?
 
 ## Key points
+
 - A **remote** is another full copy of the repository; `origin` is the usual name.
 - `clone` once, then **pull · work · push**.
 - `commit` is local; only `push`/`pull`/`fetch` use the network.
@@ -160,10 +174,13 @@ Order: *pull · edit · add · commit · push*. Second set: *push · rejected ·
 - Git ≠ GitHub: hosts are interchangeable; bundles work with no network at all.
 
 ## New words
+
 **remote**, **origin**, **clone**, **push**, **pull**, **fetch**, **`origin/main`**, **bundle**, **host** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Run `git fetch` then `git log --oneline main..origin/main`. What does this list? (Commits on the remote that you have not merged yet.)
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

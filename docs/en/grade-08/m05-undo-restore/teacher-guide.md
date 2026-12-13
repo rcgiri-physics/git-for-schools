@@ -6,7 +6,9 @@
 **Before class:** on the projector PC, make the "disaster" ready: delete three paragraphs of `article.md`, save, *don't commit*. Practise `git restore article.md` once. Also set VS Code as Git's editor so revert does not open Vim: `git config --global core.editor "code --wait"` (or teach `--no-edit`).
 
 ## Quick-fire situations (unplugged, round 2)
+
 Read out; pairs hold up RESTORE / REVERT / OLD VERSION:
+
 1. "I typed rubbish into my poem 5 minutes ago and haven't committed." → RESTORE
 2. "Yesterday I committed a paragraph that is wrong." → REVERT
 3. "I want the title I had on Monday." → OLD VERSION
@@ -15,6 +17,7 @@ Read out; pairs hold up RESTORE / REVERT / OLD VERSION:
 6. "The new ending is worse than last week's." → OLD VERSION
 
 ## Common errors
+
 - Students run `restore` on work they wanted to keep. Teach "look at the diff first" as a habit; model it aloud every time.
 - `revert` opens an editor asking for a message: in Vim type `:wq` + Enter; better, use `git revert --no-edit HEAD` or set VS Code as the editor (above).
 - **"Revert" vs "reset":** do not teach `reset` in Grade 8. If asked: "it can rewrite history; we learn it in Grade 11."
@@ -22,16 +25,20 @@ Read out; pairs hold up RESTORE / REVERT / OLD VERSION:
 - Revert of an older commit (not the latest) can produce a conflict. Keep to reverting `HEAD` in Grade 8.
 
 ## Fallbacks
+
 Tier 0: do the card version only and ask pairs to explain each choice. Power cuts: committed work survives — demonstrate it after the power returns.
 
 ## Differentiation
+
 - **Support:** give the "Which undo do I need?" table as a printed card to keep on the desk.
 - **Stretch:** free-resource exercise 5, and "revert the revert".
 
 ## Evidence to collect
+
 The history drawing after lab step 6 (bad commit + revert) and the revert message (should say *why*).
 
 ## Answer key
+
 - **Exit 1:** `git restore <file>` / "Discard changes". **2:** no — it adds a new commit that undoes the changes. **3:** false.
 - **Parsons:** notice → log → revert → log again → write why.
 - **Lab 2 prediction:** one *more* commit.
@@ -39,4 +46,5 @@ The history drawing after lab step 6 (bad commit + revert) and the revert messag
 - **Free-resource 2:** after `git revert`, a new commit (C2') appears after the commit being reverted.
 
 ## Extension quest
+
 After a revert, can you "revert the revert"? What happens to the article? (It returns to the "bad" version, and the history shows all three steps.)

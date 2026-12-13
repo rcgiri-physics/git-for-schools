@@ -6,12 +6,14 @@
 **Materials:** printed "raw" table with problems and two "clean" versions (one documented, one not) for the data detective; `practice-repos/g11-data-thread` (synthetic); Python; for Tier 1, the chosen dataset on USB with its licence page saved as a PDF.
 
 ## Before class
+
 - **Check every licence yourself before class.** No personal data. Link-only is always a safe fallback: if the licence is unclear or missing, students may describe the data in `DATA.md` but must not copy it.
 - Make sure `bash check.sh` in `g11-data-thread` prints `g11 ok` on a lab PC.
 - Real-data option: an openly licensed dataset from your country's open-data portal (Nepal examples: Open Knowledge Nepal `localboundaries`, stated CC BY 4.0).
 
 ## Board drawing (copy this)
-```
+
+```text
  raw/schools.csv   --clean.py-->   clean/schools.csv        DATA.md: source, date, licence,
  (evidence: never                   (can be regenerated       redistribution, attribution,
   edited by hand)                    and checked)             personal data, changes made
@@ -19,6 +21,7 @@
 ```
 
 ## Common errors
+
 - **"If I can download it, I can redistribute it."** Redistribution depends on the licence. The exit ticket checks this.
 - **Editing `raw/` by hand** "just to fix one typo". Raw is evidence; fixes go in the script.
 - **All cleaning in one commit**: impossible to see which step changed which rows.
@@ -26,22 +29,27 @@
 - **Personal data in "open" data** (names with phone numbers). Remove the column or do not use the dataset.
 
 ## Fallbacks
+
 - **Tier 1:** dataset on USB plus its licence page as PDF; everything else is offline.
 - **Tier 0:** the data detective, then clean the printed table by hand, writing each step and its reason as a "commit" on a card.
 - **No real dataset with a clear licence:** use the synthetic starter only. The Git skill is the goal.
 
 ## Rubric (out of 10, for the peer check)
+
 `raw/` untouched (2) · one commit per cleaning step with why (2) · `DATA.md` complete (2) · reproducible: delete `clean/`, re-run, no diff (2) · changelog entry and `data-v1.0` tag (2).
 
 ## Differentiation
+
 - **Support:** use the synthetic starter and its `clean.py` as given; the student splits it into steps and commits each.
 - **Stretch:** BS-to-AD date conversion as a cleaning step; `CITATION.cff` (exercises 2 and 5); a PR to the shared `datasets/` folder if the licence allows.
 
 ## Evidence to collect
+
 - The repository: `raw/`, `clean.py`, `clean/`, `DATA.md`, `CHANGELOG.md`, the `data-v1.0` tag, and a history with one commit per step.
 - The peer-check rubric.
 
 ## Answer key
+
 - **Data detective:** trust the documented version: it records source, steps and reasons and can be reproduced.
 - **Lab 2–3 (synthetic starter):** all 4 data rows are affected: 3 are changed (spaces trimmed, names in Title Case) and 1 is dropped (School 3 has no student count). `clean.py` prints `3 rows written (1 dropped)`.
 - **Lab 6:** deleting `clean/` and re-running gives an identical file, so `git status` shows no change. `bash check.sh` prints `g11 ok`.

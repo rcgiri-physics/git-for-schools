@@ -21,11 +21,13 @@ license: CC-BY-4.0
     **By the end you can:** edit HTML/CSS in a repo, preview it, review it through a PR, and publish it — for free — from the repository.
 
 ## Hook (5 min)
+
 Can the school have a web page without buying a server or paying a company every month? Yes — if the site is **static**, the repository itself can be the website.
 
 ## Understand it
 
 ### Static vs dynamic sites
+
 | | Static site | Dynamic site |
 |---|---|---|
 | Made of | files: `index.html`, `style.css`, images | a program + a database (e.g. PHP/Python + MySQL) |
@@ -36,7 +38,8 @@ Can the school have a web page without buying a server or paying a company every
 For a school's information site, static is usually enough — and every page lives in Git, with full history and review.
 
 ### Repository → website
-```
+
+```text
  your repo (main branch)            Pages host                    visitors
  index.html, style.css ...  --->  copies the files  --->  https://our-school.codeberg.page/
        ^                          after each push
@@ -52,14 +55,17 @@ python -m http.server 8000      # then other PCs open http://<this-PC's-IP>:8000
 Every change goes through a branch and a PR, so the live site only changes after review — and if something breaks, `git revert` brings the old page back.
 
 ### Site generators (a glimpse)
+
 Writing every page in HTML gets repetitive. **Static site generators** turn Markdown into HTML pages with a shared menu and style. This book uses **MkDocs**: each lesson is a `.md` file in Git; one command (`mkdocs build`) makes the website, and the GitHub workflow `.github/workflows/pages.yml` publishes it automatically on every push to `main`. Others: Jekyll, Hugo, Eleventy.
 
 ### Credit and privacy on the public web
+
 - Credit every image and text you did not create: *"Photo: Name, CC BY 4.0"*. Use only what you are allowed to.
 - **Never publish students' names, photos, marks or phone numbers.** A public site is public for ever (and copied by search engines).
 - Contact details: the school office only.
 
 ## See it
+
 ```console
 $ cd school-website
 $ bash check.sh
@@ -75,9 +81,11 @@ $ git push -u origin feature/about-page
 ```
 
 ## Unplugged (10 min)
+
 Draw the journey of a page change on the board: *edit → commit → push → PR → review → merge → Pages publishes → visitor sees it*. Students act as each step holding a printed page; ask "where could a mistake be caught?" (review, check script, preview).
 
 ## PRIMM lab (60 min)
+
 Practice repo: `practice-repos/g10-school-website` (copy it into your team repo if you don't have one).
 
 1. Open `index.html` in a browser (Tier 1 works offline).
@@ -91,9 +99,11 @@ Practice repo: `practice-repos/g10-school-website` (copy it into your team repo 
 6. **Make:** add one page that shows a small open-data table (for example 5 rows from a census or open-data table from your country you are allowed to use) and **credit the source** at the bottom.
 
 ## Parsons practice (5 min)
+
 Order: *edit HTML · open in browser · commit · push · publish*.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | Page works on my PC, broken online | links with `C:\Users\…` paths or wrong case (`About.html` vs `about.html`) | relative links, lower-case names; `check.sh` |
@@ -103,6 +113,7 @@ Order: *edit HTML · open in browser · commit · push · publish*.
 | Personal photo or phone number published | — | remove, commit, and ask the teacher about removing it from history (Grade 12 M5) |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | GitHub Skills [**GitHub Pages**](https://github.com/skills/github-pages) (13+, account). | 3 | 45 min | your published page URL |
@@ -112,21 +123,26 @@ Order: *edit HTML · open in browser · commit · push · publish*.
 | 5 | The Odin Project, [**Git Basics**](https://www.theodinproject.com/lessons/foundations-git-basics) — its project of putting a page on GitHub. | 3 | 60 min | URL |
 
 ## Exit ticket (5 min)
+
 1. What makes a site "static"?
 2. Where would you publish with no internet?
 3. *Misconception:* "A website needs a database." True or false?
 
 ## Key points
+
 - A **static site** is only files; a host sends them as they are.
 - **Pages** services publish a branch for free; a LAN PC can serve it with `python -m http.server`.
 - Every change goes branch → PR → review → merge → publish; revert fixes a broken live page.
 - Credit sources; never publish private data.
 
 ## New words
+
 **static site**, **dynamic site**, **Pages**, **site generator**, **relative link** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Add a `404.html` page ("page not found") and a simple CSS rule that makes the menu readable on phones (`@media (max-width: 600px) { … }`).
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

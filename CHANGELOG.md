@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Markdown lint now blocks CI, with rules in `.markdownlint-cli2.yaml`. Existing pages were fixed (mostly blank lines around headings, lists and code blocks); a few lists that rendered as plain text now render as lists.
 - Teacher guides for every Grade 9–12 module (34 new `teacher-guide.md` files, Grade 8 format); the book grows to ~330 pages.
 - Grade 9 Module 6, lab step 2: import `facts.py` so `__pycache__/` actually appears.
 - The PDF book is no longer committed to git. CI builds it (`.github/workflows/book.yml`) and attaches it to every GitHub release; the README and site link to the latest release's PDF.

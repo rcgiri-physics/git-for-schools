@@ -22,11 +22,13 @@ license: CC-BY-4.0
     **By the end you can:** park unfinished work, replay a branch on a newer `main`, tidy unpushed commits, choose the safe undo for shared history, and rescue commits you thought were lost.
 
 ## Hook (5 min)
+
 Your PR is behind `main`, a reviewer asked for a change, you have half-done work in the folder, and your last commit message says `typo fxi`. Which tools fix this safely — and which could destroy a teammate's work?
 
 ## Understand it
 
 ### The golden rule
+
 > **Never rewrite history that other people already have.**
 
 Some tools **add** to history (safe anywhere). Others **rewrite** it — they replace commits with new ones. Rewriting is fine on commits that exist only on your computer; on shared, pushed branches it causes confusion and lost work.
@@ -40,6 +42,7 @@ Some tools **add** to history (safe anywhere). Others **rewrite** it — they re
 | `git rebase` | replays commits as new ones | only on your own branch (see below) |
 
 ### `stash` — a drawer for unfinished work
+
 You are halfway through a change and must switch branches (a reviewer needs a quick fix). Commit half-done work? No — **stash** it:
 
 ```bash
@@ -52,9 +55,11 @@ git stash list       # see what is in the drawer
 Use the drawer for minutes or hours, not weeks — stashes are easy to forget.
 
 ### `revert` — undo by adding (Grade 8 revisited)
+
 Creates a new commit that does the opposite of an old one. History stays true and nobody's copy breaks. **The right undo for anything already pushed.**
 
 ### `reset` — move the label
+
 `git reset` moves the current branch label to another commit. Three strengths:
 
 | Command | Branch label | Staging area | Working files | Use |
@@ -63,7 +68,7 @@ Creates a new commit that does the opposite of an old one. History stays true an
 | `git reset HEAD~1` (mixed) | moves back 1 | unstages | unchanged | un-commit, keep edits |
 | `git reset --hard HEAD~1` | moves back 1 | reset | **reset — edits lost!** | throw away commits and edits |
 
-```
+```text
  before:              c1 -- c2 -- c3 -- c4  [main]
  after reset HEAD~2:  c1 -- c2  [main]
                       (c3, c4 still exist, unlabelled; reflog remembers them)
@@ -74,9 +79,10 @@ Creates a new commit that does the opposite of an old one. History stays true an
 Small sibling: **`git commit --amend`** replaces the last commit (fix its message or add a forgotten file). Only before pushing.
 
 ### `rebase` — replay your work on a new base
+
 Your branch started from an old `main`; `main` has moved. In Grade 10 you **merged** `main` into your branch. **Rebase** is the other option: it takes your branch's commits and **replays them one by one on top of the new `main`**, as if you had started today:
 
-```
+```text
  before:     m1 -- m2 [main]
                \
                 B1 -- B2 [feature]
@@ -95,6 +101,7 @@ If a replayed commit conflicts, Git stops: resolve like a merge, `git add`, then
 **Merge or rebase?** Both are fine; teams choose. Merge keeps history exactly as it happened; rebase makes it tidier. Follow the project's CONTRIBUTING rules.
 
 ### `reflog` — Git's safety net
+
 Commits "lost" by reset or rebase are not deleted at once. **`git reflog`** lists every place `HEAD` has been recently (usually kept 90 days). Find the id and bring it back:
 
 ```bash
@@ -105,6 +112,7 @@ git reset --hard <that-id>     # or: git branch rescue <that-id>
 Reflog is local — it is your computer's diary, not shared.
 
 ### Which tool when?
+
 | Situation | Tool |
 |---|---|
 | Interrupted with half-done work | `stash` |
@@ -115,6 +123,7 @@ Reflog is local — it is your computer's diary, not shared.
 | "I reset and lost my commits!" | `reflog` |
 
 ## See it
+
 Real output from a practice repo:
 
 ```console
@@ -146,6 +155,7 @@ $ git reset --hard 157ac83                      <- rescued
 ```
 
 ## Unplugged: the card table (20 min)
+
 Lay the commit cards on the table with a `main` sticky note and a `feature` sticky note.
 
 - **revert:** add a new card that undoes an old one. (Nothing moves.)
@@ -156,6 +166,7 @@ Lay the commit cards on the table with a `main` sticky note and a `feature` stic
 Now give a second group a copy of the old `feature` cards *before* the rebase, and ask: what happens when they try to add their next card? (Their history no longer matches — that is why we never rebase shared branches.)
 
 ## PRIMM lab (50 min)
+
 Throwaway repo only: `git init practice-undo`, make 3 commits on `main`, branch `feature` with 2 commits, then 1 more commit on `main`.
 
 1. **Predict** what each command does, and write it down: `git stash`, `git rebase main`, `git reset --soft HEAD~1`, `git revert HEAD`.
@@ -166,9 +177,11 @@ Throwaway repo only: `git init practice-undo`, make 3 commits on `main`, branch 
 6. **Make:** write your own "which tool when" cheat sheet and keep it in your portfolio.
 
 ## Parsons practice (5 min)
+
 Match situation → tool: pushed bad commit → revert; unpushed typo commit → reset/amend; branch behind main → rebase or merge; interrupted → stash.
 
 ## Common mistakes
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | `git push` rejected after a rebase | the remote has the old commits | on **your own** PR branch: `git push --force-with-lease`; on shared branches: don't rebase |
@@ -179,6 +192,7 @@ Match situation → tool: pushed bad commit → revert; unpushed typo commit →
 | Interactive rebase opened Vim | — | edit, then `:wq`; or set VS Code as editor |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | Learn Git Branching: [`intro4` Rebase Introduction](https://learngitbranching.js.org/?locale=en_US&level=intro4), [`rampup4` Reversing Changes](https://learngitbranching.js.org/?locale=en_US&level=rampup4), `move1` Cherry-pick Intro, `move2` Interactive Rebase Intro. | 1 / 3 | 40 min | levels done |
@@ -188,11 +202,13 @@ Match situation → tool: pushed bad commit → revert; unpushed typo commit →
 | 5 | [Dangit, Git!?](https://dangitgit.com/) — read three rescues; which ones use reflog, reset or amend? | 3 | 15 min | table |
 
 ## Exit ticket (5 min)
+
 1. Why is `reset` risky on a pushed branch?
 2. What does `git reflog` do?
 3. *Misconception:* "Rebase and merge produce identical history."
 
 ## Key points
+
 - **Golden rule:** never rewrite history others already have.
 - `stash` parks work · `revert` undoes by adding · `reset` moves the label · `rebase` replays commits on a new base · `amend` fixes the last commit.
 - `--hard` throws away working edits — check first.
@@ -200,10 +216,13 @@ Match situation → tool: pushed bad commit → revert; unpushed typo commit →
 - Merge vs rebase: both valid; follow the project's rules.
 
 ## New words
+
 **stash**, **reset (soft/mixed/hard)**, **amend**, **rebase**, **interactive rebase**, **squash**, **reflog**, **force-with-lease**, **rewrite history** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Use `git cherry-pick <id>` to copy one commit from another branch onto yours. When would that be better than merging the whole branch?
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

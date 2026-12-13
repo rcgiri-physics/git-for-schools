@@ -21,11 +21,13 @@ license: CC-BY-4.0
     **By the end you can:** use `git blame` to find the commit and reason behind any line, and `git bisect` to find the commit that introduced a bug among hundreds — by hand or automatically.
 
 ## Hook (5 min)
+
 The data check worked last month. Now it fails. There are 40 commits in between, by four people. Reading all 40 diffs takes an hour. Can Git find the guilty commit in six steps?
 
 ## Understand it
 
 ### `git blame`: who can I ask?
+
 `git blame <file>` shows, for **every line**, the commit that last changed it, the author and the date:
 
 ```console
@@ -44,9 +46,10 @@ The name is unfortunate: blame is for finding **context and the person to ask**,
 Useful options: `git blame -L 10,20 file` (only some lines), `git blame -w` (ignore whitespace changes), and `git log -L 10,20:file` (the full history of those lines).
 
 ### `git bisect`: binary search through history
+
 If you know one commit where things were **good** and one where they are **bad**, the first bad commit is somewhere between. **Bisect** tests the commit in the **middle**: if it is bad, the culprit is in the first half; if good, in the second half. Each test halves the remaining commits.
 
-```
+```text
  good                                      bad
   c1  c2  c3  c4  c5  c6  c7  c8  c9  c10 c11 c12
                       ^ test c6: good  -> culprit in c7..c12
@@ -70,6 +73,7 @@ git bisect reset               # return to where you started
 ```
 
 ### Automatic bisect
+
 If a script can decide good/bad by its **exit code** (0 = good, 1–127 = bad, 125 = "can't test, skip"), Git can do the whole search alone:
 
 ```bash
@@ -79,6 +83,7 @@ git bisect run bash check.sh
 This is why **small commits** and **automatic checks** (Module 3) matter: bisect points to one small commit you can understand at once. A giant commit "Update everything" is found just as fast, but tells you little.
 
 ## See it
+
 Real output on the 12-commit demo repository (row 7 is the planted bug):
 
 ```console
@@ -112,9 +117,11 @@ $ git bisect reset
 Four tests found the culprit among 11 candidates.
 
 ## Unplugged: guess the number (15 min)
+
 One student thinks of a commit number from 1 to 64 (written secretly: "the first bad commit"). The class may only ask "is commit *k* good or bad?" (answer: good if *k* is before the secret number). Count questions. Compare a strategy that tests commits in order (1, 2, 3 …) with one that always tests the middle. Then: how many questions for 1,000 commits?
 
 ## PRIMM lab (50 min)
+
 Build the practice repo: `bash practice-repos/g12-capstone-starter/make-bisect-demo.sh bisect-demo && cd bisect-demo`. It has 12 commits and a planted bug.
 
 1. `bash check.sh` — it fails. `git blame data/sample.csv` — read the author, date and commit of the bad line. `git show` that commit.
@@ -125,9 +132,11 @@ Build the practice repo: `bash practice-repos/g12-capstone-starter/make-bisect-d
 6. **Make:** automate with `git bisect run bash check.sh`. Then write a tiny test script for a different bug in your capstone and bisect with it.
 
 ## Parsons practice (5 min)
+
 Order: *start · mark bad · mark good · test · answer · repeat · reset*.
 
 ## Common mistakes
+
 | Problem | Fix |
 |---|---|
 | Forgot `git bisect reset`; now in detached HEAD | `git bisect reset` |
@@ -137,6 +146,7 @@ Order: *start · mark bad · mark good · test · answer · repeat · reset*.
 | Using blame to shame | use it to find context and who to ask |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | *Pro Git* [§7.10 **Debugging with Git**](https://git-scm.com/book/en/v2/Git-Tools-Debugging-with-Git): try `git blame -C` and `git bisect run`. | 1 / 3 | 25 min | outputs |
@@ -145,21 +155,26 @@ Order: *start · mark bad · mark good · test · answer · repeat · reset*.
 | 4 | **Maths link:** complete a table of *n* vs ⌈log₂ n⌉ for n = 8, 50, 100, 1,000, 1,000,000. | 0 | 10 min | table |
 
 ## Exit ticket (5 min)
+
 1. How many tests for 64 commits?
 2. What does blame show?
 3. *Misconception:* "Blame is for punishing people."
 
 ## Key points
+
 - `git blame` → for every line: last commit, author, date; then `git show` for the reason.
 - `git bisect` → binary search between a good and a bad commit; ⌈log₂ n⌉ tests.
 - `git bisect run <script>` automates it using exit codes (0 good, 125 skip, other bad).
 - Small commits and automatic checks make both tools powerful.
 
 ## New words
+
 **blame / annotate**, **bisect**, **binary search**, **first bad commit**, **pickaxe (`log -S`)** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Use `git bisect` with the terms `old`/`new` instead of `good`/`bad` (`git bisect start --term-old=without --term-new=with`) to find when a *feature* (not a bug) first appeared.
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

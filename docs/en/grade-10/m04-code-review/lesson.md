@@ -21,11 +21,13 @@ license: CC-BY-4.0
     **By the end you can:** review a PR systematically, write comments that help, and respond to feedback without taking it personally.
 
 ## Hook (5 min)
+
 A reviewer writes *"this is bad"* on your PR. How do you feel? What do you do next? Now imagine the comment said: *"The menu link on line 12 goes to `abuot.html` — should it be `about.html`?"* What changed?
 
 ## Understand it
 
 ### Why review?
+
 **Code review** means a teammate reads your change *before* it is merged. It:
 
 - **catches mistakes** — broken links, typos, bugs, private data;
@@ -36,6 +38,7 @@ A reviewer writes *"this is bad"* on your PR. How do you feel? What do you do ne
 Big software companies require at least one review for *every* change. Reviewing is a skill you can practise from today — you do not have to be an expert to notice a broken link or an unclear sentence.
 
 ### How to review: a routine
+
 1. **Read the description and the issue.** What is this PR *supposed* to do?
 2. **Look at the size.** Too big to understand? Ask for it to be split.
 3. **Read the diff** (*Files changed*), top to bottom. Note questions.
@@ -54,6 +57,7 @@ Big software companies require at least one review for *every* change. Reviewing
 - [ ] Would a newcomer understand it?
 
 ### Writing helpful comments
+
 A good comment is **specific**, **kind**, **actionable**, and **about the work, not the person**.
 
 | Unhelpful | Helpful |
@@ -68,15 +72,18 @@ Useful patterns: **"Could we…?"**, **"What do you think about…?"**, **"I won
 Label the weight of a comment: **nit:** (tiny, optional), **question:**, **suggestion:**, **must:** (blocks merging).
 
 ### Being reviewed
+
 - Thank the reviewer; they spent time on *your* work.
 - Answer every comment: fix it (push a commit and reply "Done in `a1b2c3d`") or explain why not.
 - Disagree politely and with reasons. If stuck, ask a third person.
 - Remember: the review is about the code, not about you.
 
 ### AI-written code gets the same review
+
 If any part of a PR was written with an AI helper, it gets the same checklist — and the author must be able to explain every line. "The AI wrote it" is never a reason to approve.
 
 ## See it
+
 A review on the *Files changed* tab:
 
 ```diff
@@ -84,19 +91,23 @@ A review on the *Files changed* tab:
     <a href="index.html">Home</a>
 +   <a href="abuot.html">About</a>
 ```
+
 > **suggestion:** The link points to `abuot.html`, but the file is `about.html`, so the link will be broken. Could you fix the spelling? `check.sh` should catch this too.
 
 ```diff
 + <p>Founded in 2045 BS by local families.</p>
 ```
+
 > **question:** Is 2045 BS confirmed? The notice board photo in issue #2 says 2043 BS.
 
 > **Summary — Request changes.** Thank you, the page reads well and the menu is consistent. Two things before merging: the link spelling, and the founding year. Everything else looks good.
 
 ## Unplugged: rewrite the comments (15 min)
+
 Pairs get 10 unhelpful review comments on cards (see teacher notes). Rewrite each to be specific, kind and actionable. Then the class votes on the best rewrite of each. Finally, review a **printed diff** of a small web page with the checklist.
 
 ## PRIMM lab (50 min)
+
 1. Swap PRs with another pair. **Predict** the riskiest line before reading in detail.
 2. Read the diff, check out the branch and run the page (or `bash check.sh`). Fill the checklist.
 3. Write **2 praise** comments and **2 improvement** comments on specific lines, plus a summary. Choose *Approve* or *Request changes*.
@@ -105,9 +116,11 @@ Pairs get 10 unhelpful review comments on cards (see teacher notes). Rewrite eac
 6. **Make:** improve the checklist for your team and commit it to the repo as `REVIEW.md`.
 
 ## Parsons practice (10 min)
+
 Match unhelpful comments to kind rewrites: "ugly" → "Could we use the school colour here?".
 
 ## Common mistakes
+
 | Problem | Fix |
 |---|---|
 | Approving without running anything | always open/run the change |
@@ -118,6 +131,7 @@ Match unhelpful comments to kind rewrites: "ugly" → "Could we use the school c
 | Arguing in comments for days | meet and talk; write the decision in the PR |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | GitHub Skills [**Review pull requests**](https://github.com/skills/review-pull-requests) (13+, account). | 3 | 45 min | completed course |
@@ -126,11 +140,13 @@ Match unhelpful comments to kind rewrites: "ugly" → "Could we use the school c
 | 4 | **Printed review (Tier 0):** the teacher gives a printed diff with 5 planted problems (broken link, phone number, typo, missing alt text, unclear message). Find them. | 0 | 15 min | list of 5 |
 
 ## Exit ticket (5 min)
+
 1. Name three qualities of a good comment.
 2. What should a reviewer check before approving?
 3. *Misconception:* "Reviewing is only for experts." True or false?
 
 ## Key points
+
 - Review catches mistakes, shares knowledge, and teaches both sides.
 - Routine: description → size → diff → run → checklist → comments → decision.
 - Comments: specific, kind, actionable, about the work; include praise.
@@ -138,10 +154,13 @@ Match unhelpful comments to kind rewrites: "ugly" → "Could we use the school c
 - AI-written code gets the same review; the author must explain every line.
 
 ## New words
+
 **code review**, **reviewer**, **approve**, **request changes**, **nit**, **LGTM** ("looks good to me") — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Use the host's **suggestion** feature (on GitHub: the ± icon in a line comment) to propose an exact fix the author can apply with one click.
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

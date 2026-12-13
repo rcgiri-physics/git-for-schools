@@ -21,11 +21,13 @@ license: CC-BY-4.0
     **By the end you can:** explain where version control is used beyond school, and write a concrete plan for your own next steps.
 
 ## Hook (5 min)
+
 Most people learn Git as an "extra". You have now studied it for five years. Where does it actually take you — and what do you do on Monday?
 
 ## Understand it
 
 ### Where version control appears
+
 | Field | How Git is used | What you already know from this book |
 |---|---|---|
 | **University (CS/IT/engineering)** | assignments and labs submitted as repos; team projects; GitHub Classroom | Grades 9–12 |
@@ -38,18 +40,23 @@ Most people learn Git as an "extra". You have now studied it for five years. Whe
 | **Open source** | contribution, maintenance, mentoring programmes | G11 |
 
 ### Skills that transfer
+
 Even outside software, the habits matter: **small steps with clear explanations**, **keeping history honest**, **reviewing others' work kindly**, **automating checks**, **documenting for strangers**, and **crediting sources**.
 
 ### Open-source programmes
+
 Mentoring programmes such as **Google Summer of Code** and **Outreachy** pay contributors to work with open-source projects. Both require applicants to be **18 or older** (checked October 2026; GSoC also requires student or open-source-beginner status), so many Grade 12 students become eligible only after school. **Rules change every year** — check the official pages yourself. Until then: contribute to welcoming projects, join local communities, and keep a portfolio.
 
 ### Local communities (example: Nepal)
+
 Local open-source and open-data communities (for example FOSS Nepal, NOSK, Open Knowledge Nepal, Code for Nepal) run events and projects. *This book has not yet contacted them; check their current activities yourself.*
 
 ### Keep learning
+
 Part VIII of this book (*Version control in any project*) shows how to bring Git into any project; Part IX lists **books and free courses** for the next level. A good next step for most students: MIT's *Missing Semester* lectures, the *Pro Git* book chapters you haven't read, and one real contribution per term.
 
 ## See it
+
 A completed pathway map (example):
 
 | Stage | Study | Work | Open source | Next concrete step |
@@ -59,9 +66,11 @@ A completed pathway map (example):
 | After school | team projects at university | internship using code review | apply to a mentoring programme once eligible (18+) | keep CONTRIBUTIONS.md updated |
 
 ## Activity: talks and interview (40 min)
+
 Interview an adult who uses version control (teacher, alumnus, parent) or watch a recorded talk. **Guest-talk template:** 5 min *what I do* · 5 min *a story where history saved me* · 10 min Q&A. Students prepare three questions in advance, e.g. "What did you wish you had learned at school?", "How does your team review work?", "What happens when something breaks?".
 
 ## PRIMM lab
+
 1. Interview / talk (above), or read about a field in the table and find one real example online.
 2. **Predict** which of your interests connect to Git.
 3. Fill the pathway map: *now → next year → after school*, with one concrete step each.
@@ -69,9 +78,11 @@ Interview an adult who uses version control (teacher, alumnus, parent) or watch 
 5. **Make:** publish your map in your portfolio repo, alongside `CONTRIBUTIONS.md` and `BADGES.md`.
 
 ## Parsons practice
+
 Match field → Git use: research → reproducibility; industry → CI/CD; writing → documentation as code; data → versioned datasets.
 
 ## Common mistakes
+
 | Mistake | Better |
 |---|---|
 | "Git is only for programmers" | writers, scientists, designers and governments use it |
@@ -80,6 +91,7 @@ Match field → Git use: research → reproducibility; industry → CI/CD; writi
 | Trusting old eligibility rules | check official pages every year |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | MIT [**Missing Semester**](https://missing.csail.mit.edu/2020/version-control/) — watch one lecture outside Git (e.g. [Shell Tools](https://missing.csail.mit.edu/2020/shell-tools/)). | 3 | 60 min | 5 things learned |
@@ -88,11 +100,13 @@ Match field → Git use: research → reproducibility; industry → CI/CD; writi
 | 4 | Choose one book from Part IX ([Books and reading](../../book/books.md)) to read this year; write why. | 0 | 10 min | choice + reason |
 
 ## Exit ticket
+
 1. Name two fields where Git is used.
 2. What is your next concrete step?
 3. *Misconception:* "Git is only for programmers."
 
 ## Key points
+
 - Version control is used in study, software, research, writing, data, design, government and open source.
 - The habits transfer: small explained steps, honest history, kind review, automation, documentation, credit.
 - Programmes have age and eligibility rules — check yearly; contribute now.
@@ -103,4 +117,5 @@ Match field → Git use: research → reproducibility; industry → CI/CD; writi
 **Book complete — for the grades.** Continue with Part VII (*After Grade 12: the foundation, consolidated*) and Part VIII (*Version control in any project*).
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).

@@ -21,16 +21,19 @@ license: CC-BY-4.0
     **By the end you can:** review AI-generated changes with a specific checklist, keep AI-assisted work in small explainable commits, and write a class AI-use policy.
 
 ## Hook (5 min)
+
 A tool writes 60 lines for you in 10 seconds. They look tidy and confident. The program runs. Who is responsible if the lines delete a check, copy code under an incompatible licence, or send a password to a website? *You are — your name is on the commit.*
 
 ## Understand it
 
 ### AI assistants change the speed, not the responsibility
+
 AI coding assistants can suggest code, tests, documentation and even whole pull requests. They are useful — and they make mistakes in particular ways, often while sounding very sure. The more code arrives at once, the more important review becomes. Everything in this book still applies, with one rule above all:
 
 > **Never commit a change you cannot explain, line by line, in your own words.**
 
 ### Git is the safety net
+
 - **Commit before you ask.** Then any AI change is just a diff against a known good state; `git restore .` or `git revert` undoes it.
 - **Ask for small changes.** One function, one fix. Small diffs can be understood.
 - **Read the whole diff** (`git diff`), not just the part you asked for.
@@ -39,6 +42,7 @@ AI coding assistants can suggest code, tests, documentation and even whole pull 
 - **Disclose** AI help where the project or school asks (e.g. a line in the PR description).
 
 ### Typical problems in AI-generated diffs
+
 | Problem | What it looks like | How to catch it |
 |---|---|---|
 | **Invented API** ("hallucination") | calls a function or option that does not exist (`df.clean_nepali_dates()`) | run it; search the library docs |
@@ -51,6 +55,7 @@ AI coding assistants can suggest code, tests, documentation and even whole pull 
 | **Outdated practice** | uses deprecated commands or old versions | check current docs |
 
 ### The AI-diff review checklist
+
 On top of the Grade 10 checklist:
 
 - [ ] I can explain **every** changed line.
@@ -62,9 +67,11 @@ On top of the Grade 10 checklist:
 - [ ] My commit message is in **my own words**.
 
 ### Policies
+
 Schools, exam boards, companies and open-source projects set rules for AI use — some forbid it for assessed work, some require disclosure, some allow it freely. A clear **AI-use policy** in a repository (in `CONTRIBUTING.md`) tells everyone the rules. Follow your school's and CDC's guidance; this book does not require any AI tool.
 
 ## See it
+
 A diff "from an assistant" that was asked to *"make check.sh also accept empty value fields"*:
 
 ```diff
@@ -81,9 +88,11 @@ A diff "from an assistant" that was asked to *"make check.sh also accept empty v
 Review: the header check was **deleted**; the row check no longer **fails** (no `exit`), so CI would stay green on bad data; ID and value validation are gone; `tr -d '\r'` was removed (Windows files will break). The tests still pass — because the checks were weakened. **Request changes.**
 
 ## Unplugged: spot the defect (20 min)
+
 Print the three prepared diffs (teacher notes). Teams of three: one reads aloud, one marks each line ✓/?/✗, one fills the AI-diff checklist. Then each team explains the defect *in one sentence a Grade 9 student would understand*.
 
 ## PRIMM lab (50 min)
+
 1. Teacher provides 3 diffs "from an assistant" (one correct, one with an invented function, one that deletes a check) — as patch files to apply with `git apply`, or printed.
 2. **Predict** the defect type for each before running.
 3. Apply each on a branch; run the checks; mark each line in the review checklist.
@@ -92,9 +101,11 @@ Print the three prepared diffs (teacher notes). Teams of three: one reads aloud,
 6. **Make:** write the class AI-use policy: what is allowed, what must be disclosed, the explain-every-line rule, what must never be pasted into a tool. Add it to your capstone `CONTRIBUTING.md`.
 
 ## Parsons practice (5 min)
+
 Order: *ask for a small change · read the whole diff · run checks · explain it aloud · commit in your own words*.
 
 ## Common mistakes
+
 | Mistake | Fix |
 |---|---|
 | Accepting a large change because it "works" | ask for small changes; read all of it |
@@ -104,6 +115,7 @@ Order: *ask for a small change · read the whole diff · run checks · explain i
 | "Tests pass, so it's fine" | check whether tests were changed |
 
 ## Practise more with free resources
+
 | # | Exercise | Tier | Time | Hand in |
 |---|---|---|---|---|
 | 1 | GitHub Skills [**Review pull requests**](https://github.com/skills/review-pull-requests) (13+) — apply the AI-diff checklist to the course PR as well. | 3 | 45 min | review comments |
@@ -112,21 +124,26 @@ Order: *ask for a small change · read the whole diff · run checks · explain i
 | 4 | **Paper:** rewrite three AI-written commit messages ("Updated code to improve functionality") in your own words from the diffs. | 0 | 10 min | messages |
 
 ## Exit ticket (5 min)
+
 1. What is the golden rule for AI-written code?
 2. Name two typical problems in AI diffs.
 3. *Misconception:* "If tests pass, the AI change is fine."
 
 ## Key points
+
 - You are responsible for every line you commit, whoever or whatever wrote it.
 - Commit before asking; ask for small changes; read the whole diff; run and check tests; commit in your own words.
 - Watch for invented APIs, unrelated edits, weakened checks, security and licence problems, and private data.
 - Follow and write clear AI-use policies; disclose where required.
 
 ## New words
+
 **AI assistant**, **hallucination (invented API)**, **AI-use policy**, **disclosure** — see the [glossary](../../glossary.md).
 
 ## Extension quest
+
 Use `git log -S "functionName"` to find when a function was introduced, and check whether its first version came with a test.
 
 ## Teacher notes
+
 Timing, materials, common errors, fallbacks, differentiation and the full answer key are in the [teacher guide](teacher-guide.md).
